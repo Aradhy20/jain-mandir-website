@@ -488,17 +488,17 @@ export default function Jambudweep() {
                 {
                   title: "Prachin Bada Mandir",
                   desc: "The oldest Jain temple in Hastinapur, built in 1801, housing the main shrine of Lord Shantinatha.",
-                  image: "/use-assets/bada_mandir.png"
+                  image: "/use-assets/14.jpg"
                 },
                 {
                   title: "Kailash Parvat",
                   desc: "A 131-foot high modern architectural marvel dedicated to Bhagwan Rishabhanatha.",
-                  image: "/use-assets/kailash_parvat.png"
+                  image: "/use-assets/22.jpg"
                 },
                 {
                   title: "Ashtapad Tirth",
                   desc: "A towering temple complex representing the sacred mountain where Lord Rishabhdev attained Nirvana.",
-                  image: "/use-assets/ashtapad_tirth.png"
+                  image: "/use-assets/21.jpg"
                 }
               ].map((site, idx) => (
                 <motion.div 

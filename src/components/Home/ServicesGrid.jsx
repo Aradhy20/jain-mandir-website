@@ -8,14 +8,14 @@ const services = [
     title: 'Daily Darshan',
     description: 'Experience the divine presence with our peaceful daily viewing sessions of Lord Rishabhdev.',
     icon: <Sun size={32} />,
-    image: '/use-assets/daily_darshan.png'
+    image: '/use-assets/11.jpg'
   },
   {
     id: 2,
     title: 'Evening Aarti',
     description: 'Join us for the mesmerizing evening prayers that illuminate the soul with a thousand lamps.',
     icon: <Star size={32} />,
-    image: '/use-assets/evening_aarti.png'
+    image: '/use-assets/23.jpg'
   },
   {
     id: 3,

@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { Menu, X, PhoneCall } from 'lucide-react';
-import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const links = [
@@ -9,6 +8,9 @@ const links = [
   { name: 'About', path: '/about' },
   { name: 'Leaders', path: '/leaders' },
   { name: 'Jambudweep', path: '/jambudweep' },
+  { name: 'Virtual Tour', path: '/virtual-tour' },
+  { name: 'Jain Library', path: '/jain-library' },
+  { name: 'Bhajans & Pravachan', path: '/bhajans' },
   { name: 'Events', path: '/events' },
   { name: 'Gallery', path: '/gallery' },
   { name: 'News', path: '/news' },
@@ -25,18 +27,18 @@ export default function Header() {
           <Link to="/" className="flex items-center gap-3" aria-label="Shri Digambar Jain Atishaya Kshetra, Jambudweep Home">
             <img fetchPriority="high" width="48" height="48" src="/use-assets/logo.jpg" alt="Jambudweep Logo" className="h-12 w-12 object-contain bg-white rounded shadow-md border border-primary/20" />
             <div className="flex flex-col">
-              <span className="font-serif font-bold text-xl lg:text-2xl text-primary-dark leading-tight">Shri Digambar Jain</span>
+              <span className="font-serif font-bold text-lg lg:text-xl xl:text-2xl text-primary-dark leading-tight">Shri Digambar Jain</span>
               <span className="text-[10px] lg:text-xs font-medium tracking-[0.1em] text-text-muted">Atishaya Kshetra, Jambudweep</span>
             </div>
           </Link>
           
-          <nav className="hidden xl:flex space-x-6 items-center" aria-label="Main Navigation">
+          <nav className="hidden xl:flex space-x-4 2xl:space-x-5 items-center" aria-label="Main Navigation">
             {links.map((item) => (
               <NavLink 
                 key={item.name} 
                 to={item.path}
                 className={({ isActive }) => 
-                  `relative text-sm font-semibold transition-all duration-300 hover:text-primary focus:outline-none group ${isActive ? 'text-primary' : 'text-text-main'}`
+                  `relative text-xs 2xl:text-sm font-semibold transition-all duration-300 hover:text-primary focus:outline-none group whitespace-nowrap ${isActive ? 'text-primary' : 'text-text-main'}`
                 }
               >
                 {({ isActive }) => (
@@ -47,8 +49,8 @@ export default function Header() {
                 )}
               </NavLink>
             ))}
-            <Link to="/donations" className="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-full font-medium transition flex items-center gap-2 shadow-lg hover:shadow-xl hover:-translate-y-0.5 duration-300" aria-label="Support the Mandir - Donate Now">
-              <PhoneCall size={16} /> Donate
+            <Link to="/donations" className="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-full text-xs 2xl:text-sm font-medium transition flex items-center gap-2 shadow-lg hover:shadow-xl hover:-translate-y-0.5 duration-300 whitespace-nowrap" aria-label="Support the Mandir - Donate Now">
+              <PhoneCall size={14} /> Donate
             </Link>
           </nav>
 

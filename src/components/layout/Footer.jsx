@@ -93,6 +93,18 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/virtual-tour" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                  <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
+                  <span>Virtual Tour</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/jain-library" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                  <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
+                  <span>Jain Knowledge Library</span>
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
                   <span>Contact Us</span>
@@ -113,21 +125,7 @@ export default function Footer() {
               </li>
               <li className="flex justify-between items-center bg-white/[0.04] px-3.5 py-2.5 rounded-xl border border-white/5">
                 <span className="text-gray-300 font-medium">Evening Darshan</span>
-                <span className="font-semibold text-white tracking-wide">04:00 PM - 09:00 PM</span>
-              </li>
-              <li className="flex justify-between items-center bg-secondary/[0.09] px-3.5 py-2.5 rounded-xl border border-secondary/25 shadow-inner">
-                <div className="flex items-center gap-2">
-                  <Clock size={15} className="text-secondary" />
-                  <span className="text-secondary font-semibold">Morning Aarti</span>
-                </div>
-                <span className="font-bold text-secondary tracking-wider text-sm">06:00 AM</span>
-              </li>
-              <li className="flex justify-between items-center bg-secondary/[0.09] px-3.5 py-2.5 rounded-xl border border-secondary/25 shadow-inner">
-                <div className="flex items-center gap-2">
-                  <Clock size={15} className="text-secondary" />
-                  <span className="text-secondary font-semibold">Evening Aarti</span>
-                </div>
-                <span className="font-bold text-secondary tracking-wider text-sm">07:30 PM</span>
+                <span className="font-semibold text-white tracking-wide">02:00 PM - 06:00 PM</span>
               </li>
             </ul>
           </div>
@@ -148,9 +146,7 @@ export default function Footer() {
                 <div className="w-8 h-8 rounded-lg bg-secondary/15 flex items-center justify-center text-secondary border border-secondary/30 shrink-0 shadow-sm">
                   <Phone size={16} />
                 </div>
-                <div className="flex flex-wrap items-center gap-x-2">
-                  <a href="tel:+919412708203" className="hover:text-secondary transition-colors font-medium">+91-9412708203</a>
-                  <span className="text-gray-500">,</span>
+                <div>
                   <a href="tel:+919411025124" className="hover:text-secondary transition-colors font-medium">+91-9411025124</a>
                 </div>
               </li>

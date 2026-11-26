@@ -1,10 +1,29 @@
-import React from 'react';
-import { Link, Outlet, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, FileText, Image as ImageIcon, Calendar, Newspaper, LogOut, Home } from 'lucide-react';
+import React, { useState } from 'react';
+import { Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { 
+    LayoutDashboard, 
+    Video, 
+    Bell, 
+    Sliders, 
+    MapPin, 
+    Clock, 
+    HelpCircle, 
+    FileText, 
+    Image as ImageIcon, 
+    Calendar, 
+    Newspaper, 
+    LogOut, 
+    Home,
+    BookOpen,
+    Menu,
+    X 
+} from 'lucide-react';
 import client from '../api/client';
 
 const AdminLayout = () => {
     const navigate = useNavigate();
+    const location = useLocation();
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const handleLogout = async () => {
         try {
@@ -18,60 +37,108 @@ const AdminLayout = () => {
     };
 
     const navItems = [
-        { name: 'Dashboard', icon: <LayoutDashboard size={20} />, path: '/admin' },
-        { name: 'Blogs', icon: <FileText size={20} />, path: '/admin/blogs' },
-        { name: 'Gallery', icon: <ImageIcon size={20} />, path: '/admin/gallery' },
-        { name: 'Events', icon: <Calendar size={20} />, path: '/admin/events' },
-        { name: 'News', icon: <Newspaper size={20} />, path: '/admin/news' },
+        { name: 'Dashboard', icon: <LayoutDashboard size={18} />, path: '/admin' },
+        { name: 'YouTube & Bhajans', icon: <Video size={18} />, path: '/admin/videos' },
+        { name: 'Announcements', icon: <Bell size={18} />, path: '/admin/announcements' },
+        { name: 'Homepage Sections', icon: <Sliders size={18} />, path: '/admin/homepage' },
+        { name: 'Landmarks', icon: <MapPin size={18} />, path: '/admin/landmarks' },
+        { name: 'Digital Library', icon: <BookOpen size={18} />, path: '/admin/library' },
+        { name: 'Timeline', icon: <Clock size={18} />, path: '/admin/timeline' },
+        { name: 'FAQs', icon: <HelpCircle size={18} />, path: '/admin/faqs' },
+        { name: 'Blogs', icon: <FileText size={18} />, path: '/admin/blogs' },
+        { name: 'Gallery', icon: <ImageIcon size={18} />, path: '/admin/gallery' },
+        { name: 'Events', icon: <Calendar size={18} />, path: '/admin/events' },
+        { name: 'News', icon: <Newspaper size={18} />, path: '/admin/news' },
     ];
 
     return (
-        <div className="flex h-screen bg-[#0a0a0a] text-white overflow-hidden">
+        <div className="flex flex-col md:flex-row h-screen bg-[#0a0a0a] text-white overflow-hidden">
+            {/* Mobile Admin Top Bar */}
+            <header className="md:hidden flex items-center justify-between px-4 py-3 bg-[#111111] border-b border-white/10 shrink-0">
+                <div>
+                    <span className="text-base font-bold bg-gradient-to-r from-amber-400 via-orange-400 to-red-500 bg-clip-text text-transparent">
+                        Jambudweep CMS
+                    </span>
+                </div>
+                <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen((v) => !v)}
+                    aria-label="Toggle admin menu"
+                    className="p-2 rounded-lg bg-white/5 text-white"
+                >
+                    {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+                </button>
+            </header>
+
+            {/* Backdrop for Mobile Drawer */}
+            {mobileMenuOpen && (
+                <div
+                    className="fixed inset-0 z-30 bg-black/70 md:hidden"
+                    onClick={() => setMobileMenuOpen(false)}
+                />
+            )}
+
             {/* Sidebar */}
-            <aside className="w-64 bg-[#111111] border-r border-white/10 flex flex-col">
-                <div className="p-6">
-                    <h1 className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-red-600 bg-clip-text text-transparent">
-                        Admin Panel
-                    </h1>
-                    <p className="text-xs text-white/40 mt-1">Jambudweep Management</p>
+            <aside
+                className={`w-64 bg-[#111111] border-r border-white/10 flex-col shrink-0 ${
+                    mobileMenuOpen ? 'flex fixed inset-y-0 left-0 z-40 shadow-2xl' : 'hidden md:flex'
+                }`}
+            >
+                <div className="p-6 border-b border-white/5 flex items-center justify-between">
+                    <div>
+                        <h1 className="text-xl font-bold bg-gradient-to-r from-amber-400 via-orange-400 to-red-500 bg-clip-text text-transparent">
+                            Jambudweep CMS
+                        </h1>
+                        <p className="text-xs text-white/40 mt-1">Admin Management Portal</p>
+                    </div>
                 </div>
 
-                <nav className="flex-1 px-4 py-4 space-y-2">
-                    {navItems.map((item) => (
-                        <Link
-                            key={item.name}
-                            to={item.path}
-                            className="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 hover:bg-white/5 group"
-                        >
-                            <span className="text-white/60 group-hover:text-orange-400">
-                                {item.icon}
-                            </span>
-                            <span className="text-sm font-medium">{item.name}</span>
-                        </Link>
-                    ))}
+                <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+                    {navItems.map((item) => {
+                        const isActive = location.pathname === item.path;
+                        return (
+                            <Link
+                                key={item.name}
+                                to={item.path}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-200 text-sm font-medium ${
+                                    isActive
+                                        ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+                                        : 'text-white/70 hover:bg-white/5 hover:text-white'
+                                }`}
+                            >
+                                <span className={isActive ? 'text-amber-400' : 'text-white/50'}>
+                                    {item.icon}
+                                </span>
+                                <span>{item.name}</span>
+                            </Link>
+                        );
+                    })}
                 </nav>
 
                 <div className="p-4 border-t border-white/10 space-y-2">
                     <Link
                         to="/"
-                        className="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 hover:bg-white/5 text-white/60 hover:text-white"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-200 hover:bg-white/5 text-white/60 hover:text-white text-sm"
                     >
-                        <Home size={20} />
-                        <span className="text-sm font-medium">View Website</span>
+                        <Home size={18} />
+                        <span>View Live Website</span>
                     </Link>
                     <button
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 hover:bg-red-500/10 text-red-500"
+                        className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-200 hover:bg-red-500/10 text-red-400 text-sm"
                     >
-                        <LogOut size={20} />
-                        <span className="text-sm font-medium">Logout</span>
+                        <LogOut size={18} />
+                        <span>Logout</span>
                     </button>
                 </div>
             </aside>
 
             {/* Main Content */}
-            <main className="flex-1 overflow-y-auto bg-gradient-to-br from-[#0a0a0a] to-[#1a1a1a] p-8">
-                <div className="max-w-6xl mx-auto">
+            <main className="flex-1 min-w-0 overflow-y-auto bg-gradient-to-br from-[#0a0a0a] to-[#141414] p-4 sm:p-6 md:p-8">
+                <div className="max-w-7xl mx-auto">
                     <Outlet />
                 </div>
             </main>

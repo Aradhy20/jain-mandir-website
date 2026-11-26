@@ -11,6 +11,15 @@ import GalleryPage from './pages/GalleryPage';
 import Donations from './pages/Donations';
 import Leaders from './pages/Leaders';
 
+// New Public Spiritual Heritage Pages
+import BhajansVideos from './pages/BhajansVideos';
+import JainLibrary from './pages/JainLibrary';
+import LibraryBookDetail from './pages/LibraryBookDetail';
+import VirtualTour from './pages/VirtualTour';
+import ManageLibrary from './admin/pages/ManageLibrary';
+import HistoricalTimelinePage from './pages/HistoricalTimelinePage';
+
+// Admin CMS Components
 import AdminLayout from './admin/components/AdminLayout';
 import AdminLogin from './admin/pages/AdminLogin';
 import AdminDashboard from './admin/pages/AdminDashboard';
@@ -18,6 +27,12 @@ import ManageBlogs from './admin/pages/ManageBlogs';
 import ManageGallery from './admin/pages/ManageGallery';
 import ManageEvents from './admin/pages/ManageEvents';
 import ManageNews from './admin/pages/ManageNews';
+import ManageVideos from './admin/pages/ManageVideos';
+import ManageAnnouncements from './admin/pages/ManageAnnouncements';
+import ManageHomepage from './admin/pages/ManageHomepage';
+import ManageLandmarks from './admin/pages/ManageLandmarks';
+import ManageTimeline from './admin/pages/ManageTimeline';
+import ManageFaqs from './admin/pages/ManageFaqs';
 import ProtectedRoute from './admin/components/ProtectedRoute';
 
 function App() {
@@ -35,6 +50,14 @@ function App() {
           <Route path="donations" element={<Donations />} />
           <Route path="contact" element={<Contact />} />
           <Route path="news" element={<News />} />
+          
+          {/* New Spiritual and Heritage Routes */}
+          <Route path="bhajans" element={<BhajansVideos />} />
+          <Route path="videos" element={<BhajansVideos />} />
+          <Route path="history" element={<HistoricalTimelinePage />} />
+          <Route path="virtual-tour" element={<VirtualTour />} />
+          <Route path="jain-library" element={<JainLibrary />} />
+          <Route path="jain-library/:slug" element={<LibraryBookDetail />} />
         </Route>
 
         {/* Admin Dashboard Routes */}
@@ -48,6 +71,13 @@ function App() {
           }
         >
           <Route index element={<AdminDashboard />} />
+          <Route path="videos" element={<ManageVideos />} />
+          <Route path="announcements" element={<ManageAnnouncements />} />
+          <Route path="homepage" element={<ManageHomepage />} />
+          <Route path="landmarks" element={<ManageLandmarks />} />
+          <Route path="library" element={<ManageLibrary />} />
+          <Route path="timeline" element={<ManageTimeline />} />
+          <Route path="faqs" element={<ManageFaqs />} />
           <Route path="blogs" element={<ManageBlogs />} />
           <Route path="gallery" element={<ManageGallery />} />
           <Route path="events" element={<ManageEvents />} />

@@ -3,5 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://jambudweep.org/sitemap.xml
-
+Sitemap: https://jambudweephastinapur.com/sitemap.xml

@@ -84,7 +84,7 @@ export default function Contact() {
                 <p className="text-text-muted leading-relaxed">
                   Landline: (01233) 280184, 280236<br/>
                   Main Office: +91 121 281846<br/>
-                  Mobile: +91 94127 08203, +91 94110 25124
+                  Mobile: +91 94110 25124
                 </p>
               </div>
             </div>
