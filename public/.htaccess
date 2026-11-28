@@ -31,6 +31,10 @@ DirectorySlash Off
     RewriteEngine On
     RewriteBase /
 
+    # Block access to any sensitive file requests with 403 Forbidden
+    RewriteCond %{REQUEST_URI} \.(sqlite|sqlite3|db|log|bak|sql|env)$ [NC]
+    RewriteRule ^ - [F,L]
+
     # 1. Allow API requests to route directly to public_html/api/
     RewriteCond %{REQUEST_URI} ^/api(/.*)?$
     RewriteRule ^ - [L]
