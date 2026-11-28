@@ -15,7 +15,6 @@ import PilgrimInfo from '../components/Home/PilgrimInfo';
 import SpiritualKnowledge from '../components/Home/SpiritualKnowledge';
 import TrustMembers from '../components/Home/TrustMembers';
 import Gallery from '../components/Home/Gallery';
-import NewsBlogs from '../components/Home/NewsBlogs';
 
 export default function Home() {
   useDocumentMeta({
@@ -71,9 +70,6 @@ export default function Home() {
 
       {/* 14. Original Visual Chronicles & Gallery */}
       <Gallery />
-
-      {/* 15. Original Articles, Blogs & News */}
-      <NewsBlogs />
     </>
   );
 }
