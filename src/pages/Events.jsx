@@ -6,9 +6,8 @@ import eventsData from '../data/eventsData.json';
 import { useDocumentMeta } from '../utils/seo';
 
 export default function Events() {
-  const { festivals, ongoing_projects } = eventsData;
+  const { festivals, ongoing_projects, past_festivals = [] } = eventsData;
   const [cmsEvents, setCmsEvents] = useState([]);
-  const [loaded, setLoaded] = useState(false);
 
   useDocumentMeta({
     title: 'Events, Festivals & Ashram Projects — Jambudweep Hastinapur',
@@ -24,10 +23,7 @@ export default function Events() {
           setCmsEvents(res.data);
         }
       })
-      .catch(() => {})
-      .finally(() => {
-        if (active) setLoaded(true);
-      });
+      .catch(() => {});
     return () => { active = false; };
   }, []);
 
@@ -54,10 +50,10 @@ export default function Events() {
           </motion.div>
         </div>
 
-        {/* Upcoming Events (Dynamic CMS) */}
+        {/* Upcoming Events (Dynamic CMS + Sacred Calendar) */}
         <section className="mb-20">
           <h2 className="text-3xl font-bold text-text-main mb-8 font-serif border-l-4 border-primary pl-6">
-            Upcoming Festivals &amp; Programs
+            Upcoming Festivals &amp; Sacred Calendar
           </h2>
           {upcomingEvents.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -89,14 +85,36 @@ export default function Events() {
               ))}
             </div>
           ) : (
-            <div className="bg-white rounded-3xl p-8 md:p-10 border border-gray-100 shadow-sm text-center max-w-3xl">
-              <Calendar size={32} className="text-primary mx-auto mb-3 opacity-80" />
-              <h3 className="text-xl font-bold text-text-main font-serif mb-2">
-                {loaded ? 'No Upcoming Events Currently Listed' : 'Loading Event Schedule...'}
-              </h3>
-              <p className="text-text-muted text-sm leading-relaxed">
-                New festival dates, Das Lakshana Parva schedules, and Vidhan announcements are published here as confirmed by the Hastinapur Ashram office. For immediate inquiries, please call <a href="tel:+919411025124" className="text-primary font-semibold hover:underline">+91-9411025124</a>.
-              </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {festivals.map((fest, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.08 }}
+                  className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="bg-primary/10 text-primary w-12 h-12 rounded-2xl flex items-center justify-center mb-6 border border-primary/20">
+                      <Calendar size={24} className="text-secondary" />
+                    </div>
+                    <h3 className="text-xl font-bold text-text-main mb-1 font-serif">{fest.name_en}</h3>
+                    <h4 className="text-xs font-bold text-primary mb-3">{fest.name_hi}</h4>
+                    <div className="flex items-center gap-2 text-text-muted font-semibold mb-4 text-sm bg-background p-2.5 rounded-xl border border-gray-100">
+                      <Clock size={16} className="text-secondary shrink-0" />
+                      <span>{fest.dates}</span>
+                    </div>
+                    <p className="text-text-muted text-sm leading-relaxed">{fest.description_en}</p>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                    <span className="text-xs font-bold text-primary bg-primary/10 px-3 py-1 rounded-full">
+                      {fest.status}
+                    </span>
+                    <span className="text-xs text-text-muted">Jambudweep Hastinapur</span>
+                  </div>
+                </motion.div>
+              ))}
             </div>
           )}
         </section>
@@ -148,7 +166,7 @@ export default function Events() {
                 <span className="text-xs font-bold text-gray-600 bg-gray-100 px-3 py-1 rounded-full">Archived</span>
               </div>
             ))}
-            {festivals.map((event, index) => (
+            {past_festivals.map((event, index) => (
               <motion.div
                 key={`arch-${index}`}
                 initial={{ opacity: 0, y: 20 }}

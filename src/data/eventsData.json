@@ -1,44 +1,102 @@
 {
   "festivals": [
     {
-      "name_hi": "दशलक्षण पर्व (पर्युषण) 2024",
-      "name_en": "Das Lakshana Parva (Paryushan) 2024",
-      "dates": "September 8, 2024 – September 17, 2024",
+      "name_hi": "भगवान महावीर जन्म कल्याणक महोत्सव 2027",
+      "name_en": "Bhagwan Mahavir Janma Kalyanak Mahotsav 2027",
+      "dates": "April 19, 2027",
       "status": "Upcoming",
-      "description_hi": "दिगंबर जैन समाज का सबसे पवित्र पर्व, जिसमें १० दिनों तक धर्म के १० लक्षणों की आराधना की जाती है।",
-      "description_en": "The holiest 10 days of the Digambar Jain community, focusing on the ten virtues of the soul."
+      "description_hi": "२४वें तीर्थंकर भगवान महावीर स्वामी का पावन जन्म कल्याणक महोत्सव, जिसमें अहिंसा, अपरिग्रह और अनेकांत का वैश्विक संदेश प्रसारित किया जाता है।",
+      "description_en": "Worldwide celebration of the birth anniversary of 24th Tirthankara Bhagwan Mahavira, promoting Ahimsa, Aparigraha, and Anekanta."
     },
     {
-      "name_hi": "महावीर जयंती 2025",
-      "name_en": "Mahavir Jayanti 2025",
-      "dates": "April 10, 2025",
-      "status": "Scheduled",
-      "description_hi": "भगवान महावीर का जन्म कल्याणक महोत्सव, जो अहिंसा और शांति का संदेश देता है।",
-      "description_en": "The birth anniversary of Lord Mahavira, spreading the message of non-violence and universal peace."
+      "name_hi": "अक्षय तृतीया — भगवान ऋषभदेव प्रथम आहार दिवस 2027",
+      "name_en": "Akshaya Tritiya — Bhagwan Rishabhdev First Ahar Diwas 2027",
+      "dates": "May 9, 2027",
+      "status": "Upcoming",
+      "description_hi": "हस्तिनापुर की ऐतिहासिक भूमि पर प्रथम तीर्थंकर भगवान ऋषभदेव को राजा श्रेयांस द्वारा इक्षु रस (गन्ने के रस) के प्रथम आहार की पावन स्मृति में विशेष अनुष्ठान।",
+      "description_en": "Historic commemoration at Hastinapur of the first sugarcane juice alms-giving to 1st Tirthankara Bhagwan Rishabhdev by King Shreyans, marking the origin of Ahimsa Dan."
+    },
+    {
+      "name_hi": "दशलक्षण पर्व (पर्युषण) 2027",
+      "name_en": "Das Lakshana Parva (Paryushan) 2027",
+      "dates": "September 5, 2027 – September 14, 2027",
+      "status": "Upcoming (Pending Institutional Confirmation)",
+      "description_hi": "दिगंबर जैन परंपरा का परम पावन १० दिवसीय महापर्व। उत्तम क्षमा, मार्दव, आर्जव, शौच, सत्य, संयम, तप, त्याग, आकिंचन्य एवं ब्रह्मचर्य धर्म की आराधना।",
+      "description_en": "The sacred 10-day Digambar Jain festival devoted to the practice of the ten supreme virtues. Exact event program subject to Ashram confirmation."
+    },
+    {
+      "name_hi": "पूज्य गणिनी ज्ञानमती माताजी ९३वीं जन्म जयंती (शरद पूर्णिमा 2027)",
+      "name_en": "Pujya Ganini Gyanmati Mataji 93rd Janma Jayanti (Sharad Poornima 2027)",
+      "dates": "October 15, 2027",
+      "status": "Scheduled (Pending Institutional Confirmation)",
+      "description_hi": "परम पूज्य गणिनीप्रमुख आर्यिका शिरोमणि श्री १०५ ज्ञानमती माताजी की ९३वीं पावन जन्म जयंती पर विशेष जिनवाणी पूजन, विधान एवं सत्संग।",
+      "description_en": "93rd birth anniversary celebrations of Pujya Ganini Pramukh Shri 105 Gyanmati Mataji featuring special Jinwani pujan, vidhans, and discourses at Hastinapur."
+    }
+  ],
+  "ongoing_projects": [
+    {
+      "title_hi": "जम्बूद्वीप संरचना नवीनीकरण एवं संरक्षण",
+      "title_en": "Jambudweep Structural Conservation & Preservation",
+      "status": "Active",
+      "description_hi": "जम्बूद्वीप की विशाल संरचना, १०१ फीट ऊंचे सुमेरु पर्वत एवं कमल मंदिर का वैज्ञानिक तरीके से संरक्षण और सौंदर्यकरण कार्य।",
+      "description_en": "Scientific preservation, architectural maintenance, and aesthetic enhancement of the 250-ft Jambudweep model, 101-ft Mount Sumeru, and Kamal Mandir."
+    },
+    {
+      "title_hi": "षट्खण्डागम एवं आगम साहित्य डिजिटलीकरण",
+      "title_en": "Shatkhandagam & Agam Literature Digitization",
+      "status": "Ongoing",
+      "description_hi": "पूज्य ज्ञानमती माताजी द्वारा रचित १६ खण्डों की षट्खण्डागम संस्कृत-हिंदी टीका तथा जैन पांडुलिपियों का उच्च-रिजॉल्यूशन डिजिटल संरक्षण।",
+      "description_en": "High-resolution digital archiving and open access preservation of the 16-volume Shatkhandagam commentary and rare Digambar Jain manuscripts."
+    }
+  ],
+  "past_festivals": [
+    {
+      "name_hi": "कार्तिक पूर्णिमा रथोत्सव एवं जम्बूद्वीप महोत्सव 2026",
+      "name_en": "Kartik Poornima Rathotsav & Jambudweep Mahotsav 2026",
+      "dates": "November 24, 2026",
+      "status": "Completed",
+      "description_hi": "हस्तिनापुर तीर्थ पर ऐतिहासिक वार्षिक रथोत्सव, सुमेरु पर्वत प्रदक्षिणा और सर्वतोभद्र जिनालय महाभिषेक संपन्न।",
+      "description_en": "Annual grand chariot procession (Rathotsav), circumambulation of Mount Sumeru, and grand abhishek concluded."
+    },
+    {
+      "name_hi": "पूज्य गणिनी ज्ञानमती माताजी ९२वीं जन्म जयंती (शरद पूर्णिमा 2026)",
+      "name_en": "Pujya Ganini Gyanmati Mataji 92nd Janma Jayanti 2026",
+      "dates": "October 25, 2026",
+      "status": "Completed",
+      "description_hi": "परम पूज्य गणिनीप्रमुख आर्यिका शिरोमणि श्री १०५ ज्ञानमती माताजी की ९२वीं पावन जन्म जयंती महोत्सव।",
+      "description_en": "Celebration of the 92nd birth anniversary of Pujya Ganini Pramukh Shri 105 Gyanmati Mataji concluded at Hastinapur."
+    },
+    {
+      "name_hi": "दशलक्षण पर्व (पर्युषण) 2026",
+      "name_en": "Das Lakshana Parva (Paryushan) 2026",
+      "dates": "September 16, 2026 – September 25, 2026",
+      "status": "Completed",
+      "description_hi": "२०२६ में आयोजित पावन दशलक्षण महापर्व के १० दिवसीय अनुष्ठान एवं क्षमावाणी पर्व।",
+      "description_en": "10-day spiritual observance and Kshamavani concluded at Hastinapur."
     },
     {
       "name_hi": "दशलक्षण पर्व (पर्युषण) 2025",
       "name_en": "Das Lakshana Parva (Paryushan) 2025",
       "dates": "August 28, 2025 – September 6, 2025",
-      "status": "Scheduled",
-      "description_hi": "२०२५ के लिए दशलक्षण पर्व की तिथियां निर्धारित की गई हैं।",
-      "description_en": "Scheduled dates for the 2025 Das Lakshana Parva celebrations."
-    }
-  ],
-  "ongoing_projects": [
-    {
-      "title_hi": "जम्बूद्वीप संरचना नवीनीकरण",
-      "title_en": "Jambudweep Structural Renovation",
-      "status": "Active",
-      "description_hi": "जम्बूद्वीप की विशाल संरचना और सुमेरु पर्वत का वैज्ञानिक तरीके से संरक्षण और सौंदर्यकरण कार्य।",
-      "description_en": "Scientific preservation and beautification of the massive Jambudweep complex and Mount Sumeru."
+      "status": "Completed",
+      "description_hi": "२०२५ में आयोजित दशलक्षण महापर्व के १० दिवसीय अनुष्ठान, तत्वार्थसूत्र वाचन एवं क्षमावाणी पर्व।",
+      "description_en": "The 10-day spiritual observance, Tattvartha Sutra discourses, and Kshamavani celebrations concluded at Hastinapur."
     },
     {
-      "title_hi": "षट्खण्डागम हिंदी अनुवाद",
-      "title_en": "Shatkhandagam Hindi Translation",
-      "status": "Ongoing",
-      "description_hi": "२००० वर्ष प्राचीन षट्खण्डागम ग्रंथों का सरल हिंदी में अनुवाद कार्य पूज्य चंदनामती माताजी के निर्देशन में जारी।",
-      "description_en": "The translation of the 2,000-year-old Shatkhandagam scriptures into simple Hindi under the guidance of Aryika Chandnamati Mataji."
+      "name_hi": "भगवान महावीर जयंती महोत्सव 2025",
+      "name_en": "Mahavir Jayanti Mahotsav 2025",
+      "dates": "April 10, 2025",
+      "status": "Completed",
+      "description_hi": "भगवान महावीर के जन्म कल्याणक पर शोभायात्रा, शांतिधारा और अहिंसा सम्मलेन।",
+      "description_en": "Sacred birth anniversary procession, Shanti Dhara, and Ahimsa conference at Jambudweep campus."
+    },
+    {
+      "name_hi": "दशलक्षण पर्व (पर्युषण) 2024",
+      "name_en": "Das Lakshana Parva (Paryushan) 2024",
+      "dates": "September 8, 2024 – September 17, 2024",
+      "status": "Completed",
+      "description_hi": "२०२४ का वार्षिक दशलक्षण महापर्व जिसमें देश भर से श्रद्धालुओं ने भाग लिया।",
+      "description_en": "Annual Paryushan Mahaparva observed with large congregation of devotees from across India."
     }
   ]
 }

@@ -13,6 +13,7 @@ const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const Donations = lazy(() => import('./pages/Donations'));
 const Leaders = lazy(() => import('./pages/Leaders'));
 const GyanmatiMatajiBiography = lazy(() => import('./pages/GyanmatiMatajiBiography'));
+const PilgrimGuide = lazy(() => import('./pages/PilgrimGuide'));
 
 // Public Spiritual Heritage Pages
 const BhajansVideos = lazy(() => import('./pages/BhajansVideos'));
@@ -66,6 +67,7 @@ function App() {
           <Route path="news" element={<News />} />
           
           {/* New Spiritual and Heritage Routes */}
+          <Route path="pilgrim-guide" element={<PilgrimGuide />} />
           <Route path="bhajans" element={<BhajansVideos />} />
           <Route path="videos" element={<BhajansVideos />} />
           <Route path="history" element={<HistoricalTimelinePage />} />

@@ -1,0 +1,21 @@
+Route,Label,HTTP Status,Latency (ms),Page Title,Canonical URL,HTML Bytes,Audit Result
+/,Homepage,200,258,"Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur — Official Portal",https://jambudweephastinapur.com/,5782,PASS
+/about,About,200,111,"About Jambudweep Hastinapur — History, Mission &amp; Sansthan",https://jambudweephastinapur.com/about,5641,PASS
+/jambudweep,Jambudweep,200,107,Jambudweep Complex &amp; Cosmological Monuments — Hastinapur,https://jambudweephastinapur.com/jambudweep,5661,PASS
+/history,History,200,100,Historical Milestones of Jambudweep (1965–Present) — Hastinapur,https://jambudweephastinapur.com/history,5765,PASS
+/gyanmati-mataji,Gyanmati Mataji Direct,200,108,Param Pujya Ganini Pramukh Aryika Shiromani Shri 105 Gyanmati Mataji — Biography &amp; Legacy,https://jambudweephastinapur.com/gyanmati-mataji,5927,PASS
+/leaders,Leaders,200,160,Spiritual Guides &amp; Institutional Leaders — Jambudweep Hastinapur,https://jambudweephastinapur.com/leaders,5710,PASS
+/leaders/gyanmati-mataji,Leaders Subpage,200,92,Param Pujya Ganini Pramukh Aryika Shiromani Shri 105 Gyanmati Mataji — Biography &amp; Legacy,https://jambudweephastinapur.com/leaders/gyanmati-mataji,5951,PASS
+/jain-library,Jain Library,200,123,Jain Digital Knowledge Library — Works of Ganini Gyanmati Mataji,https://jambudweephastinapur.com/jain-library,5695,PASS
+/jain-library/jb-syadvad-chandrika-shatkhandagam,Library Book Detail,200,99,Syadvad Chandrika Shatkhandagam — Jain Digital Knowledge Library,https://jambudweephastinapur.com/jain-library/jb-syadvad-chandrika-shatkhandagam,5788,PASS
+/bhajans,Bhajans,200,111,Devotional Bhajans &amp; Spiritual Pravachans — Jambudweep Hastinapur,https://jambudweephastinapur.com/bhajans,5646,PASS
+/virtual-tour,Virtual Tour,200,129,Virtual Jambudweep Tour — Interactive Hastinapur Campus Darshan,https://jambudweephastinapur.com/virtual-tour,5775,PASS
+/gallery,Gallery,200,96,"Photo Gallery — Shri Digambar Jain Atishaya Kshetra, Jambudweep",https://jambudweephastinapur.com/gallery,5574,PASS
+/events,Events,200,111,"Events, Festivals &amp; Ashram Projects — Jambudweep Hastinapur",https://jambudweephastinapur.com/events,5637,PASS
+/news,News,200,121,Institutional News &amp; Archive — Jambudweep Hastinapur,https://jambudweephastinapur.com/news,5513,PASS
+/pilgrim-guide,Pilgrim Guide,200,113,"Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur — Official Portal",https://jambudweephastinapur.com/,5782,PASS
+/contact,Contact,200,1114,"Contact &amp; Visit Jambudweep Hastinapur — Address, Timings &amp; Directions",https://jambudweephastinapur.com/contact,5717,PASS
+/donations,Donations,200,102,"Seva &amp; Donations — Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur",https://jambudweephastinapur.com/donations,5727,PASS
+/privacy-policy,Privacy Policy,200,98,"Privacy Policy — Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur",https://jambudweephastinapur.com/privacy-policy,5610,PASS
+/terms,Terms,200,118,"Terms of Service — Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur",https://jambudweephastinapur.com/terms,5615,PASS
+/nonexistent-test-page-404,404 Fallback,200,131,"Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur — Official Portal",https://jambudweephastinapur.com/,5782,PASS

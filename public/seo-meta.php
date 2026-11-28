@@ -43,6 +43,11 @@ $routes = [
         'description' => 'Complete biography of Ganini Pramukh Shri 105 Gyanmati Mataji: early life as Maina (1934), renunciation (1952), Aryika Deeksha (1956), Jambudweep vision, and 350+ literary works.',
         'image' => $baseUrl . '/jambudweep/gyanmati_mataji.png',
     ],
+    '/pilgrim-guide' => [
+        'title' => 'Pilgrim & Visitor Guide — Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur',
+        'description' => 'Comprehensive visitor guide for pilgrims to Jambudweep Hastinapur: temple Darshan timings, how to reach from Delhi/Meerut, Dharamshala accommodation, pure Jain Bhojanalaya rules, and visitor FAQs.',
+        'image' => $baseUrl . '/use-assets/11.jpg',
+    ],
     '/virtual-tour' => [
         'title' => 'Virtual Jambudweep Tour — Interactive Hastinapur Campus Darshan',
         'description' => 'Take an interactive virtual tour of Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur featuring verified campus photography, orientation map, and documentary exploration.',
@@ -151,4 +156,7 @@ $html = preg_replace('/<meta\s+property="twitter:description"\s+content="[^"]*"\
 $html = preg_replace('/<meta\s+property="twitter:image"\s+content="[^"]*"\s*\/?>/i', '<meta property="twitter:image" content="' . $img . '" />', $html, 1);
 
 header('Content-Type: text/html; charset=UTF-8');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: 0');
 echo $html;
