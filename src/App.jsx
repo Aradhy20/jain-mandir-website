@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
 import ProtectedRoute from './admin/components/ProtectedRoute';
@@ -57,6 +57,7 @@ function App() {
           <Route path="about" element={<About />} />
           <Route path="leaders" element={<Leaders />} />
           <Route path="leaders/gyanmati-mataji" element={<GyanmatiMatajiBiography />} />
+          <Route path="gyanmati-mataji" element={<GyanmatiMatajiBiography />} />
           <Route path="gallery" element={<GalleryPage />} />
           <Route path="events" element={<Events />} />
           <Route path="jambudweep" element={<Jambudweep />} />
@@ -73,6 +74,7 @@ function App() {
           <Route path="jain-library/:slug" element={<LibraryBookDetail />} />
           <Route path="privacy-policy" element={<PrivacyPolicy />} />
           <Route path="terms" element={<TermsOfUse />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
 
         {/* Admin Dashboard Routes */}

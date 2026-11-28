@@ -38,6 +38,11 @@ $routes = [
         'description' => 'Complete biography of Ganini Pramukh Shri 105 Gyanmati Mataji: early life as Maina (1934), renunciation (1952), Aryika Deeksha (1956), Jambudweep vision, and 350+ literary works.',
         'image' => $baseUrl . '/jambudweep/gyanmati_mataji.png',
     ],
+    '/gyanmati-mataji' => [
+        'title' => 'Param Pujya Ganini Pramukh Aryika Shiromani Shri 105 Gyanmati Mataji — Biography & Legacy',
+        'description' => 'Complete biography of Ganini Pramukh Shri 105 Gyanmati Mataji: early life as Maina (1934), renunciation (1952), Aryika Deeksha (1956), Jambudweep vision, and 350+ literary works.',
+        'image' => $baseUrl . '/jambudweep/gyanmati_mataji.png',
+    ],
     '/virtual-tour' => [
         'title' => 'Virtual Jambudweep Tour — Interactive Hastinapur Campus Darshan',
         'description' => 'Take an interactive virtual tour of Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur featuring verified campus photography, orientation map, and documentary exploration.',
