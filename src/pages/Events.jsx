@@ -31,7 +31,7 @@ export default function Events() {
     return () => { active = false; };
   }, []);
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
   const upcomingEvents = cmsEvents.filter((ev) => !ev.event_date || ev.event_date.slice(0, 10) >= today);
   const pastCmsEvents = cmsEvents.filter((ev) => ev.event_date && ev.event_date.slice(0, 10) < today);
 
