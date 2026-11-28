@@ -1,0 +1,18 @@
+module,dashboard_ui,api,database,create,edit,delete,public_sync,security,notes
+Dashboard Overview,PASS,PASS,PASS,NOT APPLICABLE,NOT APPLICABLE,NOT APPLICABLE,PASS,PASS,Real DB counts + Super Admin health/cache/logs
+Users & Roles (/admin/users),PASS,PASS,PASS,PASS,PASS,PASS,NOT APPLICABLE,PASS,5 roles + suspend + revoke sessions + self-guard
+Videos & YouTube Channel,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,Metadata lookup + RSS sync + attribution
+Announcements,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,Active/draft filtering verified
+Homepage Sections,PASS,PASS,PASS,NOT APPLICABLE,PASS,NOT APPLICABLE,PASS,PASS,Fixed {homepageSection} route binding
+Landmarks & Virtual Tour,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,9 stops + tour_enabled sync
+Jain Digital Library,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,378 books + cover/PDF + dedup related
+Historical Timeline,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,Syncs to /history & Home
+FAQs,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,Active/inactive filtering
+Blogs,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,Published/unpublished filtering
+Gallery,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,Fixed {galleryItem} route binding; rejects .php uploads
+Events,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,Syncs to /events (Asia/Kolkata); lacks draft toggle
+News,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,Fixed {newsItem} route binding; lacks draft toggle
+Contact & Enquiries,FAIL,PARTIAL,PASS,PASS,FAIL,FAIL,NOT APPLICABLE,PASS,POST /api/contact saves to DB; no Admin viewer UI yet
+Gyanmati Mataji Biography,NOT APPLICABLE,NOT APPLICABLE,NOT APPLICABLE,NOT APPLICABLE,NOT APPLICABLE,NOT APPLICABLE,PASS,NOT APPLICABLE,Static React component (by current design)
+Donations,NOT APPLICABLE,NOT APPLICABLE,NOT APPLICABLE,NOT APPLICABLE,NOT APPLICABLE,NOT APPLICABLE,PASS,PASS,Static Trust verification notice (no gateway)
+SEO Management,NOT APPLICABLE,NOT APPLICABLE,NOT APPLICABLE,NOT APPLICABLE,NOT APPLICABLE,NOT APPLICABLE,PASS,PASS,Code-managed allowlist in seo-meta.php + useDocumentMeta

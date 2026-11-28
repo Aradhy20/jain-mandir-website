@@ -34,9 +34,9 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 
     // Admin CRUD Routes
     Route::apiResource('blogs', BlogController::class)->except(['index', 'show']);
-    Route::apiResource('gallery', GalleryController::class)->except(['index', 'show']);
+    Route::apiResource('gallery', GalleryController::class)->except(['index', 'show'])->parameters(['gallery' => 'galleryItem']);
     Route::apiResource('events', EventController::class)->except(['index', 'show']);
-    Route::apiResource('news', NewsController::class)->except(['index', 'show']);
+    Route::apiResource('news', NewsController::class)->except(['index', 'show'])->parameters(['news' => 'newsItem']);
     Route::apiResource('videos', DevotionalVideoController::class)->except(['index', 'show']);
     Route::post('/videos/lookup-metadata', [DevotionalVideoController::class, 'lookupMetadata']);
     Route::post('/videos/{video}/bhajan-of-the-day', [DevotionalVideoController::class, 'setBhajanOfTheDay']);
@@ -54,7 +54,7 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::apiResource('timeline', HistoricalTimelineController::class)->except(['index', 'show']);
     Route::apiResource('landmarks', JambudweepLandmarkController::class)->except(['index', 'show']);
     Route::apiResource('faqs', FaqController::class)->except(['index', 'show']);
-    Route::apiResource('homepage-sections', HomepageSectionController::class)->only(['index', 'show', 'update']);
+    Route::apiResource('homepage-sections', HomepageSectionController::class)->only(['index', 'show', 'update'])->parameters(['homepage-sections' => 'homepageSection']);
     Route::post('/homepage-sections/{homepageSection}/toggle', [HomepageSectionController::class, 'toggleVisibility']);
 
     // Admin Jain Digital Knowledge Library Routes
