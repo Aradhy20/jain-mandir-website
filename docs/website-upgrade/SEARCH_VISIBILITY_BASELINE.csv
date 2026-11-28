@@ -1,0 +1,13 @@
+metric,measurement_source,baseline_2026_11_28,status,day_30_target,day_60_target,day_90_target,notes
+Indexed important URLs,Google Search Console,BLOCKED,BLOCKED,16/16 sitemap URLs,16/16 + key book pages,16/16 + top book pages,Owner must export GSC Index Coverage & submit updated sitemap.xml
+Organic clicks (16m),Google Search Console,BLOCKED,BLOCKED,Baseline recorded,Growth vs Day 30,Growth vs Day 60,Export Performance CSV from GSC
+Organic impressions (16m),Google Search Console,BLOCKED,BLOCKED,Baseline recorded,Growth vs Day 30,Growth vs Day 60,Export Performance CSV from GSC
+Average position (16m),Google Search Console,BLOCKED,BLOCKED,Baseline recorded,Improve non-branded EN/HI,Top 5 for core brand + cosmology,Export Performance CSV from GSC
+Organic CTR (16m),Google Search Console,BLOCKED,BLOCKED,Baseline recorded,Improve via meta descriptions,Improve via FAQ rich results,Export Performance CSV from GSC
+Branded search visibility,Google Search Console + Web Search,Indexed (cited #3 EN),PASS,All brand routes indexed,Hindi brand queries cited,Top official citation EN+HI,Confirmed site:jambudweephastinapur.com indexed
+Non-branded keyword visibility,Google Search Console,BLOCKED,BLOCKED,Baseline recorded,Track top 18 EN + 14 HI terms,Expand pilgrimage & cosmology terms,Requires GSC query export
+Local discovery (Maps views/calls),Google Business Profile,BLOCKED,BLOCKED,GBP verified & hours synced,Photos & Q&A updated,Track monthly direction clicks,Verify Darshan hours discrepancy first
+Referring domains,Backlink provider / GSC Links,BLOCKED,BLOCKED,Baseline exported,Institutional links requested,5+ new institutional links,Do not use paid/spam links
+AI source citations (20-prompt test),Manual AI citation test,3/20 cited (EN only),PASS (baseline),8/20 cited,12/20 cited,15/20 cited (EN+HI),Hindi queries currently 0 citations
+AI mention frequency,Manual AI citation test,14/20 topic mentions,PASS (baseline),16/20,18/20,19/20,Focus on distinguishing Hastinapur vs Mangi-Tungi
+Core Web Vitals (LCP/CLS/INP),Lighthouse / CrUX,BLOCKED,BLOCKED,Baseline Lighthouse run,React.lazy code splitting,All routes Green CWV,Main JS bundle currently 723.4 kB raw (182 kB gzip)
