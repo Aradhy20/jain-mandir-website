@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { 
     LayoutDashboard, 
@@ -15,6 +15,7 @@ import {
     LogOut, 
     Home,
     BookOpen,
+    Users,
     Menu,
     X 
 } from 'lucide-react';
@@ -24,6 +25,27 @@ const AdminLayout = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [currentUser, setCurrentUser] = useState(() => {
+        try {
+            const raw = localStorage.getItem('admin_user');
+            return raw ? JSON.parse(raw) : null;
+        } catch {
+            return null;
+        }
+    });
+
+    useEffect(() => {
+        let active = true;
+        client.get('/me')
+            .then((res) => {
+                if (active && res.data) {
+                    setCurrentUser(res.data);
+                    localStorage.setItem('admin_user', JSON.stringify(res.data));
+                }
+            })
+            .catch(() => {});
+        return () => { active = false; };
+    }, []);
 
     const handleLogout = async () => {
         try {
@@ -32,6 +54,7 @@ const AdminLayout = () => {
             console.error('Error logging out on server:', err);
         } finally {
             localStorage.removeItem('admin_token');
+            localStorage.removeItem('admin_user');
             navigate('/admin/login');
         }
     };
@@ -49,6 +72,9 @@ const AdminLayout = () => {
         { name: 'Gallery', icon: <ImageIcon size={18} />, path: '/admin/gallery' },
         { name: 'Events', icon: <Calendar size={18} />, path: '/admin/events' },
         { name: 'News', icon: <Newspaper size={18} />, path: '/admin/news' },
+        ...(currentUser?.is_super_admin
+            ? [{ name: 'Users & Roles', icon: <Users size={18} />, path: '/admin/users' }]
+            : []),
     ];
 
     return (
@@ -117,6 +143,15 @@ const AdminLayout = () => {
                 </nav>
 
                 <div className="p-4 border-t border-white/10 space-y-2">
+                    {currentUser && (
+                        <div className="px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/5 mb-2">
+                            <p className="text-xs font-semibold text-white truncate">{currentUser.name}</p>
+                            <p className="text-[11px] text-white/40 truncate">{currentUser.email}</p>
+                            <span className="inline-block mt-1 text-[10px] uppercase tracking-wider font-bold text-amber-400">
+                                {currentUser.is_super_admin ? 'Super Admin' : (currentUser.role || 'Admin')}
+                            </span>
+                        </div>
+                    )}
                     <Link
                         to="/"
                         target="_blank"

@@ -33,6 +33,7 @@ import ManageHomepage from './admin/pages/ManageHomepage';
 import ManageLandmarks from './admin/pages/ManageLandmarks';
 import ManageTimeline from './admin/pages/ManageTimeline';
 import ManageFaqs from './admin/pages/ManageFaqs';
+import ManageUsers from './admin/pages/ManageUsers';
 import ProtectedRoute from './admin/components/ProtectedRoute';
 
 function App() {
@@ -82,6 +83,7 @@ function App() {
           <Route path="gallery" element={<ManageGallery />} />
           <Route path="events" element={<ManageEvents />} />
           <Route path="news" element={<ManageNews />} />
+          <Route path="users" element={<ManageUsers />} />
         </Route>
       </Routes>
     </BrowserRouter>

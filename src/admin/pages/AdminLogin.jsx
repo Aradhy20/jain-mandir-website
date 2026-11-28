@@ -22,6 +22,9 @@ const AdminLogin = () => {
             });
 
             localStorage.setItem('admin_token', response.data.token);
+            if (response.data.user) {
+                localStorage.setItem('admin_user', JSON.stringify(response.data.user));
+            }
             navigate('/admin');
         } catch (err) {
             if (err.response?.status === 429) {

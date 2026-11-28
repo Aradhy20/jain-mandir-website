@@ -44,12 +44,30 @@ class User extends Authenticatable
     }
 
     /**
+     * Check if user has super administrator privileges.
+     */
+    public function isSuperAdmin(): bool
+    {
+        return $this->isAdmin() && ($this->role === 'super_admin');
+    }
+
+    /**
      * Explicitly grant or revoke administrator privileges.
      * Only to be called by trusted administrative processes.
      */
     public function setAdmin(bool $status = true): self
     {
         $this->forceFill(['is_admin' => $status]);
+        return $this;
+    }
+
+    /**
+     * Explicitly assign a role ('super_admin', 'admin', 'editor', 'user').
+     * Excluded from mass-assignment for security.
+     */
+    public function setRole(string $role): self
+    {
+        $this->forceFill(['role' => $role]);
         return $this;
     }
 }

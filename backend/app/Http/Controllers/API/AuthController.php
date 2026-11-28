@@ -40,6 +40,8 @@ class AuthController extends Controller
                 'name' => $user->name,
                 'email' => $user->email,
                 'is_admin' => (bool) $user->is_admin,
+                'role' => $user->role ?? ($user->is_admin ? 'admin' : 'user'),
+                'is_super_admin' => $user->isSuperAdmin(),
             ]
         ]);
     }
@@ -61,6 +63,8 @@ class AuthController extends Controller
             'name' => $user->name,
             'email' => $user->email,
             'is_admin' => (bool) $user->is_admin,
+            'role' => $user->role ?? ($user->is_admin ? 'admin' : 'user'),
+            'is_super_admin' => $user->isSuperAdmin(),
         ]);
     }
 }

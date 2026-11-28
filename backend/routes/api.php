@@ -17,6 +17,7 @@ use App\Http\Controllers\API\FaqController;
 use App\Http\Controllers\API\HomepageSectionController;
 use App\Http\Controllers\API\DashboardController;
 use App\Http\Controllers\API\LibraryController;
+use App\Http\Controllers\API\UserManagementController;
 use App\Http\Controllers\ContactController;
 
 // Auth Routes with brute force rate limiting
@@ -65,6 +66,13 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/library/books/{libraryBook}/upload-pdf', [LibraryController::class, 'uploadPdf']);
     Route::get('/library/books/{libraryBook}/preview-pdf', [LibraryController::class, 'previewPdf']);
     Route::post('/library/import-csv', [LibraryController::class, 'importCsv']);
+    // Super Admin User Management Routes
+    Route::middleware('super_admin')->group(function () {
+        Route::get('/admin/users', [UserManagementController::class, 'index']);
+        Route::post('/admin/users', [UserManagementController::class, 'store']);
+        Route::put('/admin/users/{user}', [UserManagementController::class, 'update']);
+        Route::delete('/admin/users/{user}', [UserManagementController::class, 'destroy']);
+    });
 });
 
 // Public Content Routes
