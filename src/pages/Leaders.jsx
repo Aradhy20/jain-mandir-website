@@ -2,8 +2,16 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import leadersData from '../data/leadersData.json';
 import { Book, Award } from 'lucide-react';
+import { useDocumentMeta } from '../utils/seo';
 
 export default function Leaders() {
+  useDocumentMeta({
+    title: 'Spiritual Guides & Institutional Leaders — Jambudweep Hastinapur',
+    description: 'Meet Pujya Ganini Pramukh Aryika Shri 105 Gyanmati Mataji, Aryika Chandnamati Mataji, Swami Ravindra Kirti Ji, and the Sansthan leadership.',
+    canonicalUrl: 'https://jambudweephastinapur.com/leaders',
+    ogImage: 'https://jambudweephastinapur.com/jambudweep/gyanmati_mataji.png',
+  });
+
   const { about_mataji, leaders, institution } = leadersData;
 
   return (

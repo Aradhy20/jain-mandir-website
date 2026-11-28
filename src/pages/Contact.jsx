@@ -1,8 +1,15 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Phone, Mail, Globe, Send, CheckCircle } from 'lucide-react';
+import { useDocumentMeta } from '../utils/seo';
 
 export default function Contact() {
+  useDocumentMeta({
+    title: 'Contact & Visit Jambudweep Hastinapur — Address, Timings & Inquiry',
+    description: 'Plan your pilgrimage to Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur. Find Ashram phone numbers, address, and send an inquiry.',
+    canonicalUrl: 'https://jambudweephastinapur.com/contact',
+  });
+
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');

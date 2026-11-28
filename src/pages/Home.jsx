@@ -1,4 +1,5 @@
 import React from 'react';
+import { useDocumentMeta } from '../utils/seo';
 import HeroSlider from '../components/Home/HeroSlider';
 import DivineUpdates from '../components/Home/DivineUpdates';
 import Blessing from '../components/Home/Blessing';
@@ -17,6 +18,13 @@ import Gallery from '../components/Home/Gallery';
 import NewsBlogs from '../components/Home/NewsBlogs';
 
 export default function Home() {
+  useDocumentMeta({
+    title: 'Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur — Official Portal',
+    description: 'Official portal of Jambudweep Hastinapur: explore the 101-ft Mount Sumeru, Kamal Mandir, Virtual Tour, Jain Digital Knowledge Library, and Pravachans of Ganini Gyanmati Mataji.',
+    canonicalUrl: 'https://jambudweephastinapur.com/',
+    ogImage: 'https://jambudweephastinapur.com/use-assets/16.jpg',
+  });
+
   return (
     <>
       {/* 1. Enhanced Sequential Video Hero */}

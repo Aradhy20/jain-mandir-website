@@ -15,6 +15,8 @@ import Leaders from './pages/Leaders';
 import BhajansVideos from './pages/BhajansVideos';
 import JainLibrary from './pages/JainLibrary';
 import LibraryBookDetail from './pages/LibraryBookDetail';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfUse from './pages/TermsOfUse';
 import VirtualTour from './pages/VirtualTour';
 import ManageLibrary from './admin/pages/ManageLibrary';
 import HistoricalTimelinePage from './pages/HistoricalTimelinePage';
@@ -59,6 +61,8 @@ function App() {
           <Route path="virtual-tour" element={<VirtualTour />} />
           <Route path="jain-library" element={<JainLibrary />} />
           <Route path="jain-library/:slug" element={<LibraryBookDetail />} />
+          <Route path="privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="terms" element={<TermsOfUse />} />
         </Route>
 
         {/* Admin Dashboard Routes */}

@@ -1,7 +1,15 @@
 import React from 'react';
 import HistoricalTimeline from '../components/Home/HistoricalTimeline';
+import { useDocumentMeta } from '../utils/seo';
 
 export default function HistoricalTimelinePage() {
+  useDocumentMeta({
+    title: 'Historical Milestones of Jambudweep (1974–Present) — Hastinapur',
+    description: 'Chronological timeline of Shri Digambar Jain Atishaya Kshetra Jambudweep from Ganini Gyanmati Mataji’s 1974 vow to Mount Sumeru, Kamal Mandir, and global milestones.',
+    canonicalUrl: 'https://jambudweephastinapur.com/history',
+    ogImage: 'https://jambudweephastinapur.com/jambudweep/gyanmati_mataji.png',
+  });
+
   return (
     <div className="bg-background min-h-screen pt-28 pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4">

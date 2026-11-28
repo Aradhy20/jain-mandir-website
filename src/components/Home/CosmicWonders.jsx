@@ -23,7 +23,7 @@ const wonders = [
     description: "The world's tallest single-stone statue of Lord Rishabhdev, located at Mangi-Tungi. This Guinness World Record monument symbolizes universal non-violence (Ahimsa) and stands as a testament to unparalleled devotion and modern engineering, inspired by the vision of Ganinipramukh Shri Gyanmati Mataji.",
     image: "/use-assets/22.jpg",
     icon: Milestone,
-    stats: "World Record"
+    stats: "Mangi-Tungi • World Record"
   },
   {
     title: "Meditation Temple (Dhyan Mandir)",

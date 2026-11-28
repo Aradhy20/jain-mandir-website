@@ -1,9 +1,17 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, Book, Globe, Heart, ShieldCheck, Zap } from 'lucide-react';
+import { useDocumentMeta } from '../utils/seo';
 
 
 export default function About() {
+  useDocumentMeta({
+    title: 'About Jambudweep Hastinapur — History, Mission & Sansthan',
+    description: 'Learn about Shri Digambar Jain Atishaya Kshetra Jambudweep, Digambar Jain Trilok Shodh Sansthan, and the vision of Pujya Ganini Gyanmati Mataji.',
+    canonicalUrl: 'https://jambudweephastinapur.com/about',
+    ogImage: 'https://jambudweephastinapur.com/use-assets/18.jpg',
+  });
+
   return (
     <div className="pt-20 pb-24 bg-background min-h-screen relative overflow-hidden">
       {/* Background Decorative Elements */}

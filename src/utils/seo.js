@@ -1,24 +1,58 @@
 import { useEffect } from 'react';
 
+function upsertMeta(selector, attrName, attrValue, content) {
+  let el = document.querySelector(selector);
+  let created = false;
+  const prevContent = el ? el.getAttribute('content') : null;
+  if (!el && content) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+    created = true;
+  }
+  if (el && content) {
+    el.setAttribute('content', content);
+  }
+  return () => {
+    if (!el) return;
+    if (created && el.parentNode) {
+      el.parentNode.removeChild(el);
+    } else if (prevContent !== null) {
+      el.setAttribute('content', prevContent);
+    }
+  };
+}
+
 /**
  * Dynamically updates document title, meta description, canonical link,
- * and optional JSON-LD structured data for route-level SEO.
+ * Open Graph / Twitter metadata, and optional JSON-LD structured data for route-level SEO.
  */
-export function useDocumentMeta({ title, description, canonicalUrl, structuredData }) {
+export function useDocumentMeta({ title, description, canonicalUrl, ogImage, structuredData }) {
   useEffect(() => {
     const prevTitle = document.title;
     if (title) {
       document.title = title;
     }
 
-    let metaDesc = document.querySelector('meta[name="description"]');
-    const prevDesc = metaDesc ? metaDesc.getAttribute('content') : null;
-    if (metaDesc && description) {
-      metaDesc.setAttribute('content', description);
-    }
+    const cleanups = [
+      upsertMeta('meta[name="description"]', 'name', 'description', description),
+      upsertMeta('meta[property="og:title"]', 'property', 'og:title', title),
+      upsertMeta('meta[property="og:description"]', 'property', 'og:description', description),
+      upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl),
+      upsertMeta('meta[property="og:image"]', 'property', 'og:image', ogImage),
+      upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title),
+      upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description),
+    ];
 
     let canonical = document.querySelector('link[rel="canonical"]');
+    let createdCanonical = false;
     const prevCanonical = canonical ? canonical.getAttribute('href') : null;
+    if (!canonical && canonicalUrl) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+      createdCanonical = true;
+    }
     if (canonical && canonicalUrl) {
       canonical.setAttribute('href', canonicalUrl);
     }
@@ -36,11 +70,15 @@ export function useDocumentMeta({ title, description, canonicalUrl, structuredDa
 
     return () => {
       document.title = prevTitle;
-      if (metaDesc && prevDesc) metaDesc.setAttribute('content', prevDesc);
-      if (canonical && prevCanonical) canonical.setAttribute('href', prevCanonical);
+      cleanups.forEach((fn) => fn());
+      if (createdCanonical && canonical && canonical.parentNode) {
+        canonical.parentNode.removeChild(canonical);
+      } else if (canonical && prevCanonical) {
+        canonical.setAttribute('href', prevCanonical);
+      }
       if (scriptEl && scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
     };
-  }, [title, description, canonicalUrl, structuredData]);
+  }, [title, description, canonicalUrl, ogImage, structuredData]);
 }
 
 /**

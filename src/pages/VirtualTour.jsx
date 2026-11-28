@@ -66,6 +66,7 @@ export default function VirtualTour() {
     description:
       'Take an interactive virtual tour of Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur featuring verified aerial and campus photography, interactive orientation map, and documentary exploration.',
     canonicalUrl: 'https://jambudweephastinapur.com/virtual-tour',
+    ogImage: 'https://jambudweephastinapur.com/use-assets/16.jpg',
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'TouristAttraction',

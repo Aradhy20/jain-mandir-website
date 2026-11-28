@@ -207,15 +207,36 @@ class LibraryController extends Controller
         }
 
         // Gather related published works (same edition_group, explicit related IDs, or same category)
+        $normalizeWorkKey = static function (LibraryBook $item): string {
+            $raw = strtolower(($item->english_title ?? '') . '|' . ($item->volume_part ?? ''));
+            return preg_replace('/[^a-z0-9]/', '', $raw) ?: (string) $item->id;
+        };
+
+        $currentKey = $normalizeWorkKey($book);
+        $currentPrefix = preg_replace('/-part-\d+$/', '', (string) $book->slug);
+
         $relatedQuery = LibraryBook::published()->where('id', '!=', $book->id);
         $related = collect();
+        $seenKeys = [$currentKey => true];
 
         if ($book->edition_group) {
-            $related = (clone $relatedQuery)
+            $groupItems = (clone $relatedQuery)
                 ->where('edition_group', $book->edition_group)
                 ->orderBy('bibliography_number')
-                ->limit(6)
-                ->get();
+                ->orderBy('id')
+                ->get()
+                ->sortByDesc(fn (LibraryBook $item) => str_starts_with((string) $item->slug, $currentPrefix) ? 1 : 0);
+
+            foreach ($groupItems as $item) {
+                $key = $normalizeWorkKey($item);
+                if (! isset($seenKeys[$key])) {
+                    $seenKeys[$key] = true;
+                    $related->push($item);
+                    if ($related->count() >= 6) {
+                        break;
+                    }
+                }
+            }
         }
 
         if ($related->count() < 6) {
@@ -225,9 +246,19 @@ class LibraryController extends Controller
                 ->where('category', $book->category)
                 ->orderByDesc('is_featured')
                 ->orderBy('bibliography_number')
-                ->limit(6 - $related->count())
+                ->limit(18)
                 ->get();
-            $related = $related->concat($more);
+
+            foreach ($more as $item) {
+                $key = $normalizeWorkKey($item);
+                if (! isset($seenKeys[$key])) {
+                    $seenKeys[$key] = true;
+                    $related->push($item);
+                    if ($related->count() >= 6) {
+                        break;
+                    }
+                }
+            }
         }
 
         return response()->json([

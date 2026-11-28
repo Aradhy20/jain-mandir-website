@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useDocumentMeta } from '../utils/seo';
 import { 
   Globe, 
   MapPin, 
@@ -236,6 +237,13 @@ const galleryImages = [
 ];
 
 export default function Jambudweep() {
+  useDocumentMeta({
+    title: 'Jambudweep Complex & Cosmological Monuments — Hastinapur',
+    description: 'Explore the 250-ft Jambudweep model, 101-ft Mount Sumeru, Kamal Mandir, Terahdweep Jinayalaya, Teenlok Tower, and pilgrim facilities at Hastinapur.',
+    canonicalUrl: 'https://jambudweephastinapur.com/jambudweep',
+    ogImage: 'https://jambudweephastinapur.com/use-assets/16.jpg',
+  });
+
   const [selectedImg, setSelectedImg] = useState(null);
   const [filter, setFilter] = useState('All');
 
