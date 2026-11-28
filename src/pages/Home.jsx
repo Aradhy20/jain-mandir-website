@@ -4,7 +4,7 @@ import HeroSlider from '../components/Home/HeroSlider';
 import DivineUpdates from '../components/Home/DivineUpdates';
 import Blessing from '../components/Home/Blessing';
 import AboutSection from '../components/Home/AboutSection';
-import BhajanOfTheDay from '../components/Home/BhajanOfTheDay';
+import DevotionalExperienceSection from '../components/Home/DevotionalExperienceSection';
 import CosmicWonders from '../components/Home/CosmicWonders';
 import PravachanSection from '../components/Home/PravachanSection';
 import ExploreJambudweep from '../components/Home/ExploreJambudweep';
@@ -38,8 +38,8 @@ export default function Home() {
       {/* 4. Original About Section - Global Research Hub */}
       <AboutSection />
 
-      {/* 5. New Bhajan of the Day - Featured Devotion with Safe YouTube Embed */}
-      <BhajanOfTheDay />
+      {/* 5. Experience Jain Devotion - Featured Video & Devotional Pathways */}
+      <DevotionalExperienceSection />
 
       {/* 6. Original Cosmic Wonders of Jambudweep */}
       <CosmicWonders />

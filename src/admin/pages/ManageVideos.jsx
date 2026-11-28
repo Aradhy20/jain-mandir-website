@@ -25,11 +25,17 @@ import { extractYouTubeId, getYouTubeThumbnailUrl, getYouTubeEmbedUrl } from '..
 import ChannelManagementPanel from '../components/ChannelManagementPanel';
 
 const CATEGORIES = [
+    { value: 'Bhajan', label: 'Bhajan (भजन संग्रह)' },
     { value: 'Jain Bhajan', label: 'Jain Bhajan (जैन भजन)' },
     { value: 'Bhajans Dedicated to Gyanmati Mataji', label: 'Bhajans Dedicated to Gyanmati Mataji' },
     { value: 'Songs Written by Aryika Chandnamati Mataji', label: 'Songs Written by Aryika Chandnamati Mataji' },
     { value: 'Gyanmati Mataji — Pravachan & Recitations', label: 'Gyanmati Mataji — Pravachan & Recitations' },
+    { value: 'Pravachan', label: 'Pravachan (प्रवचन)' },
     { value: 'Gyanmati Mataji Pravachan', label: 'Gyanmati Mataji Pravachan (माताजी प्रवचन)' },
+    { value: 'Virtual Tour', label: 'Virtual Tour (वर्चुअल दर्शन)' },
+    { value: 'Jain Heritage', label: 'Jain Heritage (जैन धरोहर)' },
+    { value: 'Religious Ceremony', label: 'Religious Ceremony (धार्मिक अनुष्ठान)' },
+    { value: 'Educational Video', label: 'Educational Video (शैक्षणिक वीडियो)' },
     { value: 'Jain Stuti & Aarti', label: 'Jain Stuti & Aarti' },
     { value: 'Jambudweep and Hastinapur Devotional Songs', label: 'Jambudweep & Hastinapur Devotional Songs' },
     { value: 'General Jain Bhajans', label: 'General Jain Bhajans' },
@@ -45,7 +51,6 @@ const CATEGORIES = [
     { value: 'Temple Darshan', label: 'Temple Darshan (मंदिर दर्शन)' },
     { value: 'Gyananjali Mahotsav', label: 'Gyananjali Mahotsav (ज्ञानांजलि महोत्सव)' },
     { value: 'Bhajan by Gyanmati Mataji', label: 'Bhajan by Gyanmati Mataji' },
-    { value: 'Pravachan', label: 'Pravachan (प्रवचन)' },
     { value: 'Institutional Videos', label: 'Institutional Videos' },
     { value: 'Other Channel Videos', label: 'Other Channel Videos' },
 ];
@@ -188,12 +193,12 @@ export default function ManageVideos() {
     const handleSetBhajanOfTheDay = async (id) => {
         try {
             await client.post(`/videos/${id}/bhajan-of-the-day`);
-            setActionMsg('Featured Bhajan of the Day updated successfully!');
+            setActionMsg('Featured Homepage Devotion updated successfully!');
             setTimeout(() => setActionMsg(null), 3000);
             fetchVideos();
         } catch (err) {
-            console.error('Error setting Bhajan of the Day:', err);
-            setErrorMsg('Failed to set as Bhajan of the Day.');
+            console.error('Error setting Featured Devotion:', err);
+            setErrorMsg('Failed to set as Featured Devotion.');
         }
     };
 
@@ -607,9 +612,9 @@ export default function ManageVideos() {
                                             <button
                                                 onClick={() => handleSetBhajanOfTheDay(vid.id)}
                                                 className="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 text-xs font-semibold flex items-center gap-1 transition"
-                                                title="Make this the Bhajan of the Day"
+                                                title="Feature this video on Homepage as the primary devotional video"
                                             >
-                                                <Star size={12} /> Make Daily Bhajan
+                                                <Star size={12} /> Set as Homepage Feature
                                             </button>
                                         )}
                                         {vid.video_id && (

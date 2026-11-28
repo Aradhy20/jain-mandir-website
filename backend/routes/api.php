@@ -92,6 +92,7 @@ Route::get('/news/{newsItem}', [NewsController::class, 'show']);
 // Public Devotional Video & Bhajan Routes
 Route::get('/videos', [DevotionalVideoController::class, 'index']);
 Route::get('/videos/featured-bhajan', [DevotionalVideoController::class, 'featuredBhajan']);
+Route::get('/videos/featured-devotion', [DevotionalVideoController::class, 'featuredBhajan']);
 Route::get('/videos/pravachans', [DevotionalVideoController::class, 'pravachans']);
 Route::get('/videos/{video}', [DevotionalVideoController::class, 'show']);
 Route::get('/youtube-channel', [YouTubeChannelController::class, 'publicShow']);

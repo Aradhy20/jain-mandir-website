@@ -16,6 +16,7 @@ class DevotionalVideoController extends Controller
      * Allowed video categories.
      */
     public const CATEGORIES = [
+        'Bhajan',
         'Jain Bhajan',
         'Bhajan by Gyanmati Mataji',
         'Bhajans Dedicated to Gyanmati Mataji',
@@ -38,6 +39,10 @@ class DevotionalVideoController extends Controller
         'Terahdweep and Jain Cosmology',
         'Temple Darshan',
         'Temple Darshan Videos',
+        'Virtual Tour',
+        'Jain Heritage',
+        'Religious Ceremony',
+        'Educational Video',
         'Gyananjali Mahotsav',
         'Spiritual Discourse',
         'Institutional Videos',
@@ -126,11 +131,25 @@ class DevotionalVideoController extends Controller
         // Fallback to highest priority featured bhajan if none explicitly marked
         if (! $bhajan) {
             $bhajan = DevotionalVideo::published()
-                ->whereIn('category', ['Jain Bhajan', 'Bhajan by Gyanmati Mataji', 'Jain Stavan'])
+                ->whereIn('category', [
+                    'Bhajans Dedicated to Gyanmati Mataji',
+                    'Bhajan by Gyanmati Mataji',
+                    'Songs Written by Aryika Chandnamati Mataji',
+                    'Jain Bhajan',
+                    'Bhajan',
+                    'Jain Stavan'
+                ])
                 ->where('is_featured', true)
                 ->first()
                 ?? DevotionalVideo::published()
-                    ->whereIn('category', ['Jain Bhajan', 'Bhajan by Gyanmati Mataji', 'Jain Stavan'])
+                    ->whereIn('category', [
+                        'Bhajans Dedicated to Gyanmati Mataji',
+                        'Bhajan by Gyanmati Mataji',
+                        'Songs Written by Aryika Chandnamati Mataji',
+                        'Jain Bhajan',
+                        'Bhajan',
+                        'Jain Stavan'
+                    ])
                     ->first();
         }
 
