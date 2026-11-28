@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useDocumentMeta } from '../utils/seo';
+import JambudweepEducationGuide from '../components/Jambudweep/JambudweepEducationGuide';
 import { 
   Globe, 
   MapPin, 
@@ -33,37 +34,52 @@ const CroppedImage = ({ src, alt, crop, className = "" }) => {
   );
 };
 
-// Extracted Data from Scanned Pages
+// Reconciled Institutional Milestones (Encyclopedia of Jainism & Campus Records)
 const jambudweepTimeline = [
   {
-    year: "Ancient Era",
-    title: "The Cradle of Tirthankaras",
-    desc: "Hastinapur served as the birthplace of the 16th, 17th, and 18th Tirthankaras (Shantinath, Kunthunath, and Arhanath). It is the sacred land where Emperor Bharat established the capital of Bharatvarsh."
-  },
-  {
     year: "1965",
-    title: "The Divine Vision",
-    desc: "While in meditation at Shravanabelagola, Ganinipramukh Shri Gyanmati Mataji had a profound vision of the 'Madhyalok' (middle universe). She later found this vision perfectly matched the descriptions in the ancient scripture 'Tiloyapannatti'."
+    title: "Cosmological Vision at Shravanabelagola",
+    desc: "During Chaturmas meditation at Vindhyagiri (Shravanabelagola), Pujya Ganini Gyanmati Mataji experienced a contemplative vision of Madhyaloka and Terahdweep, inspiring her study of Tiloyapannatti and Triloksar."
   },
   {
     year: "1972",
-    title: "Foundation Stone",
-    desc: "The foundation stone of the Jambudweep project was laid in June 1972, initiating the creation of the world's first three-dimensional model of Jain cosmology."
+    title: "Digambar Jain Trilok Shodh Sansthan",
+    desc: "Established under Mataji's inspiration to research Jain cosmology, publish classical texts, and plan the physical Jambudweep complex."
   },
   {
-    year: "1982",
-    title: "Jambudweep Gyanjyoti",
-    desc: "Prime Minister Indira Gandhi flagged off the 'Jambudweep Gyanjyoti' chariot from the Red Fort, Delhi. This historic 1045-day national journey spread the message of universal peace and Jain cosmology across India."
+    year: "July 1974",
+    title: "Land Acquisition at Hastinapur",
+    desc: "Land was acquired on Nashiya Marg in Hastinapur (birthplace of Tirthankaras Shantinath, Kunthunath, and Aranath) to initiate physical construction."
   },
   {
-    year: "1985",
-    title: "Grand Dedication",
-    desc: "The massive 250ft diameter Jambudweep model and the 101ft Mount Sumeru were completed and dedicated to the world. The 'Akhand Gyanjyoti' was established by P.V. Narasimha Rao."
+    year: "Feb 1975",
+    title: "Initial Jin Mandir & Mahavir Consecration",
+    desc: "The first Jin Mandir was constructed and a 10.25-foot Khadgasan idol of Bhagwan Mahavir Swami was consecrated."
   },
   {
-    year: "2008",
-    title: "Presidential Visit",
-    desc: "Her Excellency President Pratibha Patil visited Jambudweep for the World Peace Non-Violence Conference, acknowledging the site as a global center for spiritual and scientific research."
+    year: "Apr 1979",
+    title: "101-Foot Sumeru Parvat Completed",
+    desc: "The monumental 101-foot Mount Sumeru at the center of the Jambudweep circular model was completed according to institutional history."
+  },
+  {
+    year: "Jun 1982 – 1985",
+    title: "Gyan Jyoti Yatra & Grand Pratishtha",
+    desc: "The Jambudweep Gyan Jyoti Rath launched from Delhi in June 1982 for a 1,045-day national journey, culminating in the April–May 1985 Jinbimb Pratishthapana Mahotsav."
+  },
+  {
+    year: "1990 / 1998*",
+    title: "Kamal Mandir (Lotus Temple)",
+    desc: "The lotus-shaped shrine housing Bhagwan Mahavir. (*Institutional literature cites 1990 while some campus summaries cite 1998; flagged for Trustee confirmation.)"
+  },
+  {
+    year: "2007",
+    title: "Terahdweep Jinalaya Pratishtha",
+    desc: "Consecration of the Terahdweep Jinalaya representing 13 cosmological islands alongside the historic Golden Jubilee Chaturmas."
+  },
+  {
+    year: "2010",
+    title: "Three-Tirthankara Pratishtha",
+    desc: "Major Panchkalyanak Pratishtha honoring Bhagwan Shantinath, Kunthunath, and Aranath at Hastinapur."
   }
 ];
 
@@ -617,6 +633,9 @@ export default function Jambudweep() {
             </div>
           </div>
         </section>
+
+      {/* Comprehensive Educational & Cosmology Guide */}
+      <JambudweepEducationGuide />
 
       {/* ⏳ Timeline Section */}
       <section id="history-timeline" className="py-32 bg-background border-y border-gray-100">

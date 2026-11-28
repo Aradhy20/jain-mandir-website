@@ -10,6 +10,7 @@ import Jambudweep from './pages/Jambudweep';
 import GalleryPage from './pages/GalleryPage';
 import Donations from './pages/Donations';
 import Leaders from './pages/Leaders';
+import GyanmatiMatajiBiography from './pages/GyanmatiMatajiBiography';
 
 // New Public Spiritual Heritage Pages
 import BhajansVideos from './pages/BhajansVideos';
@@ -47,6 +48,7 @@ function App() {
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="leaders" element={<Leaders />} />
+          <Route path="leaders/gyanmati-mataji" element={<GyanmatiMatajiBiography />} />
           <Route path="gallery" element={<GalleryPage />} />
           <Route path="events" element={<Events />} />
           <Route path="jambudweep" element={<Jambudweep />} />

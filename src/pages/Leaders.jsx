@@ -1,7 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import leadersData from '../data/leadersData.json';
-import { Book, Award } from 'lucide-react';
+import { Book, Award, ArrowRight } from 'lucide-react';
 import { useDocumentMeta } from '../utils/seo';
 
 export default function Leaders() {
@@ -71,6 +72,21 @@ export default function Leaders() {
                     <p className="text-sm text-text-muted">Shatkhandagam Commentary</p>
                   </div>
                 </div>
+              </div>
+
+              <div className="pt-4 flex flex-wrap gap-4">
+                <Link
+                  to="/leaders/gyanmati-mataji"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-semibold text-sm hover:bg-primary-dark transition-colors shadow-md"
+                >
+                  Read Complete Biography &amp; Legacy <ArrowRight size={16} />
+                </Link>
+                <Link
+                  to="/jain-library"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-gray-200 text-text-main font-semibold text-sm hover:border-primary transition-colors"
+                >
+                  Browse 350+ Literary Works
+                </Link>
               </div>
             </motion.div>
           </div>

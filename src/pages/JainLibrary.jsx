@@ -314,7 +314,52 @@ export default function JainLibrary() {
                 <BookMarked size={16} />
                 <span>Official Granth Suchi (1–352)</span>
               </a>
+              <Link
+                to="/leaders/gyanmati-mataji"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition"
+              >
+                <span>Mataji’s Biography &amp; Legacy</span>
+              </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 1B. Literary Contribution Overview (8 Domains) */}
+      <section className="py-10 bg-white/70 border-b border-primary/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-primary">
+                साहित्यिक योगदान • Literary Legacy
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-text-main mt-1">
+                Eight Pillars of Pujya Gyanmati Mataji’s Authorship
+              </h2>
+            </div>
+            <Link
+              to="/leaders/gyanmati-mataji"
+              className="text-xs font-bold text-primary hover:underline shrink-0"
+            >
+              Read Full Biography →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            {[
+              { title: 'Agam & Siddhant Literature', desc: '16-volume Sanskrit commentary (Syadvad Chandrika) on Shatkhandagam, Mulachar, and Niyamsar.' },
+              { title: 'Philosophy & Commentaries', desc: 'Accessible Hindi & Sanskrit expositions on Samaysar, Ashtasahasri, and Dravyasangrah.' },
+              { title: 'Jain Vidhans & Rituals', desc: '162 Vidhan & Pujan works including Kalpadrum Mahamandal Vidhan and Tees Chobisi Vidhan.' },
+              { title: 'Jain Cosmology (Karananuyoga)', desc: 'Treatises on Trilok, Madhyaloka, and Jambudvipa that guided the Hastinapur model.' },
+              { title: 'Sanskrit Grammar', desc: 'Katyayana and Katantra grammar primers supporting classical scriptural study.' },
+              { title: 'Biographies & History', desc: 'Tirthankara biographies, Hastinapur–Ayodhya heritage studies, and institutional histories.' },
+              { title: 'Children’s Literature', desc: 'Bal Vikas moral stories and introductory Jain ethics primers for youth.' },
+              { title: 'Jain Devotional Literature', desc: 'Stotras, Bhajans, Aartis, and Stavan collections for daily temple devotion.' },
+            ].map((item) => (
+              <div key={item.title} className="p-4 rounded-2xl bg-white border border-primary/10 shadow-sm">
+                <h3 className="font-serif font-bold text-sm text-text-main mb-1">{item.title}</h3>
+                <p className="text-text-muted leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
