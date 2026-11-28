@@ -18,6 +18,12 @@ class DevotionalVideoController extends Controller
     public const CATEGORIES = [
         'Jain Bhajan',
         'Bhajan by Gyanmati Mataji',
+        'Bhajans Dedicated to Gyanmati Mataji',
+        'Songs Written by Aryika Chandnamati Mataji',
+        'Gyanmati Mataji — Pravachan & Recitations',
+        'Jain Stuti & Aarti',
+        'Jambudweep and Hastinapur Devotional Songs',
+        'General Jain Bhajans',
         'Pravachan',
         'Gyanmati Mataji Pravachan',
         'Gyanmati Mataji – Special Programmes',
@@ -74,9 +80,23 @@ class DevotionalVideoController extends Controller
             $search = '%' . strip_tags($request->search) . '%';
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', $search)
+                  ->orWhere('title_hi', 'like', $search)
                   ->orWhere('description', 'like', $search)
                   ->orWhere('performer', 'like', $search)
+                  ->orWhere('singer', 'like', $search)
+                  ->orWhere('lyricist', 'like', $search)
                   ->orWhere('attribution', 'like', $search);
+            });
+        }
+
+        if ($request->filled('language') && $request->language !== 'All') {
+            $query->where('language', $request->language);
+        }
+
+        if ($request->filled('singer') && $request->singer !== 'All') {
+            $singerVal = strip_tags($request->singer);
+            $query->where(function ($q) use ($singerVal) {
+                $q->where('singer', $singerVal)->orWhere('performer', $singerVal);
             });
         }
 
@@ -193,13 +213,22 @@ class DevotionalVideoController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|min:2|max:255',
+            'title_hi' => 'nullable|string|max:255',
             'youtube_url' => 'required|string|max:500',
             'source_url' => 'nullable|string|max:500',
             'source_type' => 'nullable|string|in:manual,oembed,channel_rss',
             'category' => 'required|string|in:' . implode(',', self::CATEGORIES),
             'description' => 'nullable|string|max:5000',
             'performer' => 'nullable|string|max:150',
+            'singer' => 'nullable|string|max:150',
+            'lyricist' => 'nullable|string|max:150',
+            'composer' => 'nullable|string|max:150',
+            'dedicated_to' => 'nullable|string|max:150',
+            'language' => 'nullable|string|max:40',
             'attribution' => 'nullable|string|max:255',
+            'attribution_status' => 'nullable|string|in:verified,community_attributed,unverified',
+            'rights_status' => 'nullable|string|in:youtube_embed_permitted,external_link_only,institutional_permission',
+            'classification' => 'nullable|string|in:A,B,C,D,E,F,G',
             'channel_id' => 'nullable|string|max:64',
             'duration' => 'nullable|string|max:32',
             'thumbnail_url' => 'nullable|url|max:500',
@@ -267,12 +296,21 @@ class DevotionalVideoController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|min:2|max:255',
+            'title_hi' => 'nullable|string|max:255',
             'youtube_url' => 'required|string|max:500',
             'source_url' => 'nullable|string|max:500',
             'category' => 'required|string|in:' . implode(',', self::CATEGORIES),
             'description' => 'nullable|string|max:5000',
             'performer' => 'nullable|string|max:150',
+            'singer' => 'nullable|string|max:150',
+            'lyricist' => 'nullable|string|max:150',
+            'composer' => 'nullable|string|max:150',
+            'dedicated_to' => 'nullable|string|max:150',
+            'language' => 'nullable|string|max:40',
             'attribution' => 'nullable|string|max:255',
+            'attribution_status' => 'nullable|string|in:verified,community_attributed,unverified',
+            'rights_status' => 'nullable|string|in:youtube_embed_permitted,external_link_only,institutional_permission',
+            'classification' => 'nullable|string|in:A,B,C,D,E,F,G',
             'channel_id' => 'nullable|string|max:64',
             'duration' => 'nullable|string|max:32',
             'thumbnail_url' => 'nullable|url|max:500',

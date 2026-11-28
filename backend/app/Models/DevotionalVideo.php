@@ -11,6 +11,7 @@ class DevotionalVideo extends Model
 
     protected $fillable = [
         'title',
+        'title_hi',
         'youtube_url',
         'source_url',
         'source_type',
@@ -18,7 +19,15 @@ class DevotionalVideo extends Model
         'description',
         'category',
         'performer',
+        'singer',
+        'lyricist',
+        'composer',
+        'dedicated_to',
+        'language',
         'attribution',
+        'attribution_status',
+        'rights_status',
+        'classification',
         'channel_id',
         'thumbnail_url',
         'duration',

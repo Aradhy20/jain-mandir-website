@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Search, Music, Video, User, Clock, CheckCircle, ExternalLink, Star } from 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import YouTubeEmbed from '../components/common/YouTubeEmbed';
 import GyanmatiChannelSection from '../components/Bhajans/GyanmatiChannelSection';
@@ -9,14 +9,14 @@ import { useDocumentMeta, buildVideoListStructuredData } from '../utils/seo';
 const CATEGORIES = [
   'All',
   'Gyanmati Mataji Collection',
+  'Bhajans Dedicated to Gyanmati Mataji',
+  'Songs Written by Aryika Chandnamati Mataji',
   'Gyanmati Mataji Pravachan',
+  'Jain Stuti & Aarti',
   'Jambudweep & Hastinapur',
   'Jain Bhajan',
-  'Jain Stavan',
-  'Jain Aarti',
-  'Jain Dharm and Jain Philosophy',
+  'General Jain Bhajans',
   'Jambudweep History',
-  'Institutional Videos',
 ];
 
 const fallbackVideos = [
@@ -159,6 +159,7 @@ export default function BhajansVideos() {
   const [videos, setVideos] = useState(fallbackVideos);
   const [channelData, setChannelData] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState(initialCollection);
+  const [selectedLanguage, setSelectedLanguage] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -231,17 +232,23 @@ export default function BhajansVideos() {
           item.category === 'Jambudweep History';
       }
 
+      const matchesLanguage =
+        selectedLanguage === 'All' || (item.language || 'Hindi') === selectedLanguage;
+
       const term = searchTerm.toLowerCase();
       const matchesSearch =
         !searchTerm ||
         item.title?.toLowerCase().includes(term) ||
+        item.title_hi?.toLowerCase().includes(term) ||
         item.description?.toLowerCase().includes(term) ||
         item.performer?.toLowerCase().includes(term) ||
+        item.singer?.toLowerCase().includes(term) ||
+        item.lyricist?.toLowerCase().includes(term) ||
         item.attribution?.toLowerCase().includes(term);
 
-      return matchesCategory && matchesSearch;
+      return matchesCategory && matchesLanguage && matchesSearch;
     });
-  }, [videos, selectedCategory, searchTerm]);
+  }, [videos, selectedCategory, selectedLanguage, searchTerm]);
 
   return (
     <div className="bg-background min-h-screen pt-28 pb-20 overflow-x-hidden">
@@ -256,9 +263,23 @@ export default function BhajansVideos() {
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-text-main mb-6 leading-tight break-words">
             Devotional Bhajans &amp; Spiritual Pravachans
           </h1>
-          <p className="text-text-muted text-base sm:text-lg leading-relaxed font-light">
-            Immerse yourself in authentic Jain stavans, Namokar Mahamantra chants, and spiritual discourses by Pujya Ganini Pramukh Shri Gyanmati Mataji.
+          <p className="text-text-muted text-base sm:text-lg leading-relaxed font-light mb-5">
+            Explore verified Jain Bhajans dedicated to Pujya Ganini Pramukh Shri 105 Gyanmati Mataji, compositions attributed to Aryika Chandnamati Mataji, Namokar Mahamantra chants, and spiritual discourses from Jambudweep Hastinapur.
           </p>
+          <div className="flex flex-wrap justify-center gap-3 text-xs font-semibold">
+            <Link to="/leaders/gyanmati-mataji" className="px-3.5 py-1.5 rounded-full bg-white border border-border text-primary hover:border-primary transition">
+              Gyanmati Mataji Biography →
+            </Link>
+            <Link to="/jain-library" className="px-3.5 py-1.5 rounded-full bg-white border border-border text-primary hover:border-primary transition">
+              Jain Digital Library →
+            </Link>
+            <Link to="/history" className="px-3.5 py-1.5 rounded-full bg-white border border-border text-primary hover:border-primary transition">
+              Jambudweep History →
+            </Link>
+            <Link to="/virtual-tour" className="px-3.5 py-1.5 rounded-full bg-white border border-border text-primary hover:border-primary transition">
+              Virtual Tour →
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -327,10 +348,21 @@ export default function BhajansVideos() {
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search by bhajan title, pravachan, speaker, or channel..."
+                placeholder="Search by bhajan title, Hindi title, lyricist, singer, or channel..."
                 className="w-full bg-white border border-border rounded-full pl-11 pr-4 py-3 text-sm text-text-main placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition"
               />
             </div>
+            <select
+              value={selectedLanguage}
+              onChange={(e) => setSelectedLanguage(e.target.value)}
+              aria-label="Filter by language"
+              className="bg-white border border-border rounded-full px-4 py-3 text-xs font-semibold text-text-main focus:outline-none focus:border-primary"
+            >
+              <option value="All">All Languages</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Sanskrit">Sanskrit</option>
+              <option value="English">English</option>
+            </select>
             <div className="text-xs text-text-muted font-medium shrink-0">
               Showing <strong className="text-primary">{filteredVideos.length}</strong> {filteredVideos.length === 1 ? 'recording' : 'recordings'}
             </div>
@@ -417,9 +449,12 @@ export default function BhajansVideos() {
                       )}
                     </div>
 
-                    <h3 className="font-serif font-bold text-lg text-text-main mb-2 line-clamp-2 group-hover:text-primary transition-colors leading-snug">
+                    <h3 className="font-serif font-bold text-lg text-text-main mb-1 line-clamp-2 group-hover:text-primary transition-colors leading-snug">
                       {item.title}
                     </h3>
+                    {item.title_hi && (
+                      <p className="text-xs font-semibold text-secondary mb-2">{item.title_hi}</p>
+                    )}
 
                     <p className="text-text-muted text-xs sm:text-sm line-clamp-3 leading-relaxed mb-4">
                       {item.description}
@@ -428,10 +463,16 @@ export default function BhajansVideos() {
                 </div>
 
                 <div className="px-6 pb-6 pt-3 border-t border-border/50 flex flex-col gap-1.5 text-xs text-text-muted">
-                  {item.performer && (
+                  {(item.singer || item.performer) && (
                     <div className="flex items-center gap-1.5 truncate">
                       <User size={13} className="text-secondary shrink-0" />
-                      <span className="truncate"><strong>Speaker / Artist:</strong> {item.performer}</span>
+                      <span className="truncate"><strong>Singer / Speaker:</strong> {item.singer || item.performer}</span>
+                    </div>
+                  )}
+                  {item.lyricist && (
+                    <div className="flex items-center gap-1.5 truncate">
+                      <Music size={13} className="text-secondary shrink-0" />
+                      <span className="truncate"><strong>Lyricist:</strong> {item.lyricist}</span>
                     </div>
                   )}
                   {item.attribution && (

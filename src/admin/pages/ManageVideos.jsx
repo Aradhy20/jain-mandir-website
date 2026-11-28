@@ -26,7 +26,13 @@ import ChannelManagementPanel from '../components/ChannelManagementPanel';
 
 const CATEGORIES = [
     { value: 'Jain Bhajan', label: 'Jain Bhajan (जैन भजन)' },
+    { value: 'Bhajans Dedicated to Gyanmati Mataji', label: 'Bhajans Dedicated to Gyanmati Mataji' },
+    { value: 'Songs Written by Aryika Chandnamati Mataji', label: 'Songs Written by Aryika Chandnamati Mataji' },
+    { value: 'Gyanmati Mataji — Pravachan & Recitations', label: 'Gyanmati Mataji — Pravachan & Recitations' },
     { value: 'Gyanmati Mataji Pravachan', label: 'Gyanmati Mataji Pravachan (माताजी प्रवचन)' },
+    { value: 'Jain Stuti & Aarti', label: 'Jain Stuti & Aarti' },
+    { value: 'Jambudweep and Hastinapur Devotional Songs', label: 'Jambudweep & Hastinapur Devotional Songs' },
+    { value: 'General Jain Bhajans', label: 'General Jain Bhajans' },
     { value: 'Jambudweep & Hastinapur', label: 'Jambudweep & Hastinapur (हस्तिनापुर कार्यक्रम)' },
     { value: 'Jambudweep Hastinapur Events', label: 'Jambudweep Hastinapur Events' },
     { value: 'Jain Philosophy', label: 'Jain Philosophy (जैन दर्शन)' },
@@ -60,11 +66,19 @@ export default function ManageVideos() {
 
     const [formData, setFormData] = useState({
         title: '',
+        title_hi: '',
         youtube_url: '',
         source_url: '',
         category: 'Gyanmati Mataji Pravachan',
         performer: '',
+        singer: '',
+        lyricist: '',
+        composer: '',
+        dedicated_to: '',
+        language: 'Hindi',
         attribution: '',
+        attribution_status: 'verified',
+        rights_status: 'youtube_embed_permitted',
         description: '',
         duration: '',
         display_order: 0,
@@ -729,19 +743,33 @@ export default function ManageVideos() {
                                 )}
                             </div>
 
-                            {/* Title */}
-                            <div>
-                                <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">
-                                    Video Title *
-                                </label>
-                                <input
-                                    type="text"
-                                    required
-                                    value={formData.title}
-                                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                                    placeholder="e.g. Namokar Mahamantra | णमोकार महामंत्र"
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500"
-                                />
+                            {/* Title & Hindi Title */}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">
+                                        Video / Song Title *
+                                    </label>
+                                    <input
+                                        type="text"
+                                        required
+                                        value={formData.title}
+                                        onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                                        placeholder="e.g. Namokar Mahamantra"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">
+                                        Hindi Title (हिंदी शीर्षक)
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={formData.title_hi || ''}
+                                        onChange={(e) => setFormData({ ...formData, title_hi: e.target.value })}
+                                        placeholder="e.g. णमोकार महामंत्र"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500"
+                                    />
+                                </div>
                             </div>
 
                             {/* Category & Status */}
@@ -778,31 +806,93 @@ export default function ManageVideos() {
                                 </div>
                             </div>
 
-                            {/* Artist & Channel */}
+                            {/* Explicit Authorship & Attribution Credits */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">
-                                        Artist / Singer / Speaker
+                                        Singer / Performer
                                     </label>
                                     <input
                                         type="text"
-                                        value={formData.performer}
-                                        onChange={(e) => setFormData({ ...formData, performer: e.target.value })}
-                                        placeholder="e.g. Ravindra Jain, Sadhana Sargam"
+                                        value={formData.singer || formData.performer || ''}
+                                        onChange={(e) => setFormData({ ...formData, singer: e.target.value, performer: e.target.value })}
+                                        placeholder="Explicit singer (do not guess)"
                                         className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500"
                                     />
                                 </div>
                                 <div>
                                     <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">
-                                        Publisher / YouTube Channel / Source
+                                        Lyricist / Songwriter
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={formData.lyricist || ''}
+                                        onChange={(e) => setFormData({ ...formData, lyricist: e.target.value })}
+                                        placeholder="e.g. Aryika Chandnamati Mataji"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">
+                                        Composer
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={formData.composer || ''}
+                                        onChange={(e) => setFormData({ ...formData, composer: e.target.value })}
+                                        placeholder="Composer (if documented)"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">
+                                        Dedicated To
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={formData.dedicated_to || ''}
+                                        onChange={(e) => setFormData({ ...formData, dedicated_to: e.target.value })}
+                                        placeholder="e.g. Pujya Ganini Gyanmati Mataji"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">
+                                        Publisher / Channel Attribution
                                     </label>
                                     <input
                                         type="text"
                                         value={formData.attribution}
                                         onChange={(e) => setFormData({ ...formData, attribution: e.target.value })}
-                                        placeholder="e.g. Ravindra Jain or Rajshri Soul"
+                                        placeholder="e.g. JainbhajanbyChandanamatimataji"
                                         className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500"
                                     />
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">
+                                        Language &amp; Rights Status
+                                    </label>
+                                    <div className="grid grid-cols-2 gap-2">
+                                        <select
+                                            value={formData.language || 'Hindi'}
+                                            onChange={(e) => setFormData({ ...formData, language: e.target.value })}
+                                            className="bg-white/5 border border-white/10 rounded-xl px-2.5 py-2.5 text-white text-xs focus:outline-none focus:border-amber-500"
+                                        >
+                                            <option value="Hindi" className="bg-[#1a1a1a]">Hindi</option>
+                                            <option value="Sanskrit" className="bg-[#1a1a1a]">Sanskrit</option>
+                                            <option value="English" className="bg-[#1a1a1a]">English</option>
+                                            <option value="Prakrit" className="bg-[#1a1a1a]">Prakrit</option>
+                                        </select>
+                                        <select
+                                            value={formData.rights_status || 'youtube_embed_permitted'}
+                                            onChange={(e) => setFormData({ ...formData, rights_status: e.target.value })}
+                                            className="bg-white/5 border border-white/10 rounded-xl px-2.5 py-2.5 text-white text-xs focus:outline-none focus:border-amber-500"
+                                        >
+                                            <option value="youtube_embed_permitted" className="bg-[#1a1a1a]">YT Embed OK</option>
+                                            <option value="external_link_only" className="bg-[#1a1a1a]">External Link</option>
+                                            <option value="institutional_permission" className="bg-[#1a1a1a]">Institutional</option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
 
