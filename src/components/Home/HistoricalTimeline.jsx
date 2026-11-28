@@ -9,7 +9,7 @@ const fallbackMilestones = [
     title: 'Sacred Vow of Ganinipramukh Gyanmati Mataji',
     description: 'While in deep meditation at Mount Sammed Shikhar, Pujya Aryika Shri Gyanmati Mataji took a holy vow to construct an authentic, mathematically precise 3D model of Jambudweep as revealed in ancient Jain scriptures.',
     category: 'Inception',
-    image_url: '/use-assets/gyanmati_mataji.png',
+    image_url: '/jambudweep/gyanmati_mataji.png',
   },
   {
     year: '1982',
@@ -37,7 +37,7 @@ const fallbackMilestones = [
     title: 'Statue of Ahimsa & Global Recognition',
     description: 'The mission expanded globally with the consecration of the world’s tallest Jain monolithic idol (108 ft) at Mangi Tungi, blessed and guided by Ganinipramukh Gyanmati Mataji.',
     category: 'Global Milestone',
-    image_url: '/use-assets/statue_of_ahimsa_premium.png',
+    image_url: '/jambudweep/statue_of_ahimsa_premium.png',
   },
 ];
 
