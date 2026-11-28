@@ -14,7 +14,11 @@ import {
   ArrowRight, 
   PlusCircle, 
   Layers,
-  BookOpen 
+  BookOpen,
+  ShieldCheck,
+  RefreshCw,
+  Users,
+  Activity
 } from 'lucide-react';
 
 const AdminDashboard = () => {
@@ -38,6 +42,17 @@ const AdminDashboard = () => {
         recent_logs: [],
     });
     const [isLoading, setIsLoading] = useState(true);
+    const [systemHealth, setSystemHealth] = useState(null);
+    const [cacheMsg, setCacheMsg] = useState('');
+    const [clearingCache, setClearingCache] = useState(false);
+
+    let isSuperAdmin = false;
+    try {
+        const stored = JSON.parse(localStorage.getItem('admin_user') || 'null');
+        isSuperAdmin = Boolean(stored?.is_super_admin);
+    } catch {
+        isSuperAdmin = false;
+    }
 
     useEffect(() => {
         let isMounted = true;
@@ -46,6 +61,10 @@ const AdminDashboard = () => {
                 const res = await client.get('/admin/stats');
                 if (isMounted && res.data) {
                     setData(res.data);
+                }
+                if (isMounted && isSuperAdmin) {
+                    const sysRes = await client.get('/admin/system/health').catch(() => null);
+                    if (isMounted && sysRes?.data) setSystemHealth(sysRes.data);
                 }
             } catch (err) {
                 console.error('Error fetching admin dashboard stats:', err);
@@ -56,9 +75,22 @@ const AdminDashboard = () => {
 
         fetchDashboardData();
         return () => { isMounted = false; };
-    }, []);
+    }, [isSuperAdmin]);
 
-    const { stats, recent_videos, recent_announcements } = data;
+    const handleClearCache = async () => {
+        setClearingCache(true);
+        setCacheMsg('');
+        try {
+            const res = await client.post('/admin/system/clear-cache');
+            setCacheMsg(res.data?.message || 'Caches cleared.');
+        } catch (err) {
+            setCacheMsg(err.response?.data?.message || 'Failed to clear caches.');
+        } finally {
+            setClearingCache(false);
+        }
+    };
+
+    const { stats, recent_videos, recent_announcements, recent_logs = [] } = data;
 
     const statCards = [
         { name: 'YouTube Videos & Bhajans', count: stats.total_videos, icon: <Video className="text-red-400" />, path: '/admin/videos', subtitle: `${stats.total_bhajans} Bhajans` },
@@ -203,6 +235,77 @@ const AdminDashboard = () => {
                 </div>
 
             </div>
+
+            {/* Super Admin System & Audit Control */}
+            {isSuperAdmin && (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div className="bg-[#111111] border border-amber-500/20 rounded-2xl p-6 space-y-4">
+                        <div className="flex items-center justify-between">
+                            <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                                <ShieldCheck size={18} className="text-amber-400" />
+                                <span>Super Admin System Control</span>
+                            </h3>
+                            <Link to="/admin/users" className="text-xs text-amber-400 hover:underline inline-flex items-center gap-1">
+                                <Users size={13} /> Manage Users &amp; Roles →
+                            </Link>
+                        </div>
+
+                        {systemHealth && (
+                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                                <div className="p-3 rounded-xl bg-white/5 border border-white/5">
+                                    <span className="text-white/40 block">PHP / Laravel</span>
+                                    <strong className="text-white">{systemHealth.php_version} / {systemHealth.laravel_version}</strong>
+                                </div>
+                                <div className="p-3 rounded-xl bg-white/5 border border-white/5">
+                                    <span className="text-white/40 block">Database</span>
+                                    <strong className="text-emerald-400 uppercase">{systemHealth.db_connection} ({systemHealth.db_status})</strong>
+                                </div>
+                                <div className="p-3 rounded-xl bg-white/5 border border-white/5">
+                                    <span className="text-white/40 block">Users / Tokens</span>
+                                    <strong className="text-cyan-300">{systemHealth.total_users} / {systemHealth.active_tokens_total}</strong>
+                                </div>
+                            </div>
+                        )}
+
+                        <div className="flex flex-wrap items-center gap-3 pt-1">
+                            <button
+                                type="button"
+                                onClick={handleClearCache}
+                                disabled={clearingCache}
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-semibold transition-colors disabled:opacity-50"
+                            >
+                                <RefreshCw size={14} className={clearingCache ? 'animate-spin' : ''} />
+                                <span>{clearingCache ? 'Clearing Cache...' : 'Clear App Config / Route / View Cache'}</span>
+                            </button>
+                            {cacheMsg && <span className="text-xs text-emerald-400">{cacheMsg}</span>}
+                        </div>
+                    </div>
+
+                    <div className="bg-[#111111] border border-white/10 rounded-2xl p-6 space-y-4">
+                        <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                            <Activity size={18} className="text-cyan-400" />
+                            <span>Recent Admin Activity Logs</span>
+                        </h3>
+                        <div className="space-y-2.5 max-h-56 overflow-y-auto">
+                            {recent_logs.length === 0 ? (
+                                <p className="text-xs text-white/40 py-4 text-center">No recent activity logs recorded.</p>
+                            ) : (
+                                recent_logs.map((log) => (
+                                    <div key={log.id} className="p-2.5 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between gap-3 text-xs">
+                                        <div className="min-w-0">
+                                            <span className="text-white font-medium">{log.action || log.description}</span>
+                                            <span className="text-white/40 block truncate">{log.user?.email || 'System'}</span>
+                                        </div>
+                                        <span className="text-[11px] text-white/40 shrink-0">
+                                            {log.created_at ? new Date(log.created_at).toLocaleDateString('en-IN') : ''}
+                                        </span>
+                                    </div>
+                                ))
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

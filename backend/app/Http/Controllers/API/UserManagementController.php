@@ -5,32 +5,54 @@ namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class UserManagementController extends Controller
 {
-    private const CMS_ROLES = ['super_admin', 'admin', 'editor'];
+    private const CMS_ROLES = ['super_admin', 'admin', 'editor', 'auditor'];
+    private const ALL_ROLES = ['super_admin', 'admin', 'editor', 'auditor', 'user'];
+
+    private function formatUser(User $u): array
+    {
+        return [
+            'id' => $u->id,
+            'name' => $u->name,
+            'email' => $u->email,
+            'is_admin' => (bool) $u->is_admin,
+            'role' => $u->role ?? ($u->is_admin ? 'admin' : 'user'),
+            'is_super_admin' => $u->isSuperAdmin(),
+            'active_sessions' => $u->tokens_count ?? $u->tokens()->count(),
+            'created_at' => $u->created_at,
+        ];
+    }
 
     public function index()
     {
         $users = User::query()
+            ->withCount('tokens')
             ->select(['id', 'name', 'email', 'is_admin', 'role', 'created_at', 'updated_at'])
             ->orderBy('id')
             ->get()
-            ->map(function (User $u) {
-                return [
-                    'id' => $u->id,
-                    'name' => $u->name,
-                    'email' => $u->email,
-                    'is_admin' => (bool) $u->is_admin,
-                    'role' => $u->role ?? ($u->is_admin ? 'admin' : 'user'),
-                    'is_super_admin' => $u->isSuperAdmin(),
-                    'created_at' => $u->created_at,
-                ];
-            });
+            ->map(fn (User $u) => $this->formatUser($u));
 
-        return response()->json(['users' => $users]);
+        $summary = [
+            'total_users' => $users->count(),
+            'super_admins' => $users->where('role', 'super_admin')->where('is_admin', true)->count(),
+            'admins' => $users->where('role', 'admin')->where('is_admin', true)->count(),
+            'editors' => $users->where('role', 'editor')->where('is_admin', true)->count(),
+            'auditors' => $users->where('role', 'auditor')->where('is_admin', true)->count(),
+            'suspended_or_basic' => $users->where('is_admin', false)->count(),
+            'active_sessions' => $users->sum('active_sessions'),
+        ];
+
+        return response()->json([
+            'users' => $users->values(),
+            'summary' => $summary,
+        ]);
     }
 
     public function store(Request $request)
@@ -39,8 +61,10 @@ class UserManagementController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'max:255'],
-            'role' => ['required', Rule::in(self::CMS_ROLES)],
+            'role' => ['required', Rule::in(self::ALL_ROLES)],
         ]);
+
+        $isCmsRole = in_array($validated['role'], self::CMS_ROLES, true);
 
         $user = new User([
             'name' => $validated['name'],
@@ -48,20 +72,12 @@ class UserManagementController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        $user->setAdmin(true)->setRole($validated['role']);
+        $user->setAdmin($isCmsRole)->setRole($validated['role']);
         $user->save();
 
         return response()->json([
             'message' => 'User created successfully.',
-            'user' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-                'is_admin' => (bool) $user->is_admin,
-                'role' => $user->role,
-                'is_super_admin' => $user->isSuperAdmin(),
-                'created_at' => $user->created_at,
-            ],
+            'user' => $this->formatUser($user),
         ], 201);
     }
 
@@ -71,7 +87,7 @@ class UserManagementController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => ['nullable', 'string', 'min:8', 'max:255'],
-            'role' => ['required', Rule::in(array_merge(self::CMS_ROLES, ['user']))],
+            'role' => ['required', Rule::in(self::ALL_ROLES)],
         ]);
 
         if (
@@ -100,15 +116,51 @@ class UserManagementController extends Controller
 
         return response()->json([
             'message' => 'User updated successfully.',
-            'user' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-                'is_admin' => (bool) $user->is_admin,
-                'role' => $user->role,
-                'is_super_admin' => $user->isSuperAdmin(),
-                'created_at' => $user->created_at,
-            ],
+            'user' => $this->formatUser($user),
+        ]);
+    }
+
+    public function toggleAccess(Request $request, User $user)
+    {
+        if ($request->user()->id === $user->id) {
+            return response()->json([
+                'message' => 'You cannot suspend your own account.',
+            ], 422);
+        }
+
+        if (
+            $user->isSuperAdmin()
+            && User::where('role', 'super_admin')->where('is_admin', true)->count() <= 1
+        ) {
+            return response()->json([
+                'message' => 'Cannot suspend the only remaining Super Admin.',
+            ], 422);
+        }
+
+        $nextStatus = ! (bool) $user->is_admin;
+        $user->setAdmin($nextStatus);
+        if ($nextStatus && (! $user->role || $user->role === 'user')) {
+            $user->setRole('editor');
+        }
+        $user->save();
+
+        if (! $nextStatus) {
+            $user->tokens()->delete();
+        }
+
+        return response()->json([
+            'message' => $nextStatus ? 'CMS access restored.' : 'CMS access suspended and sessions revoked.',
+            'user' => $this->formatUser($user),
+        ]);
+    }
+
+    public function revokeSessions(User $user)
+    {
+        $deleted = $user->tokens()->delete();
+
+        return response()->json([
+            'message' => "Revoked {$deleted} active session(s) for {$user->email}.",
+            'revoked_count' => $deleted,
         ]);
     }
 
@@ -133,5 +185,38 @@ class UserManagementController extends Controller
         $user->delete();
 
         return response()->json(['message' => 'User deleted successfully.']);
+    }
+
+    public function systemHealth()
+    {
+        $dbStatus = 'ok';
+        try {
+            DB::connection()->getPdo();
+        } catch (\Throwable) {
+            $dbStatus = 'error';
+        }
+
+        return response()->json([
+            'php_version' => PHP_VERSION,
+            'laravel_version' => app()->version(),
+            'environment' => app()->environment(),
+            'debug_mode' => (bool) config('app.debug'),
+            'db_connection' => config('database.default'),
+            'db_status' => $dbStatus,
+            'cache_driver' => config('cache.default'),
+            'active_tokens_total' => PersonalAccessToken::count(),
+            'total_users' => User::count(),
+        ]);
+    }
+
+    public function clearCache()
+    {
+        Artisan::call('config:clear');
+        Artisan::call('route:clear');
+        Artisan::call('view:clear');
+
+        return response()->json([
+            'message' => 'Application config, route, and view caches cleared.',
+        ]);
     }
 }

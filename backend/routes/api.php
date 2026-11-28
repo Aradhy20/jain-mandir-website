@@ -66,12 +66,16 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/library/books/{libraryBook}/upload-pdf', [LibraryController::class, 'uploadPdf']);
     Route::get('/library/books/{libraryBook}/preview-pdf', [LibraryController::class, 'previewPdf']);
     Route::post('/library/import-csv', [LibraryController::class, 'importCsv']);
-    // Super Admin User Management Routes
+    // Super Admin User Management & System Control Routes
     Route::middleware('super_admin')->group(function () {
         Route::get('/admin/users', [UserManagementController::class, 'index']);
         Route::post('/admin/users', [UserManagementController::class, 'store']);
         Route::put('/admin/users/{user}', [UserManagementController::class, 'update']);
+        Route::post('/admin/users/{user}/toggle-access', [UserManagementController::class, 'toggleAccess']);
+        Route::post('/admin/users/{user}/revoke-sessions', [UserManagementController::class, 'revokeSessions']);
         Route::delete('/admin/users/{user}', [UserManagementController::class, 'destroy']);
+        Route::get('/admin/system/health', [UserManagementController::class, 'systemHealth']);
+        Route::post('/admin/system/clear-cache', [UserManagementController::class, 'clearCache']);
     });
 });
 

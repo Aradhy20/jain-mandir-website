@@ -19,11 +19,21 @@ class EnsureUserIsAdmin
 
         if (! $user || ! $user->isAdmin()) {
             return response()->json([
-                'message' => 'Forbidden. Administrator privileges required.'
+                'message' => 'Forbidden. Administrator privileges required.',
+            ], 403);
+        }
+
+        // Enforce read-only access for 'auditor' role (allow logout)
+        if (
+            $user->role === 'auditor'
+            && ! in_array($request->method(), ['GET', 'HEAD', 'OPTIONS'], true)
+            && ! $request->is('api/logout')
+        ) {
+            return response()->json([
+                'message' => 'Forbidden. Read-only Auditor accounts cannot modify or delete records.',
             ], 403);
         }
 
         return $next($request);
     }
 }
-

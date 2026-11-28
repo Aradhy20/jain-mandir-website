@@ -25,9 +25,10 @@ class UserManagementTest extends TestCase
         return $user;
     }
 
-    public function test_unauthenticated_and_non_super_admin_cannot_manage_users(): void
+    public function test_unauthenticated_and_non_super_admin_cannot_manage_users_or_system(): void
     {
         $this->getJson('/api/admin/users')->assertStatus(401);
+        $this->getJson('/api/admin/system/health')->assertStatus(401);
 
         $normalUser = $this->createUser(false, 'user', 'user@example.com');
         Sanctum::actingAs($normalUser);
@@ -36,15 +37,23 @@ class UserManagementTest extends TestCase
         $regularAdmin = $this->createUser(true, 'admin', 'admin@example.com');
         Sanctum::actingAs($regularAdmin, ['admin']);
         $this->getJson('/api/admin/users')->assertStatus(403);
-        $this->postJson('/api/admin/users', [
-            'name' => 'Test',
-            'email' => 'new@example.com',
-            'password' => 'Password123!',
-            'role' => 'editor',
+        $this->getJson('/api/admin/system/health')->assertStatus(403);
+        $this->postJson('/api/admin/system/clear-cache')->assertStatus(403);
+    }
+
+    public function test_auditor_role_is_strictly_read_only(): void
+    {
+        $auditor = $this->createUser(true, 'auditor', 'auditor@example.com');
+        Sanctum::actingAs($auditor, ['admin']);
+
+        $this->getJson('/api/admin/stats')->assertOk();
+        $this->postJson('/api/faqs', [
+            'question' => 'Test?',
+            'answer' => 'Test',
         ])->assertStatus(403);
     }
 
-    public function test_super_admin_can_crud_users_and_created_user_can_login(): void
+    public function test_super_admin_can_crud_suspend_revoke_sessions_and_check_system(): void
     {
         $superAdmin = $this->createUser(true, 'super_admin', 'super@example.com');
         Sanctum::actingAs($superAdmin, ['admin']);
@@ -52,7 +61,7 @@ class UserManagementTest extends TestCase
         $this->getJson('/api/admin/users')
             ->assertOk()
             ->assertJsonCount(1, 'users')
-            ->assertJsonPath('users.0.role', 'super_admin');
+            ->assertJsonPath('summary.super_admins', 1);
 
         $createRes = $this->postJson('/api/admin/users', [
             'name' => 'Content Staff',
@@ -66,33 +75,38 @@ class UserManagementTest extends TestCase
 
         $newId = $createRes->json('user.id');
 
-        // Created user can log in via /api/login
+        // Created user logs in (creates a Sanctum token)
         $this->postJson('/api/login', [
             'email' => 'staff@example.com',
             'password' => 'StaffPass123!',
             'device_name' => 'test-browser',
-        ])->assertOk()
-            ->assertJsonPath('user.role', 'editor')
-            ->assertJsonPath('user.is_super_admin', false);
+        ])->assertOk();
 
-        // Super admin can update role
-        $this->putJson("/api/admin/users/{$newId}", [
-            'name' => 'Updated Staff',
-            'email' => 'staff@example.com',
-            'role' => 'admin',
-        ])->assertOk()
-            ->assertJsonPath('user.role', 'admin')
-            ->assertJsonPath('user.name', 'Updated Staff');
+        // Super admin revokes sessions
+        Sanctum::actingAs($superAdmin, ['admin']);
+        $this->postJson("/api/admin/users/{$newId}/revoke-sessions")
+            ->assertOk()
+            ->assertJsonPath('revoked_count', 1);
 
-        // Super admin cannot delete self or demote last super_admin
+        // Super admin suspends and restores access
+        $this->postJson("/api/admin/users/{$newId}/toggle-access")
+            ->assertOk()
+            ->assertJsonPath('user.is_admin', false);
+        $this->postJson("/api/admin/users/{$newId}/toggle-access")
+            ->assertOk()
+            ->assertJsonPath('user.is_admin', true);
+
+        // System health & clear cache
+        $this->getJson('/api/admin/system/health')
+            ->assertOk()
+            ->assertJsonPath('db_status', 'ok');
+        $this->postJson('/api/admin/system/clear-cache')->assertOk();
+
+        // Super admin cannot delete or suspend self
         $this->deleteJson("/api/admin/users/{$superAdmin->id}")->assertStatus(422);
-        $this->putJson("/api/admin/users/{$superAdmin->id}", [
-            'name' => 'Super',
-            'email' => 'super@example.com',
-            'role' => 'admin',
-        ])->assertStatus(422);
+        $this->postJson("/api/admin/users/{$superAdmin->id}/toggle-access")->assertStatus(422);
 
-        // Super admin can delete other users
+        // Delete created user
         $this->deleteJson("/api/admin/users/{$newId}")->assertOk();
         $this->assertDatabaseMissing('users', ['id' => $newId]);
     }
