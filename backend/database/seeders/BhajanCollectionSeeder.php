@@ -12,7 +12,27 @@ class BhajanCollectionSeeder extends Seeder
     {
         $sourcePage = 'https://encyclopediaofjainism.com/ज्ञानमती-माता-जी-भजन/';
 
+        // Ensure single distinct homepage featured devotion
+        DevotionalVideo::where('is_bhajan_of_the_day', true)->update(['is_bhajan_of_the_day' => false]);
+
         $bhajans = [
+            [
+                'video_id' => 'RU1OfN4S4tk',
+                'title' => 'Ganini Gyanmati Mata Pe Abhimaan Karo Re',
+                'title_hi' => 'गणिनी ज्ञानमती माता पे अभिमान करो रे (वन्दना करु में गणिनी ज्ञानमती की)',
+                'category' => 'Bhajan',
+                'singer' => 'Mukesh Bagda, Meenu Arora',
+                'lyricist' => 'Not verified',
+                'composer' => 'Not verified',
+                'dedicated_to' => 'Pujya Ganini Pramukh Shri 105 Gyanmati Mataji',
+                'attribution' => 'Yuki Jain Bhajan Katha',
+                'classification' => 'E',
+                'duration' => '08:58',
+                'description' => 'Soul-stirring devotional bhajan in praise of Pujya Ganini Pramukh Shri 105 Gyanmati Mataji, celebrating her ascetic life and spiritual guidance at Jambudweep Hastinapur.',
+                'is_featured' => true,
+                'is_bhajan_of_the_day' => true,
+                'is_homepage' => true,
+            ],
             [
                 'video_id' => '209Rt-Xh0Lo',
                 'title' => 'Gyanmati Mata Ji Bhajan — Maha Sadhika Maha Aryika Maha Gyanmati Mata',
@@ -154,13 +174,15 @@ class BhajanCollectionSeeder extends Seeder
                     'attribution_status' => 'verified',
                     'rights_status' => 'youtube_embed_permitted',
                     'classification' => $item['classification'],
+                    'duration' => $item['duration'] ?? null,
                     'thumbnail_url' => YouTubeUrlParser::generateThumbnailUrl($item['video_id']),
                     'description' => $item['description'],
-                    'is_featured' => $idx < 3,
-                    'is_homepage' => false,
+                    'is_featured' => ! empty($item['is_featured']) || $idx < 3,
+                    'is_bhajan_of_the_day' => ! empty($item['is_bhajan_of_the_day']),
+                    'is_homepage' => ! empty($item['is_homepage']),
                     'is_verified' => true,
                     'status' => 'published',
-                    'display_order' => 20 + $idx,
+                    'display_order' => ! empty($item['is_bhajan_of_the_day']) ? 1 : 20 + $idx,
                     'published_at' => now(),
                 ]
             );

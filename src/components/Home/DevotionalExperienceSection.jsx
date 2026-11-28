@@ -7,23 +7,25 @@ import DevotionalCategoryCard from './DevotionalCategoryCard';
 
 // Verified default featured video dedicated to Pujya Ganini Pramukh Gyanmati Mataji
 const fallbackFeaturedVideo = {
-  id: 11,
-  video_id: '209Rt-Xh0Lo',
-  title: 'Gyanmati Mata Ji Bhajan — Maha Sadhika Maha Aryika Maha Gyanmati Mata',
-  title_hi: 'महासाधिका महाआर्यिका महाज्ञानमती माता',
-  youtube_url: 'https://www.youtube.com/watch?v=209Rt-Xh0Lo',
-  description: 'Revered devotional bhajan dedicated to Pujya Ganini Pramukh Shri 105 Gyanmati Mataji, celebrating her ascetic life, monumental Agam translation, and the founding of Jambudweep Hastinapur.',
-  category: 'Bhajans Dedicated to Gyanmati Mataji',
-  singer: 'JainbhajanbyChandanamatimataji (Channel)',
-  lyricist: 'Traditional / Chandnamati Sangh Attribution (Channel)',
+  id: 21,
+  video_id: 'RU1OfN4S4tk',
+  title: 'Ganini Gyanmati Mata Pe Abhimaan Karo Re',
+  title_hi: 'गणिनी ज्ञानमती माता पे अभिमान करो रे (वन्दना करु में गणिनी ज्ञानमती की)',
+  youtube_url: 'https://youtu.be/RU1OfN4S4tk',
+  description: 'Soul-stirring devotional bhajan in praise of Pujya Ganini Pramukh Shri 105 Gyanmati Mataji, celebrating her ascetic life and spiritual guidance at Jambudweep Hastinapur.',
+  category: 'Bhajan',
+  singer: 'Mukesh Bagda, Meenu Arora',
+  lyricist: 'Not verified',
+  composer: 'Not verified',
   dedicated_to: 'Pujya Ganini Pramukh Shri 105 Gyanmati Mataji',
-  attribution: 'JainbhajanbyChandanamatimataji (via Encyclopedia of Jainism)',
+  attribution: 'Yuki Jain Bhajan Katha',
   language: 'Hindi',
-  duration: '05:22',
+  duration: '08:58',
   rights_status: 'youtube_embed_permitted',
-  thumbnail_url: 'https://img.youtube.com/vi/209Rt-Xh0Lo/hqdefault.jpg',
+  thumbnail_url: 'https://img.youtube.com/vi/RU1OfN4S4tk/hqdefault.jpg',
   is_featured: true,
   is_bhajan_of_the_day: true,
+  is_homepage: true,
 };
 
 const categoryPathways = [
