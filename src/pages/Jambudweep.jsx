@@ -258,6 +258,47 @@ export default function Jambudweep() {
     description: 'Explore the 250-ft Jambudweep model, 101-ft Mount Sumeru, Kamal Mandir, Terahdweep Jinayalaya, Teenlok Tower, and pilgrim facilities at Hastinapur.',
     canonicalUrl: 'https://jambudweephastinapur.com/jambudweep',
     ogImage: 'https://jambudweephastinapur.com/use-assets/16.jpg',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://jambudweephastinapur.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Jambudweep', item: 'https://jambudweephastinapur.com/jambudweep' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Is the Jambudweep model a map of Earth?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'No. Jambudweep at Hastinapur is a physical architectural representation of traditional Jain scriptural cosmology (Madhyaloka from Tiloyapannatti and Triloksar), not modern terrestrial geography.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Why is Hastinapur sacred in Jainism?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Hastinapur is the birthplace of three Tirthankaras—Bhagwan Shantinath (16th), Kunthunath (17th), and Aranath (18th)—and the site where King Shreyans offered the first Ahar to Bhagwan Rishabhdev on Akshaya Tritiya.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'What are the daily Darshan timings and Bhojnalaya facilities?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Morning Darshan is 05:30 AM – 12:00 PM and Evening Darshan is 02:00 PM – 06:00 PM. Satvik Jain Bhojnalaya and pilgrim guest houses operate on campus; please confirm availability in advance at +91-9411025124.',
+              },
+            },
+          ],
+        },
+      ],
+    },
   });
 
   const [selectedImg, setSelectedImg] = useState(null);

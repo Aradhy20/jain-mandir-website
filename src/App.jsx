@@ -1,47 +1,55 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
-import About from './pages/About';
-import News from './pages/News';
-import Events from './pages/Events';
-import Contact from './pages/Contact';
-import Jambudweep from './pages/Jambudweep';
-import GalleryPage from './pages/GalleryPage';
-import Donations from './pages/Donations';
-import Leaders from './pages/Leaders';
-import GyanmatiMatajiBiography from './pages/GyanmatiMatajiBiography';
+import ProtectedRoute from './admin/components/ProtectedRoute';
 
-// New Public Spiritual Heritage Pages
-import BhajansVideos from './pages/BhajansVideos';
-import JainLibrary from './pages/JainLibrary';
-import LibraryBookDetail from './pages/LibraryBookDetail';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsOfUse from './pages/TermsOfUse';
-import VirtualTour from './pages/VirtualTour';
-import ManageLibrary from './admin/pages/ManageLibrary';
-import HistoricalTimelinePage from './pages/HistoricalTimelinePage';
+const About = lazy(() => import('./pages/About'));
+const News = lazy(() => import('./pages/News'));
+const Events = lazy(() => import('./pages/Events'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Jambudweep = lazy(() => import('./pages/Jambudweep'));
+const GalleryPage = lazy(() => import('./pages/GalleryPage'));
+const Donations = lazy(() => import('./pages/Donations'));
+const Leaders = lazy(() => import('./pages/Leaders'));
+const GyanmatiMatajiBiography = lazy(() => import('./pages/GyanmatiMatajiBiography'));
+
+// Public Spiritual Heritage Pages
+const BhajansVideos = lazy(() => import('./pages/BhajansVideos'));
+const JainLibrary = lazy(() => import('./pages/JainLibrary'));
+const LibraryBookDetail = lazy(() => import('./pages/LibraryBookDetail'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsOfUse = lazy(() => import('./pages/TermsOfUse'));
+const VirtualTour = lazy(() => import('./pages/VirtualTour'));
+const HistoricalTimelinePage = lazy(() => import('./pages/HistoricalTimelinePage'));
 
 // Admin CMS Components
-import AdminLayout from './admin/components/AdminLayout';
-import AdminLogin from './admin/pages/AdminLogin';
-import AdminDashboard from './admin/pages/AdminDashboard';
-import ManageBlogs from './admin/pages/ManageBlogs';
-import ManageGallery from './admin/pages/ManageGallery';
-import ManageEvents from './admin/pages/ManageEvents';
-import ManageNews from './admin/pages/ManageNews';
-import ManageVideos from './admin/pages/ManageVideos';
-import ManageAnnouncements from './admin/pages/ManageAnnouncements';
-import ManageHomepage from './admin/pages/ManageHomepage';
-import ManageLandmarks from './admin/pages/ManageLandmarks';
-import ManageTimeline from './admin/pages/ManageTimeline';
-import ManageFaqs from './admin/pages/ManageFaqs';
-import ManageUsers from './admin/pages/ManageUsers';
-import ProtectedRoute from './admin/components/ProtectedRoute';
+const AdminLayout = lazy(() => import('./admin/components/AdminLayout'));
+const AdminLogin = lazy(() => import('./admin/pages/AdminLogin'));
+const AdminDashboard = lazy(() => import('./admin/pages/AdminDashboard'));
+const ManageLibrary = lazy(() => import('./admin/pages/ManageLibrary'));
+const ManageBlogs = lazy(() => import('./admin/pages/ManageBlogs'));
+const ManageGallery = lazy(() => import('./admin/pages/ManageGallery'));
+const ManageEvents = lazy(() => import('./admin/pages/ManageEvents'));
+const ManageNews = lazy(() => import('./admin/pages/ManageNews'));
+const ManageVideos = lazy(() => import('./admin/pages/ManageVideos'));
+const ManageAnnouncements = lazy(() => import('./admin/pages/ManageAnnouncements'));
+const ManageHomepage = lazy(() => import('./admin/pages/ManageHomepage'));
+const ManageLandmarks = lazy(() => import('./admin/pages/ManageLandmarks'));
+const ManageTimeline = lazy(() => import('./admin/pages/ManageTimeline'));
+const ManageFaqs = lazy(() => import('./admin/pages/ManageFaqs'));
+const ManageUsers = lazy(() => import('./admin/pages/ManageUsers'));
+
+const PageLoader = () => (
+  <div className="min-h-[60vh] flex items-center justify-center text-sm text-text-muted">
+    Loading...
+  </div>
+);
 
 function App() {
   return (
     <BrowserRouter>
+      <Suspense fallback={<PageLoader />}>
       <Routes>
         {/* Public Website Routes */}
         <Route path="/" element={<Layout />}>
@@ -92,6 +100,7 @@ function App() {
           <Route path="users" element={<ManageUsers />} />
         </Route>
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

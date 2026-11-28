@@ -132,6 +132,18 @@ export default function JambudweepEducationGuide() {
               <strong>Important Educational Distinction:</strong> The Hastinapur Jambudweep complex is a devotional and educational architectural model of <em>traditional Jain scriptural cosmology</em> (analogous to classical <em>Jambudvipa Pata</em> manuscript charts preserved in institutions such as the National Museum, New Delhi). It should not be confused with modern empirical terrestrial geography.
             </div>
           </div>
+
+          <div className="p-6 rounded-2xl bg-background border border-primary/15 space-y-3">
+            <h3 className="text-xl font-serif font-bold text-primary-dark">
+              जम्बूद्वीप एवं हस्तिनापुर तीर्थ — हिंदी परिचय
+            </h3>
+            <p className="text-sm md:text-base text-text-muted leading-relaxed">
+              जैन आगम ग्रंथों (जैसे <em>तिलोयपण्णत्ति</em> और <em>त्रिलोकसार</em>) के अनुसार मध्यलोक के असंख्य द्वीप-समुद्रों के मध्य में <strong>जम्बूद्वीप</strong> स्थित है, जिसके केंद्र में <strong>सुमेरु पर्वत</strong> विराजमान है। हस्तिनापुर में निर्मित जम्बूद्वीप की यह भव्य रचना इसी शास्त्रीय जैन भूगोल (करणानुयोग) का प्रत्यक्ष स्थापत्य रूप है — यह आधुनिक पृथ्वी के मानचित्र से भिन्न एक धार्मिक एवं शैक्षणिक मॉडल है।
+            </p>
+            <p className="text-sm md:text-base text-text-muted leading-relaxed">
+              हस्तिनापुर तीन तीर्थंकरों — <strong>भगवान शांतिनाथ (१६वें), भगवान कुंथुनाथ (१७वें) और भगवान अरनाथ (१८वें)</strong> — की जन्म एवं कल्याणक भूमि है, तथा यहीं राजा श्रेयांस ने प्रथम तीर्थंकर <strong>भगवान ऋषभदेव</strong> को इक्षु-रस का प्रथम आहार दान देकर अक्षय तृतीया की पावन परंपरा स्थापित की थी।
+            </p>
+          </div>
         </div>
 
         {/* 2. Jain Cosmological Structure */}
@@ -268,12 +280,23 @@ export default function JambudweepEducationGuide() {
             <div className="space-y-3 text-sm text-text-muted">
               <p className="flex items-start gap-2.5">
                 <Clock size={16} className="text-primary shrink-0 mt-0.5" />
-                <span><strong>Darshan Timings:</strong> Morning 05:30 AM – 12:00 PM | Evening 02:00 PM – 06:00 PM.</span>
+                <span>
+                  <strong>Darshan Timings:</strong> Morning 05:30 AM – 12:00 PM | Evening 02:00 PM – 06:00 PM
+                  <span className="block text-xs text-amber-800 mt-0.5">
+                    * Note: Some third-party directories list 6:00 AM – 8:00 PM; seasonal festival hours are subject to Ashram Trustee confirmation.
+                  </span>
+                </span>
               </p>
               <p className="flex items-start gap-2.5">
                 <MapPin size={16} className="text-primary shrink-0 mt-0.5" />
-                <span><strong>Address &amp; Access:</strong> Jain Temple Road, Hastinapur, Dist. Meerut, UP – 250404 (~38 km from Meerut City railway station; ~110 km from Delhi).</span>
+                <span><strong>Address:</strong> Jain Temple Road, Hastinapur, Dist. Meerut, UP – 250404.</span>
               </p>
+              <div className="rounded-xl bg-white border border-gray-100 p-4 space-y-1.5 text-xs">
+                <p className="font-bold text-text-main uppercase tracking-wider mb-1">यात्रा एवं पहुँच मार्ग • How to Reach</p>
+                <p><strong>From Meerut (मेरठ से):</strong> ~38–42 km via Mawana Road (buses &amp; taxis available).</p>
+                <p><strong>By Rail (रेल मार्ग):</strong> Meerut City Jn (MTC) / Meerut Cantt (~38–45 km).</p>
+                <p><strong>From Delhi / Airport (दिल्ली से):</strong> ~110–135 km by road via NH-58 (Meerut–Mawana); IGI Airport New Delhi (~135–140 km).</p>
+              </div>
               <p className="flex items-start gap-2.5">
                 <ShieldCheck size={16} className="text-primary shrink-0 mt-0.5" />
                 <span><strong>Guidelines:</strong> Modest attire, footwear removal before temple precincts, no leather items inside shrines, and silence in Dhyan Mandir.</span>

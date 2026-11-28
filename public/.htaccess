@@ -1,0 +1,30 @@
+DirectoryIndex seo-meta.php index.html index.php
+DirectorySlash Off
+
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 1. Allow API requests to route directly to public_html/api/
+    RewriteCond %{REQUEST_URI} ^/api(/.*)?$
+    RewriteRule ^ - [L]
+
+    # 2. Route /jambudweep SPA route to seo-meta.php (avoid 403 on jambudweep/ asset dir)
+    RewriteCond %{REQUEST_URI} ^/jambudweep/?$
+    RewriteRule ^ seo-meta.php [L]
+
+    # 3. Serve existing files directly (images, JS, CSS, robots.txt, sitemap.xml)
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # 4. Route root and all other SPA requests through seo-meta.php for crawler-safe metadata
+    RewriteRule ^ seo-meta.php [L]
+</IfModule>

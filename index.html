@@ -30,39 +30,69 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "PlaceOfWorship",
-      "name": "Shri Digambar Jain Atishaya Kshetra, Jambudweep",
-      "alternateName": "Jambudweep Hastinapur",
-      "url": "https://jambudweephastinapur.com",
-      "logo": "https://jambudweephastinapur.com/use-assets/logo.jpg",
-      "image": "https://jambudweephastinapur.com/use-assets/11.jpg",
-      "description": "Global pilgrimage destination and Jain Cosmographical Research Institute in Hastinapur, Uttar Pradesh. Consecrated by Pujya Ganini Pramukh Aryika Shri Gyanmati Mataji.",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Jain Temple Road, Hastinapur",
-        "addressLocality": "Meerut",
-        "addressRegion": "Uttar Pradesh",
-        "postalCode": "250404",
-        "addressCountry": "IN"
-      },
-      "telephone": "+91-9411025124",
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 29.1718,
-        "longitude": 78.0264
-      },
-      "openingHoursSpecification": [
+      "@graph": [
         {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "05:30",
-          "closes": "12:00"
+          "@type": "Organization",
+          "@id": "https://jambudweephastinapur.com/#organization",
+          "name": "Digambar Jain Trilok Shodh Sansthan",
+          "alternateName": "Shri Digambar Jain Atishaya Kshetra, Jambudweep",
+          "url": "https://jambudweephastinapur.com/",
+          "logo": "https://jambudweephastinapur.com/use-assets/logo.jpg",
+          "telephone": "+91-9411025124",
+          "sameAs": [
+            "https://www.youtube.com/@ganinigyanmatimataji",
+            "https://encyclopediaofjainism.com/",
+            "https://jainebooks.org/authors/shri-gyanmati-mataji"
+          ]
         },
         {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "14:00",
-          "closes": "18:00"
+          "@type": "WebSite",
+          "@id": "https://jambudweephastinapur.com/#website",
+          "url": "https://jambudweephastinapur.com/",
+          "name": "Jambudweep Hastinapur — Official Portal",
+          "publisher": { "@id": "https://jambudweephastinapur.com/#organization" },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://jambudweephastinapur.com/jain-library?search={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "PlaceOfWorship",
+          "name": "Shri Digambar Jain Atishaya Kshetra, Jambudweep",
+          "alternateName": "Jambudweep Hastinapur",
+          "url": "https://jambudweephastinapur.com",
+          "logo": "https://jambudweephastinapur.com/use-assets/logo.jpg",
+          "image": "https://jambudweephastinapur.com/use-assets/11.jpg",
+          "description": "Pilgrimage destination and Jain Cosmographical Research Institute in Hastinapur, Uttar Pradesh, inspired by Pujya Ganini Pramukh Aryika Shri 105 Gyanmati Mataji.",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Jain Temple Road, Hastinapur",
+            "addressLocality": "Meerut",
+            "addressRegion": "Uttar Pradesh",
+            "postalCode": "250404",
+            "addressCountry": "IN"
+          },
+          "telephone": "+91-9411025124",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 29.1718,
+            "longitude": 78.0264
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+              "opens": "05:30",
+              "closes": "12:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+              "opens": "14:00",
+              "closes": "18:00"
+            }
+          ]
         }
       ]
     }

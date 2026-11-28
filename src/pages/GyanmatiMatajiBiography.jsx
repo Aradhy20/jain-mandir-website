@@ -95,6 +95,35 @@ export default function GyanmatiMatajiBiography() {
     description: 'Complete biography of Ganini Pramukh Shri 105 Gyanmati Mataji: early life as Maina (1934), renunciation (1952), Aryika Deeksha (1956), Jambudweep Hastinapur vision, and 350+ literary works.',
     canonicalUrl: 'https://jambudweephastinapur.com/leaders/gyanmati-mataji',
     ogImage: 'https://jambudweephastinapur.com/jambudweep/gyanmati_mataji.png',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://jambudweephastinapur.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Spiritual Leaders', item: 'https://jambudweephastinapur.com/leaders' },
+            { '@type': 'ListItem', position: 3, name: 'Ganini Gyanmati Mataji', item: 'https://jambudweephastinapur.com/leaders/gyanmati-mataji' },
+          ],
+        },
+        {
+          '@type': 'Person',
+          name: 'Ganini Pramukh Aryika Shiromani Shri 105 Gyanmati Mataji',
+          alternateName: 'Gyanmati Mataji',
+          birthDate: '1934-10-22',
+          birthPlace: {
+            '@type': 'Place',
+            name: 'Tikaitnagar, Barabanki, Uttar Pradesh, India',
+          },
+          url: 'https://jambudweephastinapur.com/leaders/gyanmati-mataji',
+          image: 'https://jambudweephastinapur.com/jambudweep/gyanmati_mataji.png',
+          sameAs: [
+            'https://encyclopediaofjainism.com/ganini-pramukh-shri-gyanmati-mata-ji-main/',
+            'https://jainebooks.org/authors/shri-gyanmati-mataji',
+          ],
+        },
+      ],
+    },
   });
 
   return (
@@ -146,6 +175,19 @@ export default function GyanmatiMatajiBiography() {
               </div>
             </div>
           </div>
+        </section>
+
+        {/* Hindi Narrative Overview */}
+        <section className="bg-surface rounded-3xl p-8 md:p-10 border border-primary/15 space-y-3">
+          <h2 className="text-2xl font-serif font-bold text-primary-dark">
+            संक्षिप्त जीवन परिचय एवं साधना यात्रा
+          </h2>
+          <p className="text-sm md:text-base text-text-muted leading-relaxed">
+            परम पूज्य गणिनीप्रमुख आर्यिका शिरोमणि <strong>श्री १०५ ज्ञानमती माताजी</strong> का जन्म २२ अक्टूबर १९३४ (शरद पूर्णिमा) को उत्तर प्रदेश के टिकैतनगर (बाराबंकी) में श्री छोटेलाल जैन एवं श्रीमती मोहिनी देवी के यहाँ हुआ था। बाल्यकाल में माता को भेंट किए गए <em>पद्मनन्दिपञ्चविंशतिका</em> ग्रंथ के स्वाध्याय से उनमें वैराग्य और जिनवाणी अध्ययन की गहन रुचि जाग्रत हुई।
+          </p>
+          <p className="text-sm md:text-base text-text-muted leading-relaxed">
+            १९५२ में गृहत्याग व आजीवन ब्रह्मचर्य व्रत के पश्चात उन्होंने १९५३ में आचार्य श्री देशभूषण जी महाराज से <strong>क्षुल्लिका दीक्षा</strong> (क्षुल्लिका वीरमती) तथा १९५६ में माधोराजपुरा (जयपुर) में आचार्य श्री वीरसागर जी महाराज से <strong>आर्यिका दीक्षा</strong> ग्रहण की। १९६५ में श्रवणबेलगोला चातुर्मास में प्राप्त जम्बूद्वीप दर्शन की प्रेरणा से हस्तिनापुर में दिगम्बर जैन त्रिलोक शोध संस्थान (१९७२) एवं भव्य जम्बूद्वीप परिसर का निर्माण हुआ, तथा उन्होंने <em>षट्खण्डागम</em> की १६ खण्डों में सरल संस्कृत टीका सहित ३५० से अधिक ग्रंथों की रचना की।
+          </p>
         </section>
 
         {/* Early Life, Ascetic Stages & Monastic Discipline */}

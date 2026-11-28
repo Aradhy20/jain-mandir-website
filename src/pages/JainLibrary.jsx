@@ -336,6 +336,9 @@ export default function JainLibrary() {
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-text-main mt-1">
                 Eight Pillars of Pujya Gyanmati Mataji’s Authorship
               </h2>
+              <p className="text-xs sm:text-sm text-text-muted mt-2 max-w-3xl leading-relaxed">
+                <strong>गणिनीप्रमुख ज्ञानमती माताजी का साहित्यिक अवदान:</strong> इस डिजिटल पुस्तकालय में माताजी की आधिकारिक ग्रंथ सूची के ३५२ क्रमांकित अभिलेख (३४८ अद्वितीय हिंदी शीर्षक) तथा जैनईबुक्स पर उपलब्ध २६ डिजिटाइज्ड संस्करण सम्मिलित हैं। जिन ग्रंथों की स्थानीय PDF अनुमति प्राप्त नहीं है, उन्हें स्पष्ट रूप से ग्रंथ सूची या बाहरी लिंक के रूप में दर्शाया गया है।
+              </p>
             </div>
             <Link
               to="/leaders/gyanmati-mataji"
