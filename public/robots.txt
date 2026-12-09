@@ -3,4 +3,30 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
+# Explicit AI Search & Grounding Crawlers (public educational & pilgrimage content)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
 Sitemap: https://jambudweephastinapur.com/sitemap.xml

@@ -2,6 +2,7 @@ import React from 'react';
 import { useDocumentMeta } from '../utils/seo';
 import HeroSlider from '../components/Home/HeroSlider';
 import DivineUpdates from '../components/Home/DivineUpdates';
+import ConcentricCosmosExplorer from '../components/Home/ConcentricCosmosExplorer';
 import Blessing from '../components/Home/Blessing';
 import AboutSection from '../components/Home/AboutSection';
 import DevotionalExperienceSection from '../components/Home/DevotionalExperienceSection';
@@ -31,6 +32,9 @@ export default function Home() {
 
       {/* 2. New Divine Updates & Announcements Notice */}
       <DivineUpdates />
+
+      {/* 2b. Concentric Jambudvipa Mandala & Curiosity Explorer */}
+      <ConcentricCosmosExplorer />
 
       {/* 3. Original Blessing Section - Ganinipramukh Gyanmati Mataji */}
       <Blessing />

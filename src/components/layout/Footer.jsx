@@ -64,9 +64,9 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-serif font-bold text-lg text-white mb-6 relative inline-block after:content-[''] after:absolute after:w-10 after:h-0.5 after:bg-secondary after:bottom-0 after:left-0 after:-mb-2 tracking-wide">
+            <h2 className="font-serif font-bold text-lg text-white mb-6 relative inline-block after:content-[''] after:absolute after:w-10 after:h-0.5 after:bg-secondary after:bottom-0 after:left-0 after:-mb-2 tracking-wide">
               {t('Quick Links', 'त्वरित लिंक')}
-            </h4>
+            </h2>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link to="/learn" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
@@ -115,9 +115,9 @@ export default function Footer() {
 
           {/* Darshan Timings */}
           <div>
-            <h4 className="font-serif font-bold text-lg text-white mb-6 relative inline-block after:content-[''] after:absolute after:w-10 after:h-0.5 after:bg-secondary after:bottom-0 after:left-0 after:-mb-2 tracking-wide">
+            <h2 className="font-serif font-bold text-lg text-white mb-6 relative inline-block after:content-[''] after:absolute after:w-10 after:h-0.5 after:bg-secondary after:bottom-0 after:left-0 after:-mb-2 tracking-wide">
               {t('Darshan Timings', 'दर्शन समय')}
-            </h4>
+            </h2>
             <ul className="space-y-3 text-sm">
               <li className="flex justify-between items-center bg-white/[0.04] px-3.5 py-2.5 rounded-xl border border-white/5">
                 <span className="text-gray-300 font-medium">{t('Morning Darshan', 'प्रातः दर्शन')}</span>
@@ -132,9 +132,9 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="font-serif font-bold text-lg text-white mb-6 relative inline-block after:content-[''] after:absolute after:w-10 after:h-0.5 after:bg-secondary after:bottom-0 after:left-0 after:-mb-2 tracking-wide">
+            <h2 className="font-serif font-bold text-lg text-white mb-6 relative inline-block after:content-[''] after:absolute after:w-10 after:h-0.5 after:bg-secondary after:bottom-0 after:left-0 after:-mb-2 tracking-wide">
               {t('Contact Info', 'संपर्क सूत्र')}
-            </h4>
+            </h2>
             <ul className="space-y-4 text-sm text-gray-300/90">
               <li className="flex items-start gap-3.5">
                 <div className="w-8 h-8 rounded-lg bg-secondary/15 flex items-center justify-center text-secondary border border-secondary/30 shrink-0 mt-0.5 shadow-sm">

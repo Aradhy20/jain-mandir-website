@@ -61,9 +61,9 @@ export default function DevotionalVideoCard({ video, onSelect, delay = 0 }) {
 
         {/* Card Body */}
         <div className="p-4 space-y-2">
-          <h4 className="font-serif font-bold text-base text-text-main group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+          <h3 className="font-serif font-bold text-base text-text-main group-hover:text-primary transition-colors line-clamp-2 leading-snug">
             {title}
-          </h4>
+          </h3>
 
           {video.title_hi && video.title !== video.title_hi && (
             <p className="text-xs text-text-muted line-clamp-1">
