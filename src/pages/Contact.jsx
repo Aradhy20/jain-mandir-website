@@ -109,6 +109,7 @@ export default function Contact() {
                 <div className="space-y-1">
                   <a href="https://jambudweephastinapur.com" className="block text-primary hover:underline">jambudweephastinapur.com</a>
                   <a href="https://www.encyclopediaofjainism.com" target="_blank" rel="noopener noreferrer" className="block text-primary hover:underline">www.encyclopediaofjainism.com</a>
+                  <a href="https://whatsapp.com/channel/0029Vb6S9nr5fM5WXz09Uy0p" target="_blank" rel="noopener noreferrer" className="block text-emerald-700 font-semibold hover:underline">Official WhatsApp Channel &rarr;</a>
                 </div>
               </div>
             </div>
