@@ -107,7 +107,7 @@ export default function Contact() {
               <div>
                 <h4 className="text-xl font-bold text-text-main mb-2">Digital Presence</h4>
                 <div className="space-y-1">
-                  <a href="https://www.jambudweep.org" target="_blank" rel="noopener noreferrer" className="block text-primary hover:underline">www.jambudweep.org</a>
+                  <a href="https://jambudweephastinapur.com" className="block text-primary hover:underline">jambudweephastinapur.com</a>
                   <a href="https://www.encyclopediaofjainism.com" target="_blank" rel="noopener noreferrer" className="block text-primary hover:underline">www.encyclopediaofjainism.com</a>
                 </div>
               </div>

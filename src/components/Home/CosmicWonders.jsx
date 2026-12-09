@@ -101,7 +101,7 @@ export default function CosmicWonders() {
                   {wonder.description}
                 </p>
                 <Link to="/jambudweep" className="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-widest group/btn cursor-pointer inline-flex w-fit">
-                  Learn More
+                  Explore {wonder.title}
                   <div className="w-8 h-[2px] bg-primary group-hover/btn:w-12 transition-all"></div>
                 </Link>
               </div>

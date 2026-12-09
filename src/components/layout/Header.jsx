@@ -25,14 +25,14 @@ export default function Header() {
   return (
     <header className="fixed w-full z-50 transition-all duration-300 glass-morphism shadow-sm" role="banner">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          <Link to="/" className="flex items-center gap-3 shrink-0" aria-label="Shri Digambar Jain Atishaya Kshetra, Jambudweep Home">
-            <img fetchPriority="high" width="48" height="48" src="/use-assets/logo.jpg" alt="Jambudweep Logo" className="h-12 w-12 object-contain bg-white rounded shadow-md border border-primary/20" />
-            <div className="flex flex-col">
-              <span className="font-serif font-bold text-lg lg:text-xl text-primary-dark leading-tight">
+        <div className="flex justify-between items-center h-20 gap-2">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 xl:flex-initial" aria-label="Shri Digambar Jain Atishaya Kshetra, Jambudweep Home">
+            <img fetchPriority="high" width="48" height="48" src="/use-assets/logo.jpg" alt="Jambudweep Logo" className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 object-contain bg-white rounded shadow-md border border-primary/20" />
+            <div className="flex flex-col min-w-0">
+              <span className="font-serif font-bold text-base sm:text-lg lg:text-xl text-primary-dark leading-tight truncate">
                 {t('Shri Digambar Jain', 'श्री दिगम्बर जैन')}
               </span>
-              <span className="text-[10px] lg:text-xs font-medium tracking-[0.1em] text-text-muted">
+              <span className="text-[10px] sm:text-xs font-medium tracking-[0.04em] sm:tracking-[0.1em] text-text-muted truncate">
                 {t('Atishaya Kshetra, Jambudweep', 'अतिशय क्षेत्र, जम्बूद्वीप')}
               </span>
             </div>
@@ -71,11 +71,11 @@ export default function Header() {
             </Link>
           </nav>
 
-          <div className="xl:hidden flex items-center gap-2">
+          <div className="xl:hidden flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={toggleLang}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-primary/25 bg-white/80 text-primary-dark text-xs font-bold"
+              className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[40px] rounded-full border border-primary/25 bg-white/90 text-primary-dark text-xs font-bold"
               aria-label={lang === 'hi' ? 'Switch language to English' : 'भाषा हिंदी में बदलें'}
             >
               <Globe size={13} className="text-secondary" />
@@ -83,11 +83,11 @@ export default function Header() {
             </button>
             <button 
               onClick={() => setIsOpen(!isOpen)} 
-              className="text-text-main hover:text-primary transition focus:outline-none p-2"
+              className="text-text-main hover:text-primary transition focus:outline-none p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-expanded={isOpen}
               aria-label="Toggle navigation menu"
             >
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
+              {isOpen ? <X size={26} /> : <Menu size={26} />}
             </button>
           </div>
         </div>

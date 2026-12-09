@@ -4,25 +4,9 @@ import { useNavigate } from 'react-router-dom';
 import { heroPlaylist } from '../../data/heroPlaylist';
 import { useLanguage } from '../../context/LanguageContext';
 
-/**
- * HeroSlider / Hero Video Player Component
- * 
- * Features:
- * - Single persistent background video element with strict CSS isolation (isolation: isolate).
- * - Sequential auto-advancing playlist:
- *     1. Kamal Mandir (kamal_mandir_2.mp4)
- *     2. Sacred Heights (sumeru_parvat_2.mp4)
- *     3. Sumeru Parvat (sumeru_parvat_3.mp4)
- *     4. Divine Architecture (sumeru_parvat_5.mp4)
- *     5. Spiritual Peace (sumeru_parvat_6.mp4)
- * - Matching synchronized title and subtitle for each clip in the sequence.
- * - Circular loop: restarts from clip 1 after the final clip finishes.
- * - No duplicate video elements, no overlay ghosting, and no opacity bleed.
- * - Dark gradient overlay sits above video (z-index 2) and below text content (z-index 10).
- * - Fallback poster support and prefers-reduced-motion accessibility compliance.
- */
 export default function HeroSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [enableVideo, setEnableVideo] = useState(false);
   const [isReducedMotion, setIsReducedMotion] = useState(() => {
     if (typeof window !== 'undefined' && window.matchMedia) {
       return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,12 +18,14 @@ export default function HeroSlider() {
   const { t } = useLanguage();
 
   const currentVideo = heroPlaylist[currentIndex] || heroPlaylist[0];
+  const heroImageSrc =
+    currentIndex === 0
+      ? '/assets/images/jambudweep-sumeru-parvat-wide.webp'
+      : currentVideo.poster || '/assets/images/jambudweep-sumeru-parvat-wide.webp';
 
-  // Listen to prefers-reduced-motion preference changes
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
     const handleMotionChange = (e) => setIsReducedMotion(e.matches);
     if (mediaQuery.addEventListener) {
       mediaQuery.addEventListener('change', handleMotionChange);
@@ -47,155 +33,188 @@ export default function HeroSlider() {
     }
   }, []);
 
-  // Advance to the next video sequentially in the playlist
+  // Defer background video on desktop only so mobile 4G gets instant WebP LCP
+  useEffect(() => {
+    if (typeof window === 'undefined' || isReducedMotion || window.innerWidth < 768) {
+      setEnableVideo(false);
+      return;
+    }
+    const timer = setTimeout(() => setEnableVideo(true), 900);
+    return () => clearTimeout(timer);
+  }, [isReducedMotion]);
+
   const handleVideoEnded = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % heroPlaylist.length);
   }, []);
 
-  // Handle video loading or playback errors gracefully
-  const handleVideoError = useCallback((e) => {
-    console.warn(`[HeroVideo] Video playback issue for "${currentVideo.title}". Auto-advancing:`, e);
-    // Gracefully advance to next video so hero never gets permanently stuck
-    setCurrentIndex((prev) => (prev + 1) % heroPlaylist.length);
-  }, [currentVideo.title]);
+  const handleVideoError = useCallback(() => {
+    setEnableVideo(false);
+  }, []);
 
-  // Safe playback trigger when current index changes
   useEffect(() => {
-    if (videoRef.current && !isReducedMotion) {
+    if (enableVideo && videoRef.current && !isReducedMotion) {
       videoRef.current.load();
       const playPromise = videoRef.current.play();
       if (playPromise !== undefined) {
-        playPromise.catch((err) => {
-          // Autoplay policy or interruptions handled cleanly
-          console.info('[HeroVideo] Autoplay note:', err.message);
-        });
+        playPromise.catch(() => {});
       }
     }
-  }, [currentIndex, isReducedMotion]);
+  }, [currentIndex, enableVideo, isReducedMotion]);
 
   return (
-    <section 
+    <section
       aria-label="Welcome Hero"
-      className="relative h-screen h-[100svh] w-full overflow-hidden bg-primary-dark"
+      className="relative min-h-[640px] h-[100svh] max-h-[960px] w-full overflow-hidden bg-primary-dark"
       style={{ isolation: 'isolate' }}
     >
-      {/* 1. Background Video Layer - Strictly Single Media Element */}
-      {isReducedMotion ? (
-        <img 
-          src={currentVideo.poster}
-          alt={currentVideo.title}
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-          style={{ opacity: 1, zIndex: 1 }}
-        />
-      ) : (
-        <video 
+      {/* 1. Instant LCP Hero WebP Layer */}
+      <img
+        src={heroImageSrc}
+        alt={`${currentVideo.title} at Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur`}
+        fetchPriority="high"
+        loading="eager"
+        decoding="sync"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        style={{ zIndex: 1 }}
+      />
+
+      {/* Optional deferred desktop background video */}
+      {enableVideo && !isReducedMotion && (
+        <video
           ref={videoRef}
-          autoPlay 
-          muted 
+          autoPlay
+          muted
           playsInline
-          preload="auto"
-          poster={currentVideo.poster}
+          preload="none"
+          poster={heroImageSrc}
           onEnded={handleVideoEnded}
           onError={handleVideoError}
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-          style={{ opacity: 1, zIndex: 1 }}
+          className="hidden md:block absolute inset-0 w-full h-full object-cover pointer-events-none"
+          style={{ zIndex: 1 }}
           src={currentVideo.video}
         />
       )}
-      
-      {/* 2. Consistent Cinematic Dark Gradient Overlay (z-index 2) */}
-      <div 
-        className="absolute inset-0 bg-black/40 bg-gradient-to-b from-black/60 via-black/25 to-black/80 pointer-events-none"
+
+      {/* 2. Calm Concentric Jambudvipa Mandala Watermark */}
+      <div
+        className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-15"
         style={{ zIndex: 2 }}
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 400 400"
+          className="w-[460px] h-[460px] sm:w-[680px] sm:h-[680px] text-secondary animate-[spin_90s_linear_infinite] motion-reduce:animate-none"
+          fill="none"
+        >
+          <circle cx="200" cy="200" r="190" stroke="currentColor" strokeWidth="1" strokeDasharray="6 6" />
+          <circle cx="200" cy="200" r="145" stroke="currentColor" strokeWidth="1" />
+          <circle cx="200" cy="200" r="95" stroke="currentColor" strokeWidth="1" strokeDasharray="3 5" />
+          <circle cx="200" cy="200" r="45" stroke="currentColor" strokeWidth="1.25" />
+        </svg>
+      </div>
+
+      {/* 3. Cinematic Gradient Overlay */}
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/80 pointer-events-none"
+        style={{ zIndex: 3 }}
       />
-      
-      {/* 3. Hero Content Layer (z-index 10) */}
-      <div 
-        className="relative inset-0 h-full w-full flex flex-col items-center justify-center text-center px-4"
+
+      {/* 4. Hero Content Layer — Immediately visible (no opacity:0 gate on initial load) */}
+      <div
+        className="relative h-full w-full flex flex-col items-center justify-center text-center px-4 pt-16 pb-16"
         style={{ zIndex: 10 }}
       >
-        <motion.span
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-secondary font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-4 drop-shadow-md"
-        >
+        <span className="text-secondary font-bold tracking-[0.08em] sm:tracking-[0.22em] uppercase text-[11px] sm:text-sm mb-3 sm:mb-4 drop-shadow-md max-w-full">
           {t(
-            'Welcome to Shri Digambar Jain Atishaya Kshetra, Jambudweep',
-            'श्री दिगम्बर जैन अतिशय क्षेत्र, जम्बूद्वीप हस्तिनापुर में आपका स्वागत है'
+            'Hastinapur, Uttar Pradesh • Jambudweep Tirth',
+            'हस्तिनापुर, उत्तर प्रदेश • जम्बूद्वीप तीर्थ'
           )}
-        </motion.span>
-        
-        {/* Animated text sequence matching each playing video */}
-        <AnimatePresence mode="wait">
+        </span>
+
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={currentIndex}
-            initial={{ opacity: 0, y: 15 }}
+            initial={isReducedMotion ? false : { opacity: 0.25, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.5 }}
+            exit={isReducedMotion ? undefined : { opacity: 0.25, y: -8 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center max-w-4xl"
           >
-            <h1 className="text-4xl sm:text-6xl md:text-8xl font-bold text-white mb-6 tracking-tight drop-shadow-2xl font-serif">
-              {t(currentVideo.title, currentVideo.title_hi || 'जम्बूद्वीप हस्तिनापुर')}
-            </h1>
-            
-            <p className="text-lg sm:text-xl md:text-2xl text-gray-200 max-w-3xl drop-shadow-md mb-10 font-light italic leading-relaxed">
+            <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold text-white mb-4 sm:mb-6 tracking-tight drop-shadow-2xl font-serif leading-[1.15]">
               {t(
-                currentVideo.subtitle,
-                currentVideo.subtitle_hi || 'जैन ब्रह्मांड विज्ञान, आध्यात्मिक विरासत और पूज्य गणिनी ज्ञानमती माताजी की पावन प्रेरणा का अद्भुत केंद्र।'
+                currentIndex === 0
+                  ? 'A Living Model of the Jain Universe'
+                  : currentVideo.title,
+                currentIndex === 0
+                  ? 'जैन ब्रह्मांड का जीवंत स्वरूप — जम्बूद्वीप'
+                  : currentVideo.title_hi || 'जम्बूद्वीप हस्तिनापुर'
+              )}
+            </h1>
+
+            <p className="text-base sm:text-xl md:text-2xl text-gray-100 max-w-3xl drop-shadow-md mb-8 sm:mb-10 font-light leading-relaxed px-2">
+              {t(
+                currentIndex === 0
+                  ? 'Explore the 250-ft Jambudweep mandala, 101-ft Mount Sumeru, and the spiritual legacy of Ganini Gyanmati Mataji in Hastinapur.'
+                  : currentVideo.subtitle,
+                currentIndex === 0
+                  ? 'हस्तिनापुर में २५० फुट जम्बूद्वीप मंडल, १०१ फुट सुमेरु पर्वत और गणिनी ज्ञानमती माताजी की पावन विरासत का दर्शन करें।'
+                  : currentVideo.subtitle_hi ||
+                      'जैन ब्रह्मांड विज्ञान और पूज्य गणिनी ज्ञानमती माताजी की पावन प्रेरणा का अद्भुत केंद्र।'
               )}
             </p>
           </motion.div>
         </AnimatePresence>
-        
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4"
-        >
-          <button 
-            onClick={() => navigate('/jambudweep')}
-            className="bg-primary hover:bg-primary-dark text-white px-7 sm:px-9 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 active:scale-95"
+
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto max-w-xs sm:max-w-none">
+          <button
+            type="button"
+            onClick={() => navigate('/virtual-tour')}
+            className="bg-amber-600 hover:bg-amber-700 text-white px-7 sm:px-9 py-3.5 rounded-full font-bold text-sm sm:text-base transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 active:scale-95 min-h-[48px]"
           >
-            {t('Explore Jambudweep', 'जम्बूद्वीप को जानें')}
+            {t('Start Virtual Tour →', 'वर्चुअल दर्शन शुरू करें →')}
           </button>
-          <button 
+          <button
+            type="button"
             onClick={() => navigate('/pilgrim-guide')}
-            className="bg-secondary hover:bg-secondary/90 text-primary-dark px-7 sm:px-9 py-3.5 rounded-full font-bold text-sm sm:text-base transition-all shadow-xl hover:-translate-y-1 active:scale-95"
+            className="bg-primary hover:bg-primary-dark text-white border border-white/25 px-7 sm:px-9 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all shadow-xl hover:-translate-y-0.5 active:scale-95 min-h-[48px]"
           >
             {t('Plan Your Visit', 'यात्रा योजना')}
           </button>
-          <button 
+          <button
+            type="button"
             onClick={() => navigate('/learn')}
-            className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-7 sm:px-9 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all hover:-translate-y-1 active:scale-95"
+            className="bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30 px-7 sm:px-9 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 active:scale-95 min-h-[48px]"
           >
             {t('Jain Learning Centre', 'जैन ज्ञान केंद्र')}
           </button>
-        </motion.div>
+        </div>
       </div>
 
-      {/* 4. Playlist Progress Indicators (z-index 20) */}
-      <div 
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2.5"
+      {/* 5. Accessible Playlist Progress Indicators (min 28x28 hit area) */}
+      <div
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-1"
         style={{ zIndex: 20 }}
         role="tablist"
-        aria-label="Hero video playlist"
+        aria-label="Hero showcase slides"
       >
         {heroPlaylist.map((item, idx) => (
           <button
             key={item.id}
+            type="button"
             role="tab"
             aria-selected={idx === currentIndex}
-            aria-label={`Switch to video ${idx + 1}: ${item.title}`}
+            aria-label={`Switch to slide ${idx + 1}: ${item.title}`}
             onClick={() => setCurrentIndex(idx)}
-            className={`h-1.5 transition-all duration-500 rounded-full ${
-              idx === currentIndex 
-                ? 'w-10 sm:w-12 bg-primary shadow-lg' 
-                : 'w-2.5 sm:w-3 bg-white/40 hover:bg-white/80'
-            }`}
-          />
+            className="min-w-[28px] min-h-[28px] flex items-center justify-center p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-full"
+          >
+            <span
+              className={`block h-1.5 rounded-full transition-all duration-500 ${
+                idx === currentIndex
+                  ? 'w-8 sm:w-10 bg-secondary shadow-lg'
+                  : 'w-3 bg-white/50 hover:bg-white/85'
+              }`}
+            />
+          </button>
         ))}
       </div>
     </section>

@@ -18,10 +18,10 @@ import Gallery from '../components/Home/Gallery';
 
 export default function Home() {
   useDocumentMeta({
-    title: 'Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur — Official Portal',
-    description: 'Official portal of Jambudweep Hastinapur: explore the 101-ft Mount Sumeru, Kamal Mandir, Virtual Tour, Jain Digital Knowledge Library, and Pravachans of Ganini Gyanmati Mataji.',
+    title: 'Jambudweep Hastinapur — Jain Cosmology & Heritage',
+    description: 'Explore the 250-ft Jambudweep model, 101-ft Mount Sumeru, Kamal Mandir, and Ganini Gyanmati Mataji’s legacy in Hastinapur.',
     canonicalUrl: 'https://jambudweephastinapur.com/',
-    ogImage: 'https://jambudweephastinapur.com/use-assets/16.jpg',
+    ogImage: 'https://jambudweephastinapur.com/assets/images/jambudweep-sumeru-parvat-wide.webp',
   });
 
   return (

@@ -61,7 +61,7 @@ export default function DivineUpdates() {
               <Bell size={20} className="animate-pulse" />
             </div>
             <div>
-              <span className="text-xs font-bold tracking-[0.2em] text-secondary uppercase block">Important Notices</span>
+              <span className="text-xs font-bold tracking-[0.2em] text-[#855B0A] uppercase block">Important Notices</span>
               <h2 className="text-2xl font-serif font-bold text-text-main">Divine Updates from Jambudweep</h2>
             </div>
           </div>

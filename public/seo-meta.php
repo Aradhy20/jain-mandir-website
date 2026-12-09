@@ -9,9 +9,10 @@ $defaultImage = $baseUrl . '/use-assets/16.jpg';
 
 $routes = [
     '/' => [
-        'title' => 'Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur — Official Portal',
-        'description' => 'Official portal of Jambudweep Hastinapur: explore the 101-ft Mount Sumeru, Kamal Mandir, Virtual Tour, Jain Digital Knowledge Library, and Pravachans of Ganini Gyanmati Mataji.',
-        'image' => $defaultImage,
+        'title' => 'Jambudweep Hastinapur — Jain Cosmology & Heritage',
+        'description' => 'Explore the 250-ft Jambudweep model, 101-ft Mount Sumeru, Kamal Mandir, and Ganini Gyanmati Mataji’s legacy in Hastinapur.',
+        'image' => $baseUrl . '/assets/images/jambudweep-sumeru-parvat-wide.webp',
+        'h1' => 'Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur',
     ],
     '/about' => [
         'title' => 'About Jambudweep Hastinapur — History, Mission & Sansthan',
@@ -170,6 +171,24 @@ $html = preg_replace('/<meta\s+property="twitter:url"\s+content="[^"]*"\s*\/?>/i
 $html = preg_replace('/<meta\s+property="twitter:title"\s+content="[^"]*"\s*\/?>/i', '<meta property="twitter:title" content="' . $title . '" />', $html, 1);
 $html = preg_replace('/<meta\s+property="twitter:description"\s+content="[^"]*"\s*\/?>/i', '<meta property="twitter:description" content="' . $desc . '" />', $html, 1);
 $html = preg_replace('/<meta\s+property="twitter:image"\s+content="[^"]*"\s*\/?>/i', '<meta property="twitter:image" content="' . $img . '" />', $html, 1);
+
+// Inject crawlable semantic HTML fallback inside #root for search engines & AI bots (replaced on React mount)
+$ssrHeading = $e($meta['h1'] ?? $meta['title']);
+$ssrFallback = '<div id="root"><main style="max-width:960px;margin:0 auto;padding:2rem 1rem;font-family:sans-serif;color:#1C1917;">'
+    . '<h1>' . $ssrHeading . '</h1>'
+    . '<p>' . $desc . '</p>'
+    . '<section aria-label="Visit Jambudweep"><h2>Visit Jambudweep Hastinapur</h2>'
+    . '<p>Shri Digambar Jain Atishaya Kshetra, Jambudweep is located on Jain Temple Road, Hastinapur, District Meerut, Uttar Pradesh - 250404, India. Daily Darshan timings: Morning 05:30 AM - 12:00 PM, Evening 02:00 PM - 06:00 PM. Contact: +91-9520554138, +91-9520554164, +91-9520554171, +91-9520554172 | Email: jambudweeptirth@gmail.com.</p></section>'
+    . '<nav aria-label="Key Sections"><ul>'
+    . '<li><a href="/jambudweep">Jambudweep Complex &amp; Mount Sumeru</a></li>'
+    . '<li><a href="/gyanmati-mataji">Ganini Pramukh Shri 105 Gyanmati Mataji Biography</a></li>'
+    . '<li><a href="/virtual-tour">Interactive Virtual Tour</a></li>'
+    . '<li><a href="/pilgrim-guide">Pilgrim &amp; Visitor Guide</a></li>'
+    . '<li><a href="/learn">Jain Learning Centre (English &amp; Hindi)</a></li>'
+    . '<li><a href="/jain-library">Jain Digital Knowledge Library</a></li>'
+    . '<li><a href="/bhajans">Devotional Bhajans &amp; Pravachans</a></li>'
+    . '</ul></nav></main></div>';
+$html = str_replace('<div id="root"></div>', $ssrFallback, $html);
 
 header('Content-Type: text/html; charset=UTF-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');

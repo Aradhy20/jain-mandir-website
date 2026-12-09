@@ -92,7 +92,7 @@ export default function SpiritualKnowledge() {
         {/* Hastinapur Tirthankaras Feature Card */}
         <div className="bg-primary-dark text-white rounded-3xl md:rounded-[3rem] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
           <div className="max-w-3xl mb-12">
-            <span className="text-secondary font-bold tracking-[0.2em] uppercase text-xs mb-3 block">Sacred Heritage</span>
+            <span className="text-amber-200 font-bold tracking-[0.2em] uppercase text-xs mb-3 block">Sacred Heritage</span>
             <h3 className="text-2xl sm:text-4xl font-serif font-bold text-white mb-4">
               The Holy Land of Three Tirthankaras
             </h3>
@@ -107,11 +107,11 @@ export default function SpiritualKnowledge() {
                 key={index}
                 className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/15"
               >
-                <div className="w-10 h-10 rounded-full bg-secondary/20 text-secondary flex items-center justify-center font-bold text-sm mb-4 border border-secondary/30">
+                <div className="w-10 h-10 rounded-full bg-amber-200/15 text-amber-200 flex items-center justify-center font-bold text-sm mb-4 border border-amber-200/30">
                   {index + 16}
                 </div>
                 <h4 className="font-serif font-bold text-xl text-white mb-1">{t.name}</h4>
-                <div className="text-xs text-secondary font-semibold mb-3">{t.title}</div>
+                <div className="text-xs text-amber-200 font-semibold mb-3">{t.title}</div>
                 <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">{t.description}</p>
               </div>
             ))}

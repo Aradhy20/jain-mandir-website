@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Sun, Star, BookOpen, Users } from 'lucide-react';
 
@@ -67,9 +68,9 @@ export default function ServicesGrid() {
                 <h3 className="text-xl font-bold text-text-main mb-3">{service.title}</h3>
                 <p className="text-text-muted text-sm leading-relaxed">{service.description}</p>
                 <div className="mt-4 pt-4 border-t border-gray-100">
-                  <a href="#" className="flex items-center text-primary font-semibold text-sm hover:text-primary-dark transition">
-                    Learn More <span className="ml-2">→</span>
-                  </a>
+                  <Link to="/pilgrim-guide" className="flex items-center text-primary font-semibold text-sm hover:text-primary-dark transition">
+                    Explore {service.title} <span className="ml-2">→</span>
+                  </Link>
                 </div>
               </div>
             </motion.div>
