@@ -355,7 +355,7 @@ class JambudweepContentSeeder extends Seeder
                 'title' => 'Sacred Vow of Ganinipramukh Gyanmati Mataji',
                 'description' => 'While meditating at Mount Sammed Shikhar, Pujya Aryika Shri Gyanmati Mataji took a holy vow to construct an authentic, mathematically precise three-dimensional model of Jambudweep as described in ancient scriptures.',
                 'category' => 'Inception',
-                'image_url' => '/jambudweep/gyanmati_mataji.png',
+                'image_url' => '/use-assets/22.jpg',
                 'is_published' => true,
                 'display_order' => 1,
             ],

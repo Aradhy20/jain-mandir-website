@@ -9,7 +9,7 @@ const fallbackMilestones = [
     title: 'Cosmological Vision at Shravanabelagola',
     description: 'According to institutional accounts, during Chaturmas meditation at Vindhyagiri (Shravanabelagola), Pujya Ganini Gyanmati Mataji experienced a contemplative vision of Madhyaloka and Terahdweep, inspiring her study of Tiloyapannatti and Triloksar.',
     category: 'Vision',
-    image_url: '/jambudweep/gyanmati_mataji.png',
+    image_url: '/use-assets/22.jpg',
   },
   {
     year: '1972',
