@@ -295,6 +295,25 @@ export default function GyanmatiMatajiBiography() {
             </Link>
           </div>
 
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm">
+            <div className="rounded-2xl overflow-hidden shadow-md">
+              <img
+                src="/assets/images/gyanmati-mataji-scripture-wide.webp"
+                alt="Param Pujya Ganini Pramukh Shri 105 Gyanmati Mataji studying scripture with Picchi and Kamandal"
+                className="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-md">
+              <img
+                src="/assets/images/gyanmati-mataji-writing-desk.webp"
+                alt="Param Pujya Ganini Pramukh Shri 105 Gyanmati Mataji writing Jain Agam commentaries"
+                className="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {LITERARY_CATEGORIES.map((cat) => (
               <div key={cat.name} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm space-y-2">

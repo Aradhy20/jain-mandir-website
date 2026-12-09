@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { CalendarDays, Archive } from 'lucide-react';
+import { CalendarDays, Archive, Newspaper } from 'lucide-react';
 import axios from 'axios';
 import { useDocumentMeta } from '../utils/seo';
 
@@ -29,6 +29,27 @@ const archivedNewsItems = [
     image: '/use-assets/18.jpg',
     archived: true,
   }
+];
+
+const pressArchiveItems = [
+  {
+    id: 'press-1',
+    headline_en: 'Digitization of 500+ Literary Works of Ganini Gyanmati Mataji',
+    headline_hi: 'ज्ञानमती माता की पाँच सौ कृतियाँ होंगी डिजिटलाइज़',
+    summary_en:
+      'Press coverage highlighting the ongoing effort to preserve and digitize hundreds of scriptures, Agam commentaries, and philosophical works authored by Param Pujya Ganini Pramukh Shri 105 Gyanmati Mataji for global scholarly access.',
+    image: '/assets/images/press-500-granth-digitization.webp',
+    alt: 'Newspaper clipping reporting the digitization of 500 works by Ganini Gyanmati Mataji',
+  },
+  {
+    id: 'press-2',
+    headline_en: 'Shatkhandagam: First Scripturally Inscribed Digambar Jain Agam',
+    headline_hi: 'षट्खण्डागम पहली बार लिपिबद्ध होने वाला ग्रंथ था',
+    summary_en:
+      'Archival press feature discussing the foundational Digambar Jain scripture Shatkhandagam—on which Pujya Gyanmati Mataji authored her landmark 16-volume simplified Sanskrit commentary (Syadvad Chandrika).',
+    image: '/assets/images/press-shatkhandagam-heritage.webp',
+    alt: 'Newspaper clipping on the historical significance of Shatkhandagam scripture',
+  },
 ];
 
 export default function News() {
@@ -123,6 +144,42 @@ export default function News() {
             </motion.div>
           ))}
         </div>
+
+        {/* Press & Newspaper Documentary Archive */}
+        <section className="mt-20 pt-14 border-t border-gray-200 space-y-8">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest">
+              <Newspaper size={14} />
+              <span>Press &amp; Documentary Archive</span>
+            </div>
+            <h2 className="text-2xl md:text-4xl font-serif font-bold text-primary-dark">
+              Historical Press Coverage
+            </h2>
+            <p className="text-sm md:text-base text-text-muted">
+              Verified newspaper reports documenting literary digitization, scripture heritage, and institutional milestones—presented with readable summaries alongside archival clippings.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {pressArchiveItems.map((clip) => (
+              <article key={clip.id} className="bg-surface rounded-3xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
+                <div className="p-6 space-y-2 border-b border-gray-100">
+                  <p className="text-xs font-bold text-secondary">{clip.headline_hi}</p>
+                  <h3 className="text-xl font-serif font-bold text-text-main">{clip.headline_en}</h3>
+                  <p className="text-sm text-text-muted leading-relaxed">{clip.summary_en}</p>
+                </div>
+                <div className="bg-gray-50 p-4 flex-1 flex items-center justify-center">
+                  <img
+                    src={clip.image}
+                    alt={clip.alt}
+                    className="w-full max-h-80 object-contain rounded-xl border border-gray-200 bg-white"
+                    loading="lazy"
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

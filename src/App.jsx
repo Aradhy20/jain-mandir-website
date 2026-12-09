@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
 import ProtectedRoute from './admin/components/ProtectedRoute';
+import { LanguageProvider } from './context/LanguageContext';
 
 const About = lazy(() => import('./pages/About'));
 const News = lazy(() => import('./pages/News'));
@@ -23,6 +24,8 @@ const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfUse = lazy(() => import('./pages/TermsOfUse'));
 const VirtualTour = lazy(() => import('./pages/VirtualTour'));
 const HistoricalTimelinePage = lazy(() => import('./pages/HistoricalTimelinePage'));
+const LearningCentre = lazy(() => import('./pages/LearningCentre'));
+const ArticleDetail = lazy(() => import('./pages/ArticleDetail'));
 
 // Admin CMS Components
 const AdminLayout = lazy(() => import('./admin/components/AdminLayout'));
@@ -49,8 +52,9 @@ const PageLoader = () => (
 
 function App() {
   return (
-    <BrowserRouter>
-      <Suspense fallback={<PageLoader />}>
+    <LanguageProvider>
+      <BrowserRouter>
+        <Suspense fallback={<PageLoader />}>
       <Routes>
         {/* Public Website Routes */}
         <Route path="/" element={<Layout />}>
@@ -72,6 +76,8 @@ function App() {
           <Route path="videos" element={<BhajansVideos />} />
           <Route path="history" element={<HistoricalTimelinePage />} />
           <Route path="virtual-tour" element={<VirtualTour />} />
+          <Route path="learn" element={<LearningCentre />} />
+          <Route path="learn/:slug" element={<ArticleDetail />} />
           <Route path="jain-library" element={<JainLibrary />} />
           <Route path="jain-library/:slug" element={<LibraryBookDetail />} />
           <Route path="privacy-policy" element={<PrivacyPolicy />} />
@@ -106,6 +112,7 @@ function App() {
       </Routes>
       </Suspense>
     </BrowserRouter>
+    </LanguageProvider>
   );
 }
 

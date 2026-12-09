@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import {
   MapPin, Compass, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCcw,
-  Camera, Film, Info, BookOpen, ShieldCheck, Layers, Sparkles
+  Camera, Film, Info, BookOpen, ShieldCheck, Layers, Sparkles, Volume2, Square
 } from 'lucide-react';
 import { useDocumentMeta } from '../utils/seo';
 import YouTubeEmbed from '../components/common/YouTubeEmbed';
+import { useLanguage } from '../context/LanguageContext';
 
 const FALLBACK_STOPS = [
   {
@@ -60,6 +61,16 @@ export default function VirtualTour() {
   const [dragging, setDragging] = useState(false);
   const [dragOrigin, setDragOrigin] = useState({ x: 0, y: 0 });
   const [loading, setLoading] = useState(true);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const { lang, t } = useLanguage();
+
+  useEffect(() => {
+    return () => {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, [selectedIndex]);
 
   useDocumentMeta({
     title: 'Virtual Jambudweep Tour — Interactive Hastinapur Campus Darshan',
@@ -474,10 +485,41 @@ export default function VirtualTour() {
               <aside className="lg:col-span-4 space-y-4">
                 <div className="bg-white rounded-3xl border border-primary/15 shadow-sm p-6 space-y-4">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary mb-1">
-                      <Sparkles size={13} className="text-secondary" />
-                      <span>{currentStop.tour_zone || 'Sacred Monument'}</span>
-                    </div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary mb-1">
+                        <Sparkles size={13} className="text-secondary" />
+                        <span>{currentStop.tour_zone || 'Sacred Monument'}</span>
+                      </div>
+                    {typeof window !== 'undefined' && 'speechSynthesis' in window && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (isSpeaking) {
+                            window.speechSynthesis.cancel();
+                            setIsSpeaking(false);
+                            return;
+                          }
+                          const text =
+                            lang === 'hi' && currentStop.hindi_name
+                              ? `${currentStop.hindi_name}. ${currentStop.short_description || ''}`
+                              : `${currentStop.name}. ${currentStop.short_description || ''} ${currentStop.full_description || ''}`;
+                          const utt = new SpeechSynthesisUtterance(text);
+                          utt.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+                          utt.rate = 0.95;
+                          utt.onend = () => setIsSpeaking(false);
+                          utt.onerror = () => setIsSpeaking(false);
+                          window.speechSynthesis.cancel();
+                          setIsSpeaking(true);
+                          window.speechSynthesis.speak(utt);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/15 hover:bg-secondary/25 text-primary-dark text-xs font-bold transition shrink-0"
+                        aria-label={isSpeaking ? 'Stop audio guide' : 'Listen to audio guide'}
+                      >
+                        {isSpeaking ? <Square size={12} /> : <Volume2 size={13} />}
+                        <span>{isSpeaking ? t('Stop', 'रोकें') : t('Audio Guide', 'सुनें')}</span>
+                      </button>
+                    )}
+                  </div>
                     <h2 className="text-2xl font-serif font-bold text-text-main leading-snug">
                       {currentStop.name}
                     </h2>

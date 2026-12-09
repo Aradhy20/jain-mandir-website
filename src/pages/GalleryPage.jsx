@@ -38,7 +38,11 @@ const galleryData = [
   { id: 35, src: '/use-assets/library.png', category: 'Campus', title: 'Jain Library', desc: 'A vast collection of ancient scriptures and research materials.' },
   { id: 36, src: '/use-assets/namokar_bank.png', category: 'Spiritual', title: 'Namokar Bank', desc: 'A unique spiritual bank for writing and storing Namokar Mantras.' },
   { id: 37, src: '/use-assets/nauka_vihar_clean.png', category: 'Campus', title: 'Nauka Vihar', desc: 'Traditional boating experience in the sacred rivers of the model.' },
-  { id: 38, src: '/use-assets/pravachan_hall.png', category: 'Temple', title: 'Pravachan Hall', desc: 'The grand hall for spiritual discourses and lectures.' }
+  { id: 38, src: '/use-assets/pravachan_hall.png', category: 'Temple', title: 'Pravachan Hall', desc: 'The grand hall for spiritual discourses and lectures.' },
+  { id: 39, src: '/assets/images/jambudweep-sumeru-parvat-wide.webp', category: 'Architecture', title: 'Sumeru Parvat & Circular Gardens', desc: 'Panoramic view of the 101-foot Mount Sumeru rising above the landscaped Jambudweep lawns.' },
+  { id: 40, src: '/assets/images/terahdweep-jinalaya-interior.webp', category: 'Temple', title: 'Terahdweep Jinalaya Interior Hall', desc: 'Inside the grand Terahdweep Jinalaya depicting the thirteen cosmological islands.' },
+  { id: 41, src: '/assets/images/terahdweep-jinalaya-facade.webp', category: 'Architecture', title: 'Terahdweep Jinalaya Marble Facade', desc: 'Symmetrical white marble entrance of the Terahdweep Jinalaya shrine.' },
+  { id: 42, src: '/assets/images/jambudweep-courtyard-gate.webp', category: 'Campus', title: 'Jambudweep Shrine Courtyard', desc: 'Peaceful brick pathway and gateway leading to the inner shrines.' }
 ];
 
 const categories = ['All', 'Architecture', 'Temple', 'Events', 'Spiritual', 'Campus'];

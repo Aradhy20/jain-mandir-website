@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { heroPlaylist } from '../../data/heroPlaylist';
+import { useLanguage } from '../../context/LanguageContext';
 
 /**
  * HeroSlider / Hero Video Player Component
@@ -30,6 +31,7 @@ export default function HeroSlider() {
   });
   const videoRef = useRef(null);
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const currentVideo = heroPlaylist[currentIndex] || heroPlaylist[0];
 
@@ -116,9 +118,12 @@ export default function HeroSlider() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-secondary font-bold tracking-[0.3em] uppercase text-xs sm:text-sm mb-4 drop-shadow-md"
+          className="text-secondary font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-4 drop-shadow-md"
         >
-          Welcome to Shri Digambar Jain Atishaya Kshetra, Jambudweep
+          {t(
+            'Welcome to Shri Digambar Jain Atishaya Kshetra, Jambudweep',
+            'श्री दिगम्बर जैन अतिशय क्षेत्र, जम्बूद्वीप हस्तिनापुर में आपका स्वागत है'
+          )}
         </motion.span>
         
         {/* Animated text sequence matching each playing video */}
@@ -132,11 +137,14 @@ export default function HeroSlider() {
             className="flex flex-col items-center max-w-4xl"
           >
             <h1 className="text-4xl sm:text-6xl md:text-8xl font-bold text-white mb-6 tracking-tight drop-shadow-2xl font-serif">
-              {currentVideo.title}
+              {t(currentVideo.title, currentVideo.title_hi || 'जम्बूद्वीप हस्तिनापुर')}
             </h1>
             
             <p className="text-lg sm:text-xl md:text-2xl text-gray-200 max-w-3xl drop-shadow-md mb-10 font-light italic leading-relaxed">
-              {currentVideo.subtitle}
+              {t(
+                currentVideo.subtitle,
+                currentVideo.subtitle_hi || 'जैन ब्रह्मांड विज्ञान, आध्यात्मिक विरासत और पूज्य गणिनी ज्ञानमती माताजी की पावन प्रेरणा का अद्भुत केंद्र।'
+              )}
             </p>
           </motion.div>
         </AnimatePresence>
@@ -151,19 +159,19 @@ export default function HeroSlider() {
             onClick={() => navigate('/jambudweep')}
             className="bg-primary hover:bg-primary-dark text-white px-7 sm:px-9 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 active:scale-95"
           >
-            Explore Jambudweep
+            {t('Explore Jambudweep', 'जम्बूद्वीप को जानें')}
           </button>
           <button 
-            onClick={() => navigate('/virtual-tour')}
+            onClick={() => navigate('/pilgrim-guide')}
             className="bg-secondary hover:bg-secondary/90 text-primary-dark px-7 sm:px-9 py-3.5 rounded-full font-bold text-sm sm:text-base transition-all shadow-xl hover:-translate-y-1 active:scale-95"
           >
-            Virtual Tour
+            {t('Plan Your Visit', 'यात्रा योजना')}
           </button>
           <button 
-            onClick={() => navigate('/jain-library')}
+            onClick={() => navigate('/learn')}
             className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-7 sm:px-9 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all hover:-translate-y-1 active:scale-95"
           >
-            Knowledge Library
+            {t('Jain Learning Centre', 'जैन ज्ञान केंद्र')}
           </button>
         </motion.div>
       </div>

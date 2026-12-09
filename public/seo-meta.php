@@ -53,6 +53,11 @@ $routes = [
         'description' => 'Take an interactive virtual tour of Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur featuring verified campus photography, orientation map, and documentary exploration.',
         'image' => $defaultImage,
     ],
+    '/learn' => [
+        'title' => 'Jain Learning Centre & Educational Guides — Jambudweep Hastinapur',
+        'description' => 'Explore beginner-friendly bilingual guides on Jain cosmology, Jambudweep, Mount Sumeru, Ganini Gyanmati Mataji, the 24 Tirthankaras, and Hastinapur heritage.',
+        'image' => $baseUrl . '/use-assets/22.jpg',
+    ],
     '/jain-library' => [
         'title' => 'Jain Digital Knowledge Library — Works of Ganini Gyanmati Mataji',
         'description' => 'Searchable catalog of 352 official Granth Suchi entries and 26 digitized Jainebooks editions authored by Pujya Ganini Pramukh Shri 105 Gyanmati Mataji.',
@@ -116,6 +121,17 @@ if ($meta === null && preg_match('#^/jain-library/([a-z0-9-]+)$#', $path, $match
         'title' => $readable . ' — Jain Digital Knowledge Library',
         'description' => 'Bibliographic record and edition details for ' . $readable . ' in the Jain Digital Knowledge Library of Pujya Ganini Gyanmati Mataji.',
         'image' => $baseUrl . '/use-assets/11.jpg',
+    ];
+}
+
+// Handle /learn/{slug} safely with strict slug validation
+if ($meta === null && preg_match('#^/learn/([a-z0-9-]+)$#', $path, $matches)) {
+    $slug = $matches[1];
+    $readable = ucwords(str_replace('-', ' ', $slug));
+    $meta = [
+        'title' => $readable . ' — Jain Learning Centre | Jambudweep Hastinapur',
+        'description' => 'Bilingual educational guide on ' . $readable . ' from Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur.',
+        'image' => $baseUrl . '/use-assets/22.jpg',
     ];
 }
 

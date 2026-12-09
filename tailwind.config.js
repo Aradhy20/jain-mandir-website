@@ -20,8 +20,10 @@ export default {
         }
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'serif'],
-        sans: ['Inter', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Mukta', 'serif'],
+        sans: ['Inter', 'Hind', 'sans-serif'],
+        hindi: ['Hind', 'Mukta', 'Inter', 'sans-serif'],
+        hindiDisplay: ['Mukta', '"Playfair Display"', 'serif'],
       },
     },
   },

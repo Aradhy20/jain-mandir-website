@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, ChevronRight } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="relative bg-gradient-to-b from-[#1c1216] via-[#140c10] to-[#0a0507] text-white overflow-hidden border-t-2 border-secondary/40">
       {/* Subtle atmospheric temple backdrop */}
@@ -29,7 +31,10 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-gray-300/85 text-sm leading-relaxed">
-              Dedicated to preserving the eternal principles of Jainism: Ahimsa (non-violence), Anekantavada (many-sidedness), and Aparigraha (non-attachment). Join us in our spiritual journey.
+              {t(
+                'Dedicated to preserving the eternal principles of Jainism: Ahimsa (non-violence), Anekantavada (many-sidedness), and Aparigraha (non-attachment). Join us in our spiritual journey.',
+                'जैन धर्म के शाश्वत सिद्धांतों—अहिंसा, अनेकांतवाद और अपरिग्रह—तथा जैन ब्रह्मांड विज्ञान के संरक्षण व प्रचार के लिए समर्पित पावन तीर्थ।'
+              )}
             </p>
             <div className="flex space-x-3 pt-1">
               <a 
@@ -49,49 +54,49 @@ export default function Footer() {
           {/* Quick Links */}
           <div>
             <h4 className="font-serif font-bold text-lg text-white mb-6 relative inline-block after:content-[''] after:absolute after:w-10 after:h-0.5 after:bg-secondary after:bottom-0 after:left-0 after:-mb-2 tracking-wide">
-              Quick Links
+              {t('Quick Links', 'त्वरित लिंक')}
             </h4>
             <ul className="space-y-3 text-sm">
               <li>
+                <Link to="/learn" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                  <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
+                  <span>{t('Jain Learning Centre', 'जैन ज्ञान केंद्र')}</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/pilgrim-guide" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                  <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
+                  <span>{t('Pilgrim & Visitor Guide', 'यात्री मार्गदर्शिका')}</span>
+                </Link>
+              </li>
+              <li>
                 <Link to="/about" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
-                  <span>About Our Temple</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/events" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
-                  <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
-                  <span>Daily Darshan & Aarti</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/donations" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
-                  <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
-                  <span>Seva & Support</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/gallery" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
-                  <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
-                  <span>Photo Gallery</span>
+                  <span>{t('About Our Temple', 'संस्थान परिचय')}</span>
                 </Link>
               </li>
               <li>
                 <Link to="/virtual-tour" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
-                  <span>Virtual Tour</span>
+                  <span>{t('Virtual Tour', 'वर्चुअल दर्शन')}</span>
                 </Link>
               </li>
               <li>
                 <Link to="/jain-library" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
-                  <span>Jain Knowledge Library</span>
+                  <span>{t('Jain Knowledge Library', 'जैन ज्ञान पुस्तकालय')}</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/donations" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                  <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
+                  <span>{t('Seva & Support', 'दान एवं सेवा')}</span>
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
-                  <span>Contact Us</span>
+                  <span>{t('Contact Us', 'संपर्क करें')}</span>
                 </Link>
               </li>
             </ul>
@@ -100,15 +105,15 @@ export default function Footer() {
           {/* Darshan Timings */}
           <div>
             <h4 className="font-serif font-bold text-lg text-white mb-6 relative inline-block after:content-[''] after:absolute after:w-10 after:h-0.5 after:bg-secondary after:bottom-0 after:left-0 after:-mb-2 tracking-wide">
-              Darshan Timings
+              {t('Darshan Timings', 'दर्शन समय')}
             </h4>
             <ul className="space-y-3 text-sm">
               <li className="flex justify-between items-center bg-white/[0.04] px-3.5 py-2.5 rounded-xl border border-white/5">
-                <span className="text-gray-300 font-medium">Morning Darshan</span>
+                <span className="text-gray-300 font-medium">{t('Morning Darshan', 'प्रातः दर्शन')}</span>
                 <span className="font-semibold text-white tracking-wide">05:30 AM - 12:00 PM</span>
               </li>
               <li className="flex justify-between items-center bg-white/[0.04] px-3.5 py-2.5 rounded-xl border border-white/5">
-                <span className="text-gray-300 font-medium">Evening Darshan</span>
+                <span className="text-gray-300 font-medium">{t('Evening Darshan', 'सायंकालीन दर्शन')}</span>
                 <span className="font-semibold text-white tracking-wide">02:00 PM - 06:00 PM</span>
               </li>
             </ul>
@@ -117,7 +122,7 @@ export default function Footer() {
           {/* Contact Info */}
           <div>
             <h4 className="font-serif font-bold text-lg text-white mb-6 relative inline-block after:content-[''] after:absolute after:w-10 after:h-0.5 after:bg-secondary after:bottom-0 after:left-0 after:-mb-2 tracking-wide">
-              Contact Info
+              {t('Contact Info', 'संपर्क सूत्र')}
             </h4>
             <ul className="space-y-4 text-sm text-gray-300/90">
               <li className="flex items-start gap-3.5">
