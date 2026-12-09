@@ -292,7 +292,7 @@ export default function Jambudweep() {
               name: 'What are the daily Darshan timings and Bhojnalaya facilities?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Morning Darshan is 05:30 AM – 12:00 PM and Evening Darshan is 02:00 PM – 06:00 PM. Satvik Jain Bhojnalaya and pilgrim guest houses operate on campus; please confirm availability in advance at +91-9411025124.',
+                text: 'Morning Darshan is 05:30 AM – 12:00 PM and Evening Darshan is 02:00 PM – 06:00 PM. Satvik Jain Bhojnalaya and pilgrim guest houses operate on campus; please confirm availability in advance at +91-9520554138, +91-9520554164, +91-9520554171, +91-9520554172.',
               },
             },
           ],

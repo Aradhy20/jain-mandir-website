@@ -91,7 +91,11 @@ export default function Contact() {
                 <p className="text-text-muted leading-relaxed">
                   Landline: (01233) 280184, 280236<br/>
                   Main Office: +91 121 281846<br/>
-                  Mobile: +91 94110 25124
+                  Mobile:{' '}
+                  <a href="tel:+919520554138" className="hover:text-primary font-medium">+91-9520554138</a>,{' '}
+                  <a href="tel:+919520554164" className="hover:text-primary font-medium">+91-9520554164</a>,{' '}
+                  <a href="tel:+919520554171" className="hover:text-primary font-medium">+91-9520554171</a>,{' '}
+                  <a href="tel:+919520554172" className="hover:text-primary font-medium">+91-9520554172</a>
                 </p>
               </div>
             </div>
@@ -110,13 +114,11 @@ export default function Contact() {
             </div>
 
             <div className="flex flex-col gap-2 pt-4 border-t border-gray-100">
-              <div className="flex gap-4">
-                <Mail className="text-primary" size={20} />
-                <p className="text-text-muted text-sm">ravindrajain@jambudweep.org</p>
-              </div>
-              <div className="flex gap-4">
-                <Mail className="text-primary" size={20} />
-                <p className="text-text-muted text-sm">jambudweeptirth@gmail.com</p>
+              <div className="flex items-center gap-4">
+                <Mail className="text-primary shrink-0" size={20} />
+                <a href="mailto:jambudweeptirth@gmail.com" className="text-text-muted text-sm hover:text-primary transition-colors">
+                  jambudweeptirth@gmail.com
+                </a>
               </div>
             </div>
           </motion.div>

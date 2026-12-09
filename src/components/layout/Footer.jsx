@@ -126,20 +126,23 @@ export default function Footer() {
                 </div>
                 <span className="leading-relaxed">Jain Temple Road, Hastinapur, Meerut, Uttar Pradesh - 250404</span>
               </li>
-              <li className="flex items-center gap-3.5">
-                <div className="w-8 h-8 rounded-lg bg-secondary/15 flex items-center justify-center text-secondary border border-secondary/30 shrink-0 shadow-sm">
+              <li className="flex items-start gap-3.5">
+                <div className="w-8 h-8 rounded-lg bg-secondary/15 flex items-center justify-center text-secondary border border-secondary/30 shrink-0 mt-0.5 shadow-sm">
                   <Phone size={16} />
                 </div>
-                <div>
-                  <a href="tel:+919411025124" className="hover:text-secondary transition-colors font-medium">+91-9411025124</a>
+                <div className="flex flex-wrap gap-x-3 gap-y-1">
+                  <a href="tel:+919520554138" className="hover:text-secondary transition-colors font-medium">+91-9520554138</a>
+                  <a href="tel:+919520554164" className="hover:text-secondary transition-colors font-medium">+91-9520554164</a>
+                  <a href="tel:+919520554171" className="hover:text-secondary transition-colors font-medium">+91-9520554171</a>
+                  <a href="tel:+919520554172" className="hover:text-secondary transition-colors font-medium">+91-9520554172</a>
                 </div>
               </li>
               <li className="flex items-center gap-3.5">
                 <div className="w-8 h-8 rounded-lg bg-secondary/15 flex items-center justify-center text-secondary border border-secondary/30 shrink-0 shadow-sm">
                   <Mail size={16} />
                 </div>
-                <a href="mailto:ravindrajain@jambudweep.org" className="hover:text-secondary transition-colors break-all">
-                  ravindrajain@jambudweep.org
+                <a href="mailto:jambudweeptirth@gmail.com" className="hover:text-secondary transition-colors break-all">
+                  jambudweeptirth@gmail.com
                 </a>
               </li>
             </ul>

@@ -51,7 +51,7 @@ export default function PrivacyPolicy() {
           <section className="space-y-2">
             <h2 className="text-xl font-serif font-bold text-text-main">5. Contact for Privacy Inquiries</h2>
             <p className="text-text-muted leading-relaxed text-sm md:text-base">
-              To request correction or deletion of an inquiry you submitted, contact the Ashram office at <a href="mailto:ravindrajain@jambudweep.org" className="text-primary font-semibold hover:underline">ravindrajain@jambudweep.org</a> or call <a href="tel:+919411025124" className="text-primary font-semibold hover:underline">+91-9411025124</a>.
+              To request correction or deletion of an inquiry you submitted, contact the Ashram office at <a href="mailto:jambudweeptirth@gmail.com" className="text-primary font-semibold hover:underline">jambudweeptirth@gmail.com</a> or call <a href="tel:+919520554138" className="text-primary font-semibold hover:underline">+91-9520554138</a>.
             </p>
           </section>
         </div>

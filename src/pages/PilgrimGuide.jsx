@@ -54,7 +54,7 @@ const fallbackFaqs = [
   {
     id: 6,
     question: 'Can special Pujas, Abhishek, and Vidhans be booked in advance?',
-    answer: 'Yes, devotees wishing to perform Jinendra Abhishek, Shanti Dhara, or sponsor a Vidhan may contact the Sansthan administrative office (+91-9411025124) in advance to coordinate scheduling and puja samagri.',
+    answer: 'Yes, devotees wishing to perform Jinendra Abhishek, Shanti Dhara, or sponsor a Vidhan may contact the Sansthan administrative office (+91-9520554138, +91-9520554164, +91-9520554171, +91-9520554172) in advance to coordinate scheduling and puja samagri.',
     category: 'Puja',
   },
 ];
@@ -79,7 +79,7 @@ export default function PilgrimGuide() {
           '@type': 'PlaceOfWorship',
           name: 'Shri Digambar Jain Atishaya Kshetra, Jambudweep',
           url: 'https://jambudweephastinapur.com/pilgrim-guide',
-          telephone: '+91-9411025124',
+          telephone: '+91-9520554138',
           address: {
             '@type': 'PostalAddress',
             streetAddress: 'Jambudweep, Post Hastinapur',
@@ -253,7 +253,7 @@ export default function PilgrimGuide() {
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span><strong>Enquiries:</strong> +91-9411025124 / 01233-280184 for room assistance.</span>
+                  <span><strong>Enquiries:</strong> +91-9520554138, +91-9520554164, +91-9520554171, +91-9520554172 / 01233-280184 for room assistance.</span>
                 </li>
               </ul>
             </div>

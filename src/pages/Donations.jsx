@@ -95,17 +95,22 @@ export default function Donations() {
                     Jain Temple Road, Hastinapur, Dist. Meerut, Uttar Pradesh – 250404
                   </span>
                 </div>
-                <div className="flex items-center gap-3.5">
-                  <Phone size={18} className="text-primary shrink-0" />
+                <div className="flex items-start gap-3.5">
+                  <Phone size={18} className="text-primary shrink-0 mt-0.5" />
                   <div>
-                    <a href="tel:+919411025124" className="font-semibold text-text-main hover:text-primary">+91-9411025124</a>
-                    <span className="block text-xs text-text-muted">Office Landline: (01233) 280184, 280236</span>
+                    <div className="flex flex-wrap gap-x-3 gap-y-1">
+                      <a href="tel:+919520554138" className="font-semibold text-text-main hover:text-primary">+91-9520554138</a>
+                      <a href="tel:+919520554164" className="font-semibold text-text-main hover:text-primary">+91-9520554164</a>
+                      <a href="tel:+919520554171" className="font-semibold text-text-main hover:text-primary">+91-9520554171</a>
+                      <a href="tel:+919520554172" className="font-semibold text-text-main hover:text-primary">+91-9520554172</a>
+                    </div>
+                    <span className="block text-xs text-text-muted mt-1">Office Landline: (01233) 280184, 280236</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3.5">
                   <Mail size={18} className="text-primary shrink-0" />
-                  <a href="mailto:ravindrajain@jambudweep.org" className="font-semibold text-text-main hover:text-primary break-all">
-                    ravindrajain@jambudweep.org
+                  <a href="mailto:jambudweeptirth@gmail.com" className="font-semibold text-text-main hover:text-primary break-all">
+                    jambudweeptirth@gmail.com
                   </a>
                 </div>
               </div>

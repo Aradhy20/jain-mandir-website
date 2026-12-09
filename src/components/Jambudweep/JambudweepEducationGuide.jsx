@@ -107,7 +107,7 @@ const VISITOR_FAQS = [
   },
   {
     q: 'What are the daily Darshan timings and Bhojnalaya facilities?',
-    a: 'Morning Darshan is 05:30 AM – 12:00 PM and Evening Darshan is 02:00 PM – 06:00 PM. Satvik Jain Bhojnalaya and pilgrim guest houses operate on campus; please confirm room availability in advance with the Ashram office at +91-9411025124.',
+    a: 'Morning Darshan is 05:30 AM – 12:00 PM and Evening Darshan is 02:00 PM – 06:00 PM. Satvik Jain Bhojnalaya and pilgrim guest houses operate on campus; please confirm room availability in advance with the Ashram office at +91-9520554138, +91-9520554164, +91-9520554171, +91-9520554172.',
   },
 ];
 
@@ -303,7 +303,7 @@ export default function JambudweepEducationGuide() {
               </p>
               <p className="flex items-start gap-2.5">
                 <Phone size={16} className="text-primary shrink-0 mt-0.5" />
-                <span><strong>Accommodation &amp; Bhojnalaya:</strong> Confirm guest house rooms and group meals with the Ashram Office at <a href="tel:+919411025124" className="text-primary font-semibold hover:underline">+91-9411025124</a>.</span>
+                <span><strong>Accommodation &amp; Bhojnalaya:</strong> Confirm guest house rooms and group meals with the Ashram Office at <a href="tel:+919520554138" className="text-primary font-semibold hover:underline">+91-9520554138</a>, <a href="tel:+919520554164" className="text-primary font-semibold hover:underline">+91-9520554164</a>, <a href="tel:+919520554171" className="text-primary font-semibold hover:underline">+91-9520554171</a>, <a href="tel:+919520554172" className="text-primary font-semibold hover:underline">+91-9520554172</a>.</span>
               </p>
             </div>
           </div>
