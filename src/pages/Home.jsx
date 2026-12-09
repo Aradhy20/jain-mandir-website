@@ -3,6 +3,7 @@ import { useDocumentMeta } from '../utils/seo';
 import HeroSlider from '../components/Home/HeroSlider';
 import DivineUpdates from '../components/Home/DivineUpdates';
 import ConcentricCosmosExplorer from '../components/Home/ConcentricCosmosExplorer';
+import EventPopupModal from '../components/Home/EventPopupModal';
 import Blessing from '../components/Home/Blessing';
 import AboutSection from '../components/Home/AboutSection';
 import DevotionalExperienceSection from '../components/Home/DevotionalExperienceSection';
@@ -27,6 +28,7 @@ export default function Home() {
 
   return (
     <>
+      <EventPopupModal />
       {/* 1. Enhanced Sequential Video Hero */}
       <HeroSlider />
 

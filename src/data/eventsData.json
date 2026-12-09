@@ -1,33 +1,90 @@
 {
   "festivals": [
     {
+      "id": "panchkalyanak-feb-2027",
+      "name_hi": "पंचकल्याणक प्रतिष्ठा महामहोत्सव (अयोध्या — ५ तीर्थंकर)",
+      "name_en": "Panchkalyanak Pratishtha Mahotsav (Ayodhya — 5 Tirthankaras)",
+      "dates": "February 5, 2027 – February 11, 2027",
+      "event_date": "2027-02-05",
+      "end_date": "2027-02-11",
+      "status": "Upcoming • Featured",
+      "is_popup": true,
+      "poster": "/assets/images/events/panchkalyanak-feb-2027-ayodhya.webp",
+      "live_url": "https://www.youtube.com/@ganinigyanmatimataji/streams",
+      "location": "Bhagwan Rishabhdev Janmabhoomi Digambar Jain Tirthkshetra, Badi Murti, Ayodhya (U.P.)",
+      "description_hi": "भगवान ऋषभदेव, अजितनाथ, अभिनंदननाथ, सुमतिनाथ एवं अनंतनाथ—पाँचों तीर्थंकरों की विशाल पद्मासन प्रतिमाओं का प्रथम बार एक साथ पंचकल्याणक प्रतिष्ठा महामहोत्सव। परम पूज्य गणिनीप्रमुख श्री १०५ ज्ञानमती माताजी, आर्यिका श्री चन्दनामती माताजी, आचार्य श्री भद्रबाहुसागर जी महाराज एवं पीठाधीश स्वस्तिश्री रवीन्द्रकीर्ति स्वामीजी के सानिध्य में।",
+      "description_en": "Historic 7-day Panchkalyanak Pratishtha Mahotsav consecrating monumental Padmasana idols of five Ayodhya-born Tirthankaras (Bhagwan Rishabhdev, Ajitnath, Abhinandannath, Sumatinath, and Anantnath) in the sacred presence of Ganini Pramukh Shri 105 Gyanmati Mataji, Aryika Chandnamati Mataji, Acharya Shri Bhadrabahu Sagar Ji Maharaj, and Swasti Shri Ravindra Kirti Swami Ji."
+    },
+    {
+      "id": "kalpadrum-vidhan-dec-2026",
+      "name_hi": "महाचमत्कारिक ५ मण्डलीय श्री कल्पद्रुम महामण्डल विधान एवं विश्वशांति महायज्ञ",
+      "name_en": "5-Mandaliya Shri Kalpadrum Mahamandal Vidhan & Vishwashanti Mahayajna",
+      "dates": "December 28, 2026 – January 1, 2027",
+      "event_date": "2026-12-28",
+      "end_date": "2027-01-01",
+      "status": "Upcoming",
+      "is_popup": false,
+      "poster": "/assets/images/events/kalpadrum-vidhan-dec-2026-main.webp",
+      "extra_posters": [
+        "/assets/images/events/kalpadrum-vidhan-dec-2026-saudharm.webp",
+        "/assets/images/events/kalpadrum-vidhan-dec-2026-dhojarohan.webp"
+      ],
+      "live_url": "https://www.youtube.com/@ganinigyanmatimataji/streams",
+      "location": "Bhagwan Rishabhdev Janmabhoomi, Ayodhya (U.P.)",
+      "description_hi": "अखिल भारतवर्षीय दिगम्बर जैन युवा परिषद् एवं माँ ज्ञानमती यात्रा संघ टिकैतनगर द्वारा १००८ भक्तों के साथ आयोजित ५ मण्डलीय श्री कल्पद्रुम महामण्डल विधान। उद्देश्य: विश्व शांति, धर्म प्रभावना एवं सद्धर्म आराधना।",
+      "description_en": "Five-day grand Kalpadrum Mahamandal Vidhan & Vishwashanti Mahayajna with 1,008 devotees under the blessings of Ganini Pramukh Shri 105 Gyanmati Mataji, guided by Aryika Chandnamati Mataji and Swasti Shri Ravindra Kirti Swami Ji."
+    },
+    {
+      "id": "kalpadrum-aradhana-dec-2026",
+      "name_hi": "श्री कल्पद्रुम आराधना का ऑनलाइन महान आयोजन",
+      "name_en": "Online Shri Kalpadrum Aradhana Mahotsav (Daily 3:30 PM)",
+      "dates": "December 3, 2026 – December 27, 2026",
+      "event_date": "2026-12-03",
+      "end_date": "2026-12-27",
+      "status": "Ongoing Now",
+      "is_popup": false,
+      "poster": "/assets/images/events/kalpadrum-aradhana-online-dec-2026.webp",
+      "live_url": "https://www.youtube.com/@ganinigyanmatimataji/streams",
+      "location": "Online Live Broadcast (Daily 3:30 PM IST) • Helpline: +91-7310823701",
+      "description_hi": "प्रतिदिन सायं ३:३० बजे समवसरण के समक्ष ऑनलाइन श्रीफल अर्घ्य समर्पण एवं आराधना का पुण्य अवसर। उद्देश्य: घर बैठे श्रद्धालुओं को कल्पद्रुम आराधना से जोड़ना।",
+      "description_en": "Daily online devotional Aradhana at 3:30 PM IST allowing devotees worldwide to participate in Samavasaran Shriphal Arghya offerings from home."
+    },
+    {
+      "id": "mahavir-jayanti-2027",
       "name_hi": "भगवान महावीर जन्म कल्याणक महोत्सव 2027",
       "name_en": "Bhagwan Mahavir Janma Kalyanak Mahotsav 2027",
       "dates": "April 19, 2027",
+      "event_date": "2027-04-19",
       "status": "Upcoming",
       "description_hi": "२४वें तीर्थंकर भगवान महावीर स्वामी का पावन जन्म कल्याणक महोत्सव, जिसमें अहिंसा, अपरिग्रह और अनेकांत का वैश्विक संदेश प्रसारित किया जाता है।",
       "description_en": "Worldwide celebration of the birth anniversary of 24th Tirthankara Bhagwan Mahavira, promoting Ahimsa, Aparigraha, and Anekanta."
     },
     {
+      "id": "akshaya-tritiya-2027",
       "name_hi": "अक्षय तृतीया — भगवान ऋषभदेव प्रथम आहार दिवस 2027",
       "name_en": "Akshaya Tritiya — Bhagwan Rishabhdev First Ahar Diwas 2027",
       "dates": "May 9, 2027",
+      "event_date": "2027-05-09",
       "status": "Upcoming",
       "description_hi": "हस्तिनापुर की ऐतिहासिक भूमि पर प्रथम तीर्थंकर भगवान ऋषभदेव को राजा श्रेयांस द्वारा इक्षु रस (गन्ने के रस) के प्रथम आहार की पावन स्मृति में विशेष अनुष्ठान।",
       "description_en": "Historic commemoration at Hastinapur of the first sugarcane juice alms-giving to 1st Tirthankara Bhagwan Rishabhdev by King Shreyans, marking the origin of Ahimsa Dan."
     },
     {
+      "id": "das-lakshana-2027",
       "name_hi": "दशलक्षण पर्व (पर्युषण) 2027",
       "name_en": "Das Lakshana Parva (Paryushan) 2027",
       "dates": "September 5, 2027 – September 14, 2027",
+      "event_date": "2027-09-05",
       "status": "Upcoming (Pending Institutional Confirmation)",
       "description_hi": "दिगंबर जैन परंपरा का परम पावन १० दिवसीय महापर्व। उत्तम क्षमा, मार्दव, आर्जव, शौच, सत्य, संयम, तप, त्याग, आकिंचन्य एवं ब्रह्मचर्य धर्म की आराधना।",
       "description_en": "The sacred 10-day Digambar Jain festival devoted to the practice of the ten supreme virtues. Exact event program subject to Ashram confirmation."
     },
     {
+      "id": "gyanmati-jayanti-2027",
       "name_hi": "पूज्य गणिनी ज्ञानमती माताजी ९३वीं जन्म जयंती (शरद पूर्णिमा 2027)",
       "name_en": "Pujya Ganini Gyanmati Mataji 93rd Janma Jayanti (Sharad Poornima 2027)",
       "dates": "October 15, 2027",
+      "event_date": "2027-10-15",
       "status": "Scheduled (Pending Institutional Confirmation)",
       "description_hi": "परम पूज्य गणिनीप्रमुख आर्यिका शिरोमणि श्री १०५ ज्ञानमती माताजी की ९३वीं पावन जन्म जयंती पर विशेष जिनवाणी पूजन, विधान एवं सत्संग।",
       "description_en": "93rd birth anniversary celebrations of Pujya Ganini Pramukh Shri 105 Gyanmati Mataji featuring special Jinwani pujan, vidhans, and discourses at Hastinapur."
@@ -50,6 +107,15 @@
     }
   ],
   "past_festivals": [
+    {
+      "name_hi": "भगवान पुष्पदंतनाथ जन्मजयंती समारोह (काकंदी)",
+      "name_en": "Bhagwan Pushpadantnath Janmajayanti Samaroh (Kakandi, Deoria)",
+      "dates": "December 9, 2026",
+      "status": "Completed",
+      "poster": "/assets/images/events/pushpadantnath-jayanti-dec-2026.webp",
+      "description_hi": "नवमें तीर्थंकर भगवान पुष्पदंतनाथ की जन्मभूमि काकंदी (देवरिया) में शोभायात्रा, मस्तकाभिषेक एवं शांतिधारा समारोह संपन्न।",
+      "description_en": "Birth anniversary procession, Mastakabhisheka, and Shantidhara held at Kakandi (Deoria), birthplace of 9th Tirthankara Bhagwan Pushpadantnath, inspired by Ganini Gyanmati Mataji."
+    },
     {
       "name_hi": "कार्तिक पूर्णिमा रथोत्सव एवं जम्बूद्वीप महोत्सव 2026",
       "name_en": "Kartik Poornima Rathotsav & Jambudweep Mahotsav 2026",
@@ -75,28 +141,55 @@
       "description_en": "10-day spiritual observance and Kshamavani concluded at Hastinapur."
     },
     {
+      "name_hi": "आर्यिका श्री १०५ चन्दनामती माताजी का ३८वाँ आर्यिका दीक्षा दिवस",
+      "name_en": "38th Aryika Deeksha Divas of Aryika Shri 105 Chandnamati Mataji",
+      "dates": "August 23, 2026",
+      "status": "Completed",
+      "poster": "/assets/images/events/chandnamati-mataji-38-deeksha-aug-2026.webp",
+      "extra_posters": [
+        "/assets/images/events/chandnamati-mataji-38-deeksha-collage-aug-2026.webp"
+      ],
+      "description_hi": "श्रावण शुक्ला एकादशी पर प्रज्ञाश्रमणी आर्यिकारत्न श्री १०५ चन्दनामती माताजी के ३८वें आर्यिका दीक्षा दिवस पर पावन समारोह एवं गुणानुवाद।",
+      "description_en": "38th Aryika Deeksha anniversary commemoration honoring Pragyashramani Aryika Shri 105 Chandnamati Mataji on Shravan Shukla Ekadashi."
+    },
+    {
+      "name_hi": "भगवान मुनिसुव्रतनाथ एवं ९२३ सिद्ध भगवान पंचकल्याणक महोत्सव",
+      "name_en": "Bhagwan Munisuvratnath & 923 Siddha Panchkalyanak Pratishtha Mahotsav",
+      "dates": "June 17, 2026 – June 21, 2026",
+      "status": "Completed",
+      "poster": "/assets/images/events/munisuvratnath-panchkalyanak-jun-2026-banner.webp",
+      "extra_posters": [
+        "/assets/images/events/munisuvratnath-panchkalyanak-jun-2026-paras-tv.webp",
+        "/assets/images/events/munisuvratnath-panchkalyanak-jun-2026-invitation.webp"
+      ],
+      "description_hi": "अयोध्या महातीर्थ पर आचार्य श्री भद्रबाहुसागर जी महाराज एवं गणिनी ज्ञानमती माताजी के सानिध्य में भव्य पंचकल्याणक महोत्सव व पारस टीवी प्रसारण संपन्न।",
+      "description_en": "Grand Panchkalyanak Pratishtha Mahotsav at Ayodhya with Paras TV national broadcast in the presence of Acharya Shri Bhadrabahu Sagar Ji Maharaj and Ganini Gyanmati Mataji."
+    },
+    {
+      "name_hi": "आर्यिका श्री चन्दनामती माताजी जन्मजयंती उत्सव (अयोध्या)",
+      "name_en": "Aryika Shri Chandnamati Mataji Janmajayanti Utsav (Ayodhya)",
+      "dates": "June 15, 2026",
+      "status": "Completed",
+      "poster": "/assets/images/events/chandnamati-mataji-janmajayanti-jun-2026.webp",
+      "description_hi": "ज्येष्ठ कृष्ण अमावस्या पर पादप्रक्षाल, पिच्छी भेंट, शास्त्र भेंट एवं मंगल आरती पारस चैनल व ज़ूम पर प्रसारित।",
+      "description_en": "Birth anniversary celebration featuring Padaprakshal, Picchi & Shastra Bhent, and Mangal Aarti broadcast on Paras Channel & Zoom."
+    },
+    {
+      "name_hi": "भगवान मुनिसुव्रतनाथ पुण्य चरित्र व्याख्यानमाला",
+      "name_en": "Bhagwan Munisuvratnath Punya Charitra Vyakhyanmala",
+      "dates": "2026 Archive",
+      "status": "Completed",
+      "poster": "/assets/images/events/munisuvratnath-vyakhyanmala-2026.webp",
+      "description_hi": "पूज्य गणिनीप्रमुख श्री ज्ञानमती माताजी की प्रेरणा एवं प्रज्ञाश्रमणी आर्यिका चन्दनामती माताजी के श्रीमुख से विशेष व्याख्यानमाला।",
+      "description_en": "Special spiritual discourse series on the life of Bhagwan Munisuvratnath delivered by Aryika Chandnamati Mataji."
+    },
+    {
       "name_hi": "दशलक्षण पर्व (पर्युषण) 2025",
       "name_en": "Das Lakshana Parva (Paryushan) 2025",
       "dates": "August 28, 2025 – September 6, 2025",
       "status": "Completed",
-      "description_hi": "२०२५ में आयोजित दशलक्षण महापर्व के १० दिवसीय अनुष्ठान, तत्वार्थसूत्र वाचन एवं क्षमावाणी पर्व।",
-      "description_en": "The 10-day spiritual observance, Tattvartha Sutra discourses, and Kshamavani celebrations concluded at Hastinapur."
-    },
-    {
-      "name_hi": "भगवान महावीर जयंती महोत्सव 2025",
-      "name_en": "Mahavir Jayanti Mahotsav 2025",
-      "dates": "April 10, 2025",
-      "status": "Completed",
-      "description_hi": "भगवान महावीर के जन्म कल्याणक पर शोभायात्रा, शांतिधारा और अहिंसा सम्मलेन।",
-      "description_en": "Sacred birth anniversary procession, Shanti Dhara, and Ahimsa conference at Jambudweep campus."
-    },
-    {
-      "name_hi": "दशलक्षण पर्व (पर्युषण) 2024",
-      "name_en": "Das Lakshana Parva (Paryushan) 2024",
-      "dates": "September 8, 2024 – September 17, 2024",
-      "status": "Completed",
-      "description_hi": "२०२४ का वार्षिक दशलक्षण महापर्व जिसमें देश भर से श्रद्धालुओं ने भाग लिया।",
-      "description_en": "Annual Paryushan Mahaparva observed with large congregation of devotees from across India."
+      "description_hi": "२०२५ में आयोजित पावन दशलक्षण महापर्व एवं क्षमावाणी अनुष्ठान।",
+      "description_en": "Annual 10-day Das Lakshana spiritual observance and Kshamavani concluded in 2025."
     }
   ]
 }
