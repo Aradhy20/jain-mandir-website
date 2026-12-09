@@ -5,9 +5,9 @@ import Footer from './Footer';
 
 export default function Layout() {
   return (
-    <div className="flex flex-col min-h-screen overflow-x-hidden max-w-full">
+    <div className="flex flex-col min-h-screen w-full max-w-full overflow-x-hidden">
       <Header />
-      <main className="flex-grow pt-20">
+      <main className="flex-grow w-full min-w-0 overflow-x-hidden pt-20">
         <Outlet />
       </main>
       <Footer />
