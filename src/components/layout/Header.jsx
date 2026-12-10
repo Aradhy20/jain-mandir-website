@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Menu, X, PhoneCall, Globe } from 'lucide-react';
+import { Menu, X, PhoneCall } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -21,7 +21,7 @@ const links = [
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const { lang, toggleLang, t } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <header className="fixed w-full z-50 transition-all duration-300 glass-morphism shadow-sm" role="banner">
@@ -57,31 +57,12 @@ export default function Header() {
               </NavLink>
             ))}
 
-            <button
-              type="button"
-              onClick={toggleLang}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-primary/25 bg-white/80 hover:bg-primary/10 text-primary-dark text-xs font-bold transition whitespace-nowrap"
-              aria-label={lang === 'hi' ? 'Switch language to English' : 'भाषा हिंदी में बदलें'}
-            >
-              <Globe size={13} className="text-secondary" />
-              <span>{lang === 'hi' ? 'EN' : 'हिंदी'}</span>
-            </button>
-
             <Link to="/donations" className="bg-primary hover:bg-primary-dark text-white px-3.5 py-2 rounded-full text-xs font-medium transition flex items-center gap-1.5 shadow-lg hover:shadow-xl hover:-translate-y-0.5 duration-300 whitespace-nowrap" aria-label="Support the Mandir - Donate Now">
               <PhoneCall size={13} /> {t('Donate', 'दान')}
             </Link>
           </nav>
 
           <div className="xl:hidden flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={toggleLang}
-              className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[40px] rounded-full border border-primary/25 bg-white/90 text-primary-dark text-xs font-bold"
-              aria-label={lang === 'hi' ? 'Switch language to English' : 'भाषा हिंदी में बदलें'}
-            >
-              <Globe size={13} className="text-secondary" />
-              <span>{lang === 'hi' ? 'EN' : 'हिंदी'}</span>
-            </button>
             <button 
               onClick={() => setIsOpen(!isOpen)} 
               className="text-text-main hover:text-primary transition focus:outline-none p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"

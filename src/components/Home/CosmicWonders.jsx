@@ -72,21 +72,23 @@ export default function CosmicWonders() {
   return (
     <section className="py-20 sm:py-24 bg-background overflow-hidden" aria-label="Explore the Wonders of Jambudweep">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Existing Section Header */}
+        {/* Existing Section Header (Bilingual English + Hindi) */}
         <div className="text-center mb-12">
           <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">
-            {t('Spiritual Architecture', 'आध्यात्मिक वास्तुकला')}
+            Spiritual Architecture • आध्यात्मिक वास्तुकला
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-text-main mb-6 font-serif">
-            {t('Explore the Wonders of ', 'जम्बूद्वीप व हस्तिनापुर के ')}
-            <span className="text-primary">{t('Jambudweep', 'पावन तीर्थ')}</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-text-main mb-3 font-serif">
+            Explore the Wonders of <span className="text-primary">Jambudweep</span>
           </h2>
+          <p className="text-xl sm:text-2xl font-bold text-[#70253B] mb-5">
+            जम्बूद्वीप एवं हस्तिनापुर की पवित्र जैन विरासत को जानें
+          </p>
           <div className="w-24 h-1 bg-secondary mx-auto mb-6" />
-          <p className="text-text-muted text-base sm:text-lg max-w-2xl mx-auto">
-            {t(
-              'Discover the monumental symbols of Jain cosmology and the 22 sacred temples that make Hastinapur a global center for spiritual research and awakening.',
-              'हस्तिनापुर के भव्य जैन मंदिरों, पवित्र वास्तुकला और 22 आध्यात्मिक तीर्थ स्थलों की अद्भुत विरासत का अनुभव करें।'
-            )}
+          <p className="text-text-muted text-base sm:text-lg max-w-3xl mx-auto">
+            Discover the monumental symbols of Jain cosmology and the 22 sacred temples that make Hastinapur a global center for spiritual research and awakening.
+          </p>
+          <p className="text-sm sm:text-base text-[#5C534A] max-w-3xl mx-auto mt-2">
+            हस्तिनापुर के भव्य जैन मंदिरों, पवित्र वास्तुकला और 22 आध्यात्मिक तीर्थ स्थलों की अद्भुत विरासत का अनुभव करें।
           </p>
         </div>
 
@@ -123,9 +125,6 @@ export default function CosmicWonders() {
           style={{ scrollbarWidth: 'thin' }}
         >
           {items.map((item, idx) => {
-            const titlePrimary = lang === 'hi' && item.name_hi ? item.name_hi : item.name_en;
-            const titleSecondary = lang === 'hi' ? item.name_en : item.name_hi;
-            const desc = lang === 'hi' && item.description_hi ? item.description_hi : item.description_en;
             const isPendingPhoto = item.status === 'pending' || (item.image || '').includes('heritage-photo-pending');
 
             return (
@@ -164,12 +163,15 @@ export default function CosmicWonders() {
 
                   <div className="p-5 sm:p-6">
                     <h3 className="font-serif font-bold text-lg sm:text-xl text-[#1F1A17] leading-snug">
-                      {titlePrimary}
+                      {item.name_en}
                     </h3>
-                    {titleSecondary && (
-                      <p className="text-xs font-semibold text-[#70253B] mt-0.5 mb-2.5">{titleSecondary}</p>
+                    {item.name_hi && (
+                      <p className="text-sm font-semibold text-[#70253B] mt-0.5 mb-2.5">{item.name_hi}</p>
                     )}
-                    <p className="text-sm text-[#5C534A] leading-relaxed line-clamp-3">{desc}</p>
+                    <p className="text-sm text-[#5C534A] leading-relaxed line-clamp-2">{item.description_en}</p>
+                    {item.description_hi && (
+                      <p className="text-xs text-[#5C534A]/90 leading-relaxed line-clamp-2 mt-1.5">{item.description_hi}</p>
+                    )}
                   </div>
                 </div>
 

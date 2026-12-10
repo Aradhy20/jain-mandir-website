@@ -65,11 +65,6 @@ export default function TempleDetail() {
   const nextItem = currentIdx >= 0 && currentIdx < heritage22Data.length - 1 ? heritage22Data[currentIdx + 1] : null;
 
   const titlePrimary = lang === 'hi' && item.name_hi ? item.name_hi : item.name_en;
-  const introText = lang === 'hi' && item.description_hi ? item.description_hi : item.description_en;
-  const fullText =
-    lang === 'hi' && item.full_description_hi
-      ? item.full_description_hi
-      : item.full_description || introText;
 
   return (
     <main className="min-h-screen bg-[#F5EFE4] py-12 sm:py-16">
@@ -108,11 +103,16 @@ export default function TempleDetail() {
           </div>
 
           <div className="p-6 sm:p-10 space-y-6">
-            <div className="p-5 rounded-2xl bg-[#F5EFE4]/70 border border-[#C39A50]/30">
-              <h2 className="font-serif text-lg font-bold text-[#70253B] mb-2">
-                {t('Historical & Spiritual Introduction', 'ऐतिहासिक एवं आध्यात्मिक परिचय')}
+            <div className="p-5 rounded-2xl bg-[#F5EFE4]/70 border border-[#C39A50]/30 space-y-3">
+              <h2 className="font-serif text-lg font-bold text-[#70253B]">
+                Historical &amp; Spiritual Introduction • ऐतिहासिक एवं आध्यात्मिक परिचय
               </h2>
-              <p className="text-[#1F1A17] text-base leading-relaxed">{fullText}</p>
+              <p className="text-[#1F1A17] text-base leading-relaxed">{item.full_description || item.description_en}</p>
+              {(item.full_description_hi || item.description_hi) && (
+                <p className="text-[#3D352E] text-base leading-relaxed pt-2 border-t border-[#C39A50]/20">
+                  {item.full_description_hi || item.description_hi}
+                </p>
+              )}
             </div>
 
             {item.architectural_significance && (
