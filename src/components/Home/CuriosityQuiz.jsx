@@ -1,8 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { Sparkles, CheckCircle2, HelpCircle, RotateCcw, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
-import { useRevealOnScroll } from '../../utils/motion';
 
 const QUIZ_QUESTIONS = [
   {
@@ -59,9 +58,6 @@ export default function CuriosityQuiz() {
   const [selected, setSelected] = useState(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
-  const boxRef = useRef(null);
-
-  useRevealOnScroll(boxRef, { y: 20, duration: 0.75 });
 
   const current = QUIZ_QUESTIONS[step];
 
@@ -91,7 +87,6 @@ export default function CuriosityQuiz() {
 
   return (
     <section
-      ref={boxRef}
       className="py-16 sm:py-20 bg-gradient-to-b from-[#FAF7F2] to-[#F3ECE0] border-y border-[#C9973E]/25"
       aria-label="Jambudweep Curiosity Quiz"
     >

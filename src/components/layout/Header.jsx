@@ -13,7 +13,7 @@ const links = [
   { name: 'Sister Sites', hi: 'सहयोगी तीर्थ', path: '/sister-sites' },
   { name: 'Learn', hi: 'ज्ञान केंद्र', path: '/learn' },
   { name: 'Jain Library', hi: 'पुस्तकालय', path: '/jain-library' },
-  { name: 'Bhajans & Pravachan', hi: 'भजन व प्रवचन', path: '/bhajans' },
+  { name: 'Bhajans', hi: 'भजन', path: '/bhajans' },
   { name: 'Events', hi: 'कार्यक्रम', path: '/events' },
   { name: 'Gallery', hi: 'चित्र दीर्घा', path: '/gallery' },
   { name: 'Contact', hi: 'संपर्क', path: '/contact' },
@@ -27,19 +27,19 @@ export default function Header() {
     <header className="fixed w-full z-50 transition-all duration-300 glass-morphism shadow-sm" role="banner">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20 gap-2">
-          <Link to="/" className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 xl:flex-initial" aria-label="Shri Digambar Jain Atishaya Kshetra, Jambudweep Home">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0" aria-label="Shri Digambar Jain Atishaya Kshetra, Jambudweep Home">
             <img fetchPriority="high" width="48" height="48" src="/use-assets/logo.jpg" alt="Jambudweep Logo" className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 object-contain bg-white rounded shadow-md border border-primary/20" />
             <div className="flex flex-col min-w-0">
-              <span className="font-serif font-bold text-base sm:text-lg lg:text-xl text-primary-dark leading-tight truncate">
+              <span className="font-serif font-bold text-base sm:text-lg text-primary-dark leading-tight whitespace-nowrap">
                 {t('Shri Digambar Jain', 'श्री दिगम्बर जैन')}
               </span>
-              <span className="text-[10px] sm:text-xs font-medium tracking-[0.04em] sm:tracking-[0.1em] text-text-muted truncate">
+              <span className="text-[10px] sm:text-xs font-medium tracking-[0.04em] text-text-muted whitespace-nowrap">
                 {t('Atishaya Kshetra, Jambudweep', 'अतिशय क्षेत्र, जम्बूद्वीप')}
               </span>
             </div>
           </Link>
           
-          <nav className="hidden xl:flex space-x-3.5 2xl:space-x-4 items-center" aria-label="Main Navigation">
+          <nav className="hidden xl:flex space-x-2.5 2xl:space-x-3.5 items-center" aria-label="Main Navigation">
             {links.map((item) => (
               <NavLink 
                 key={item.path} 

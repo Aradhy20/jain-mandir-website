@@ -106,7 +106,7 @@ export default function ExploreJambudweep() {
           style={{ scrollbarWidth: 'thin' }}
         >
           {landmarks.map((item, index) => {
-            const num = String(item.temple_number || index + 1).padStart(2, '0');
+            const num = String(index + 1).padStart(2, '0');
             const displayDesc =
               lang === 'hi' && item.short_description_hi ? item.short_description_hi : item.short_description;
 

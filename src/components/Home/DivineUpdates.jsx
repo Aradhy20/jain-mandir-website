@@ -174,7 +174,13 @@ export default function DivineUpdates() {
           {announcements.map((item, index) => {
             const isUrgent = item.priority === 'urgent';
             const isHigh = item.priority === 'high';
-            const cardImage = item.image_url || '/assets/images/jambudweep-courtyard-gate.webp';
+            const fallbackImages = [
+              '/assets/images/events/kalpadrum-vidhan-dec-2026-main.webp',
+              '/assets/images/jambudweep-sumeru-parvat-sky.webp',
+              '/assets/images/press-500-granth-digitization.webp',
+              '/assets/images/terahdweep-jinalaya-facade.webp',
+            ];
+            const cardImage = item.image_url || fallbackImages[index % fallbackImages.length];
 
             return (
               <article
@@ -201,14 +207,14 @@ export default function DivineUpdates() {
                       <Calendar size={11} />
                       {item.category || 'Update'}
                     </span>
-                    {(isUrgent || isHigh) && (
+                    {(isUrgent || (isHigh && item.category !== 'Notice')) && (
                       <span
                         className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm ${
                           isUrgent ? 'bg-red-600 text-white' : 'bg-amber-500 text-white'
                         }`}
                       >
                         <AlertTriangle size={11} />
-                        {isUrgent ? 'Urgent' : 'Notice'}
+                        {isUrgent ? 'Urgent' : 'Priority'}
                       </span>
                     )}
                   </div>
