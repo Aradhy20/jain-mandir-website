@@ -11,6 +11,9 @@ class Heritage22Seeder extends Seeder
     {
         $jsonPath = base_path('../src/data/heritage22Data.json');
         if (! is_file($jsonPath)) {
+            $jsonPath = base_path('../public_html/heritage22Data.json');
+        }
+        if (! is_file($jsonPath)) {
             return;
         }
 
