@@ -10,6 +10,7 @@ const links = [
   { name: 'Leaders', hi: 'संत परिचय', path: '/leaders' },
   { name: 'Jambudweep', hi: 'जम्बूद्वीप', path: '/jambudweep' },
   { name: 'Virtual Tour', hi: 'वर्चुअल दर्शन', path: '/virtual-tour' },
+  { name: 'Sister Sites', hi: 'सहयोगी तीर्थ', path: '/sister-sites' },
   { name: 'Learn', hi: 'ज्ञान केंद्र', path: '/learn' },
   { name: 'Jain Library', hi: 'पुस्तकालय', path: '/jain-library' },
   { name: 'Bhajans & Pravachan', hi: 'भजन व प्रवचन', path: '/bhajans' },

@@ -9,6 +9,8 @@ class GalleryItem extends Model
     protected $fillable = [
         'title',
         'image_url',
+        'media_type',
+        'video_url',
         'category',
         'description',
         'is_verified',

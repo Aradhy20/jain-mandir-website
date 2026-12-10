@@ -108,7 +108,7 @@ export default function EventPopupModal() {
       aria-label={popupEvent.title}
     >
       <div
-        className="relative w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-[#C89D3C]/60"
+        className="relative w-auto max-w-lg min-w-[300px] sm:min-w-[380px] bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-[#C89D3C]/60"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -120,11 +120,11 @@ export default function EventPopupModal() {
           <X size={18} />
         </button>
 
-        <div className="bg-[#FBF8F1] flex items-center justify-center p-2">
+        <div className="bg-[#FBF8F1] flex items-center justify-center p-2 sm:p-3">
           <img
             src={popupEvent.poster}
             alt={popupEvent.title}
-            className="w-full max-h-[62vh] object-contain rounded-2xl"
+            className="w-auto max-w-full max-h-[68vh] object-contain rounded-2xl mx-auto"
           />
         </div>
 

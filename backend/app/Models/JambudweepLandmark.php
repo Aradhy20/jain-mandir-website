@@ -14,7 +14,9 @@ class JambudweepLandmark extends Model
         'hindi_name',
         'slug',
         'short_description',
+        'short_description_hi',
         'full_description',
+        'full_description_hi',
         'architectural_significance',
         'cosmology_reference',
         'image_url',
@@ -30,6 +32,7 @@ class JambudweepLandmark extends Model
         'source_attribution',
         'verified_notes',
         'display_order',
+        'temple_number',
     ];
 
     protected function casts(): array
@@ -42,6 +45,7 @@ class JambudweepLandmark extends Model
             'map_y' => 'float',
             'gallery_images' => 'array',
             'display_order' => 'integer',
+            'temple_number' => 'integer',
         ];
     }
 }

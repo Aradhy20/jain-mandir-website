@@ -26,6 +26,8 @@ const VirtualTour = lazy(() => import('./pages/VirtualTour'));
 const HistoricalTimelinePage = lazy(() => import('./pages/HistoricalTimelinePage'));
 const LearningCentre = lazy(() => import('./pages/LearningCentre'));
 const ArticleDetail = lazy(() => import('./pages/ArticleDetail'));
+const TempleDetail = lazy(() => import('./pages/TempleDetail'));
+const SisterSites = lazy(() => import('./pages/SisterSites'));
 
 // Admin CMS Components
 const AdminLayout = lazy(() => import('./admin/components/AdminLayout'));
@@ -43,6 +45,7 @@ const ManageLandmarks = lazy(() => import('./admin/pages/ManageLandmarks'));
 const ManageTimeline = lazy(() => import('./admin/pages/ManageTimeline'));
 const ManageFaqs = lazy(() => import('./admin/pages/ManageFaqs'));
 const ManageUsers = lazy(() => import('./admin/pages/ManageUsers'));
+const ManageSisterSites = lazy(() => import('./admin/pages/ManageSisterSites'));
 
 const PageLoader = () => (
   <div className="min-h-[60vh] flex items-center justify-center text-sm text-text-muted">
@@ -76,6 +79,8 @@ function App() {
           <Route path="videos" element={<BhajansVideos />} />
           <Route path="history" element={<HistoricalTimelinePage />} />
           <Route path="virtual-tour" element={<VirtualTour />} />
+          <Route path="temples/:slug" element={<TempleDetail />} />
+          <Route path="sister-sites" element={<SisterSites />} />
           <Route path="learn" element={<LearningCentre />} />
           <Route path="learn/:slug" element={<ArticleDetail />} />
           <Route path="jain-library" element={<JainLibrary />} />
@@ -107,6 +112,7 @@ function App() {
           <Route path="gallery" element={<ManageGallery />} />
           <Route path="events" element={<ManageEvents />} />
           <Route path="news" element={<ManageNews />} />
+          <Route path="sister-sites" element={<ManageSisterSites />} />
           <Route path="users" element={<ManageUsers />} />
         </Route>
       </Routes>

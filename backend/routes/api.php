@@ -18,6 +18,8 @@ use App\Http\Controllers\API\HomepageSectionController;
 use App\Http\Controllers\API\DashboardController;
 use App\Http\Controllers\API\LibraryController;
 use App\Http\Controllers\API\UserManagementController;
+use App\Http\Controllers\API\BhajanAudioController;
+use App\Http\Controllers\API\SisterSiteController;
 use App\Http\Controllers\ContactController;
 
 // Auth Routes with brute force rate limiting
@@ -56,6 +58,11 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::apiResource('faqs', FaqController::class)->except(['index', 'show']);
     Route::apiResource('homepage-sections', HomepageSectionController::class)->only(['index', 'show', 'update'])->parameters(['homepage-sections' => 'homepageSection']);
     Route::post('/homepage-sections/{homepageSection}/toggle', [HomepageSectionController::class, 'toggleVisibility']);
+
+    // Admin Bhajan Audios & Sister Sites
+    Route::apiResource('bhajan-audios', BhajanAudioController::class)->except(['index', 'show']);
+    Route::post('/bhajan-audios/upload', [BhajanAudioController::class, 'uploadAudio']);
+    Route::apiResource('sister-sites', SisterSiteController::class)->except(['index', 'show']);
 
     // Admin Jain Digital Knowledge Library Routes
     Route::get('/admin/library/books', [LibraryController::class, 'index']);
@@ -99,6 +106,10 @@ Route::get('/youtube-channel', [YouTubeChannelController::class, 'publicShow']);
 
 // Public Announcements & Heritage Routes
 Route::get('/announcements', [AnnouncementController::class, 'index']);
+Route::get('/bhajan-audios', [BhajanAudioController::class, 'index']);
+Route::get('/bhajan-audios/{bhajanAudio}', [BhajanAudioController::class, 'show']);
+Route::get('/sister-sites', [SisterSiteController::class, 'index']);
+Route::get('/sister-sites/{idOrSlug}', [SisterSiteController::class, 'show']);
 Route::get('/timeline', [HistoricalTimelineController::class, 'index']);
 Route::get('/landmarks', [JambudweepLandmarkController::class, 'index']);
 Route::get('/landmarks/{idOrSlug}', [JambudweepLandmarkController::class, 'show']);

@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import YouTubeEmbed from '../components/common/YouTubeEmbed';
 import GyanmatiChannelSection from '../components/Bhajans/GyanmatiChannelSection';
+import BhajanAudioPlayer from '../components/Bhajans/BhajanAudioPlayer';
 import { useDocumentMeta, buildVideoListStructuredData } from '../utils/seo';
 
 const CATEGORIES = [
@@ -337,6 +338,11 @@ export default function BhajansVideos() {
           </div>
         </div>
       )}
+
+      {/* Spotify-style Audio Bhajan Player */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <BhajanAudioPlayer />
+      </div>
 
       {/* Search & Filter Toolbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">

@@ -12,9 +12,12 @@ class Announcement extends Model
     protected $fillable = [
         'title',
         'description',
+        'image_url',
         'priority',
         'category',
         'link_url',
+        'live_url',
+        'is_live',
         'link_text',
         'is_featured',
         'status',
@@ -27,6 +30,7 @@ class Announcement extends Model
     {
         return [
             'is_featured' => 'boolean',
+            'is_live' => 'boolean',
             'start_date' => 'date',
             'end_date' => 'date',
             'display_order' => 'integer',

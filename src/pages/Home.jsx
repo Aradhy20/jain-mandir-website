@@ -15,6 +15,7 @@ import HistoricalTimeline from '../components/Home/HistoricalTimeline';
 import ServicesGrid from '../components/Home/ServicesGrid';
 import PilgrimInfo from '../components/Home/PilgrimInfo';
 import SpiritualKnowledge from '../components/Home/SpiritualKnowledge';
+import CuriosityQuiz from '../components/Home/CuriosityQuiz';
 import TrustMembers from '../components/Home/TrustMembers';
 import Gallery from '../components/Home/Gallery';
 
@@ -70,6 +71,9 @@ export default function Home() {
 
       {/* 12. New Spiritual Knowledge & Tirthankara Heritage */}
       <SpiritualKnowledge />
+
+      {/* 12b. Interactive Curiosity & Cosmology Quiz */}
+      <CuriosityQuiz />
 
       {/* 13. Original DJICR Trust Leadership */}
       <TrustMembers />

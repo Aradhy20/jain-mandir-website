@@ -111,7 +111,9 @@ class JambudweepLandmarkController extends Controller
             'name' => 'required|string|min:2|max:255',
             'hindi_name' => 'nullable|string|max:255',
             'short_description' => 'required|string|max:1000',
+            'short_description_hi' => 'nullable|string|max:1000',
             'full_description' => 'nullable|string|max:65535',
+            'full_description_hi' => 'nullable|string|max:65535',
             'architectural_significance' => 'nullable|string|max:5000',
             'cosmology_reference' => 'nullable|string|max:5000',
             'image_url' => ['nullable', 'string', 'max:500', $safeUrlRule],
@@ -128,6 +130,7 @@ class JambudweepLandmarkController extends Controller
             'source_attribution' => 'nullable|string|max:255',
             'verified_notes' => 'nullable|string|max:2000',
             'display_order' => 'nullable|integer',
+            'temple_number' => 'nullable|integer|min:1|max:26',
         ]);
 
         // Never mark equirectangular 360 true if no verified panorama URL exists
@@ -136,7 +139,8 @@ class JambudweepLandmarkController extends Controller
         }
 
         foreach ([
-            'name', 'hindi_name', 'short_description', 'full_description',
+            'name', 'hindi_name', 'short_description', 'short_description_hi',
+            'full_description', 'full_description_hi',
             'architectural_significance', 'cosmology_reference',
             'tour_zone', 'source_attribution', 'verified_notes',
         ] as $field) {

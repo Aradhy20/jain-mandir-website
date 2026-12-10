@@ -59,6 +59,30 @@ export default function Footer() {
                 <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375h.578c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.625.188.297.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.516 1.563.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.281.094 1.766.828 2.063.984.297.156.5.234.578.359.078.125.078.734-.172 1.438z"/></svg>
                 <span>{t('WhatsApp Channel', 'व्हाट्सऐप चैनल')}</span>
               </a>
+              <a
+                href="https://www.youtube.com/@BharatGauravGyanmatiMataji"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-gray-300 hover:bg-secondary hover:text-gray-950 transition-all"
+              >
+                <span>Bharat Gaurav YouTube</span>
+              </a>
+              <a
+                href="https://ayodhyajaintirth.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-gray-300 hover:bg-secondary hover:text-gray-950 transition-all"
+              >
+                <span>Ayodhya Tirth</span>
+              </a>
+              <a
+                href="https://www.encyclopediaofjainism.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-gray-300 hover:bg-secondary hover:text-gray-950 transition-all"
+              >
+                <span>Encyclopedia of Jainism</span>
+              </a>
             </div>
           </div>
 
@@ -103,6 +127,23 @@ export default function Footer() {
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
                   <span>{t('Seva & Support', 'दान एवं सेवा')}</span>
                 </Link>
+              </li>
+              <li>
+                <Link to="/sister-sites" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                  <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
+                  <span>{t('Sister Tirth Sites', 'सहयोगी तीर्थ क्षेत्र')}</span>
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="https://maps.google.com/?q=Jambudweep+Hastinapur+Uttar+Pradesh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center text-secondary hover:text-amber-300 font-semibold transition-colors duration-200"
+                >
+                  <ChevronRight size={14} className="text-secondary mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
+                  <span>{t('Get Location (Google Maps)', 'गूगल मैप्स लोकेशन')}</span>
+                </a>
               </li>
               <li>
                 <Link to="/contact" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">

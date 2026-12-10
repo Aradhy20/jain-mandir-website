@@ -66,10 +66,10 @@ export default function ExploreAndLearn() {
           <div className="group rounded-3xl bg-white border border-primary/15 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
             <div className="relative h-64 sm:h-72 overflow-hidden bg-primary-dark">
               <img
-                src="/jambudweep/gyanmati_mataji_writing.jpg"
-                alt="Pujya Ganini Pramukh Shri Gyanmati Mataji composing sacred Jain Agam and Vidhan literature"
+                src="/assets/images/press-500-granth-digitization.webp"
+                alt="Jain Digital Knowledge Library and digitized Agam Granths at Jambudweep Hastinapur"
                 loading="lazy"
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
               <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-white">

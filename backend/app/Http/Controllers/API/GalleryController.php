@@ -72,6 +72,8 @@ class GalleryController extends Controller
                     }
                 }
             ],
+            'media_type' => 'nullable|string|in:image,video',
+            'video_url' => 'nullable|string|max:1000',
             'category' => 'nullable|string|max:100',
             'description' => 'nullable|string|max:2000',
             'source_url' => 'nullable|url|max:2048',

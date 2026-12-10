@@ -26,7 +26,8 @@ class AnnouncementController extends Controller
                   });
         }
 
-        return $query->orderBy('is_featured', 'desc')
+        return $query->orderBy('is_live', 'desc')
+                     ->orderBy('is_featured', 'desc')
                      ->orderBy('display_order', 'asc')
                      ->orderBy('created_at', 'desc')
                      ->get();
@@ -42,9 +43,12 @@ class AnnouncementController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|min:2|max:255',
             'description' => 'required|string|max:5000',
+            'image_url' => 'nullable|string|max:1000',
             'priority' => 'required|string|in:normal,high,urgent',
             'category' => 'required|string|in:Announcement,Notice,Event Update,News',
             'link_url' => 'nullable|url|max:500',
+            'live_url' => 'nullable|url|max:1000',
+            'is_live' => 'nullable|boolean',
             'link_text' => 'nullable|string|max:100',
             'is_featured' => 'nullable|boolean',
             'status' => 'required|string|in:published,draft,archived',
@@ -72,9 +76,12 @@ class AnnouncementController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|min:2|max:255',
             'description' => 'required|string|max:5000',
+            'image_url' => 'nullable|string|max:1000',
             'priority' => 'required|string|in:normal,high,urgent',
             'category' => 'required|string|in:Announcement,Notice,Event Update,News',
             'link_url' => 'nullable|url|max:500',
+            'live_url' => 'nullable|url|max:1000',
+            'is_live' => 'nullable|boolean',
             'link_text' => 'nullable|string|max:100',
             'is_featured' => 'nullable|boolean',
             'status' => 'required|string|in:published,draft,archived',

@@ -20,10 +20,14 @@ export default function ManageAnnouncements() {
     const [formData, setFormData] = useState({
         title: '',
         content: '',
+        image_url: '',
         priority: 'normal',
+        category: 'Announcement',
         start_date: new Date().toISOString().split('T')[0],
         end_date: '',
         link_url: '',
+        live_url: '',
+        is_live: false,
         link_text: '',
         is_active: true,
         display_order: 0,
@@ -64,10 +68,14 @@ export default function ManageAnnouncements() {
         setFormData({
             title: '',
             content: '',
+            image_url: '',
             priority: 'normal',
+            category: 'Announcement',
             start_date: new Date().toISOString().split('T')[0],
             end_date: '',
             link_url: '',
+            live_url: '',
+            is_live: false,
             link_text: '',
             is_active: true,
             display_order: announcements.length + 1,
@@ -85,13 +93,17 @@ export default function ManageAnnouncements() {
         setEditingItem(item);
         setFormData({
             title: item.title,
-            content: item.content,
+            content: item.description || item.content || '',
+            image_url: item.image_url || '',
             priority: item.priority || 'normal',
+            category: item.category || 'Announcement',
             start_date: item.start_date ? item.start_date.split('T')[0] : '',
             end_date: item.end_date ? item.end_date.split('T')[0] : '',
             link_url: item.link_url || '',
+            live_url: item.live_url || '',
+            is_live: Boolean(item.is_live),
             link_text: item.link_text || '',
-            is_active: Boolean(item.is_active),
+            is_active: item.status ? item.status === 'published' : Boolean(item.is_active),
             display_order: item.display_order ?? 0,
         });
         setErrorMsg(null);
@@ -113,12 +125,21 @@ export default function ManageAnnouncements() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        const payload = {
+            ...formData,
+            description: formData.content,
+            status: formData.is_active ? 'published' : 'draft',
+            category: formData.category || 'Announcement',
+            link_url: formData.link_url || null,
+            live_url: formData.live_url || null,
+            end_date: formData.end_date || null,
+        };
         try {
             if (editingItem) {
-                await client.put(`/announcements/${editingItem.id}`, formData);
+                await client.put(`/announcements/${editingItem.id}`, payload);
                 setActionMsg('Announcement updated successfully!');
             } else {
-                await client.post('/announcements', formData);
+                await client.post('/announcements', payload);
                 setActionMsg('Announcement published successfully!');
             }
             setTimeout(() => setActionMsg(null), 3000);
@@ -362,6 +383,43 @@ export default function ManageAnnouncements() {
                                     />
                                 </div>
                             </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">
+                                        Photo / Poster URL (Optional)
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={formData.image_url}
+                                        onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
+                                        placeholder="/assets/images/..."
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">
+                                        Zoom / YouTube Live URL (Optional)
+                                    </label>
+                                    <input
+                                        type="url"
+                                        value={formData.live_url}
+                                        onChange={(e) => setFormData({ ...formData, live_url: e.target.value })}
+                                        placeholder="https://youtube.com/... or Zoom link"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500"
+                                    />
+                                </div>
+                            </div>
+
+                            <label className="flex items-center gap-2 text-xs text-amber-300 font-semibold cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    checked={formData.is_live}
+                                    onChange={(e) => setFormData({ ...formData, is_live: e.target.checked })}
+                                    className="rounded border-white/20 bg-white/5 text-amber-500"
+                                />
+                                <span>Mark as Live Broadcast Now (Pins Live Banner at top of Divine Updates)</span>
+                            </label>
 
                             <div className="pt-2">
                                 <label className="flex items-center gap-2 cursor-pointer text-sm">

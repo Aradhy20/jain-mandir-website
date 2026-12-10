@@ -94,6 +94,11 @@ $routes = [
         'description' => 'Official bank accounts and BHIM UPI QR details for Trilok Shodh Sansthan, Veer Gyanodaya Granth Mala, and Samyakgyan.',
         'image' => $baseUrl . '/assets/images/donations/trilok-shodh-sansthan-upi-qr.webp',
     ],
+    '/sister-sites' => [
+        'title' => 'Sister Tirth Sites — Jambudweep Hastinapur',
+        'description' => 'Explore sister Digambar Jain Tirth Kshetras across India inspired by Ganini Pramukh Shri 105 Gyanmati Mataji.',
+        'image' => $baseUrl . '/assets/images/terahdweep-jinalaya-facade.webp',
+    ],
     '/privacy-policy' => [
         'title' => 'Privacy Policy — Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur',
         'description' => 'Privacy Policy for jambudweephastinapur.com explaining how contact inquiries and browser data are handled.',
@@ -113,6 +118,16 @@ if ($path === '//') {
 }
 
 $meta = $routes[$path] ?? null;
+
+// Handle /temples/{slug}
+if ($meta === null && preg_match('#^/temples/([a-z0-9-]+)$#', $path, $matches)) {
+    $readable = ucwords(str_replace('-', ' ', $matches[1]));
+    $meta = [
+        'title' => "{$readable} — Jambudweep Hastinapur",
+        'description' => "Explore {$readable} at Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur.",
+        'image' => $baseUrl . '/assets/images/jambudweep-sumeru-parvat-sky.webp',
+    ];
+}
 
 // Handle /jain-library/{slug} safely with strict slug validation
 if ($meta === null && preg_match('#^/jain-library/([a-z0-9-]+)$#', $path, $matches)) {
