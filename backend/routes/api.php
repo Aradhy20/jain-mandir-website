@@ -53,6 +53,7 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/admin/youtube-channel/refresh', [YouTubeChannelController::class, 'adminRefresh']);
     Route::post('/admin/youtube-channel/import', [YouTubeChannelController::class, 'adminImportVideo']);
     Route::apiResource('announcements', AnnouncementController::class)->except(['index', 'show']);
+    Route::post('/announcements/upload-poster', [AnnouncementController::class, 'uploadPoster']);
     Route::apiResource('timeline', HistoricalTimelineController::class)->except(['index', 'show']);
     Route::apiResource('landmarks', JambudweepLandmarkController::class)->except(['index', 'show']);
     Route::apiResource('faqs', FaqController::class)->except(['index', 'show']);

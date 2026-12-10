@@ -62,7 +62,7 @@ const AdminLayout = () => {
     const navItems = [
         { name: 'Dashboard', icon: <LayoutDashboard size={18} />, path: '/admin' },
         { name: 'YouTube & Bhajans', icon: <Video size={18} />, path: '/admin/videos' },
-        { name: 'Announcements', icon: <Bell size={18} />, path: '/admin/announcements' },
+        { name: 'Website Announcements & Notifications', icon: <Bell size={18} />, path: '/admin/announcements' },
         { name: 'Homepage Sections', icon: <Sliders size={18} />, path: '/admin/homepage' },
         { name: 'Landmarks', icon: <MapPin size={18} />, path: '/admin/landmarks' },
         { name: 'Digital Library', icon: <BookOpen size={18} />, path: '/admin/library' },

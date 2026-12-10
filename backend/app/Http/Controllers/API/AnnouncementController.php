@@ -17,16 +17,18 @@ class AnnouncementController extends Controller
         $isAdmin = $user && $user->isAdmin();
 
         if (! $isAdmin) {
+            $today = now('Asia/Kolkata')->toDateString();
             $query->published()
-                  ->where(function ($q) {
-                      $q->whereNull('start_date')->orWhere('start_date', '<=', now()->toDateString());
+                  ->where(function ($q) use ($today) {
+                      $q->whereNull('start_date')->orWhere('start_date', '<=', $today);
                   })
-                  ->where(function ($q) {
-                      $q->whereNull('end_date')->orWhere('end_date', '>=', now()->toDateString());
+                  ->where(function ($q) use ($today) {
+                      $q->whereNull('end_date')->orWhere('end_date', '>=', $today);
                   });
         }
 
-        return $query->orderBy('is_live', 'desc')
+        return $query->orderByRaw("CASE priority WHEN 'urgent' THEN 0 WHEN 'high' THEN 1 ELSE 2 END ASC")
+                     ->orderBy('is_live', 'desc')
                      ->orderBy('is_featured', 'desc')
                      ->orderBy('display_order', 'asc')
                      ->orderBy('created_at', 'desc')
@@ -42,13 +44,24 @@ class AnnouncementController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|min:2|max:255',
+            'title_hi' => 'nullable|string|max:255',
             'description' => 'required|string|max:5000',
+            'message_hi' => 'nullable|string|max:5000',
+            'programme_name' => 'nullable|string|max:255',
+            'location' => 'nullable|string|max:255',
             'image_url' => 'nullable|string|max:1000',
             'priority' => 'required|string|in:normal,high,urgent',
             'category' => 'required|string|in:Announcement,Notice,Event Update,News',
-            'link_url' => 'nullable|url|max:500',
+            'link_url' => 'nullable|string|max:500',
             'live_url' => 'nullable|url|max:1000',
             'is_live' => 'nullable|boolean',
+            'display_ticker' => 'nullable|boolean',
+            'display_card' => 'nullable|boolean',
+            'display_popup' => 'nullable|boolean',
+            'popup_frequency_hours' => 'nullable|integer|min:1|max:720',
+            'target_pages' => 'nullable|array',
+            'target_pages.*' => 'string|max:100',
+            'campaign_key' => 'nullable|string|max:120',
             'link_text' => 'nullable|string|max:100',
             'is_featured' => 'nullable|boolean',
             'status' => 'required|string|in:published,draft,archived',
@@ -58,6 +71,9 @@ class AnnouncementController extends Controller
         ]);
 
         $validated['title'] = strip_tags(trim($validated['title']));
+        if (empty($validated['campaign_key'])) {
+            $validated['campaign_key'] = 'ann-' . \Illuminate\Support\Str::slug($validated['title']) . '-' . time();
+        }
         $announcement = Announcement::create($validated);
 
         AdminActivityLog::create([
@@ -75,13 +91,24 @@ class AnnouncementController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|min:2|max:255',
+            'title_hi' => 'nullable|string|max:255',
             'description' => 'required|string|max:5000',
+            'message_hi' => 'nullable|string|max:5000',
+            'programme_name' => 'nullable|string|max:255',
+            'location' => 'nullable|string|max:255',
             'image_url' => 'nullable|string|max:1000',
             'priority' => 'required|string|in:normal,high,urgent',
             'category' => 'required|string|in:Announcement,Notice,Event Update,News',
-            'link_url' => 'nullable|url|max:500',
+            'link_url' => 'nullable|string|max:500',
             'live_url' => 'nullable|url|max:1000',
             'is_live' => 'nullable|boolean',
+            'display_ticker' => 'nullable|boolean',
+            'display_card' => 'nullable|boolean',
+            'display_popup' => 'nullable|boolean',
+            'popup_frequency_hours' => 'nullable|integer|min:1|max:720',
+            'target_pages' => 'nullable|array',
+            'target_pages.*' => 'string|max:100',
+            'campaign_key' => 'nullable|string|max:120',
             'link_text' => 'nullable|string|max:100',
             'is_featured' => 'nullable|boolean',
             'status' => 'required|string|in:published,draft,archived',
@@ -118,5 +145,17 @@ class AnnouncementController extends Controller
         ]);
 
         return response()->json(['message' => 'Announcement deleted successfully']);
+    }
+
+    public function uploadPoster(Request $request)
+    {
+        $request->validate([
+            'poster' => 'required|image|mimes:jpeg,jpg,png,webp|max:5120',
+        ]);
+
+        $path = $request->file('poster')->store('announcements', 'public');
+        return response()->json([
+            'image_url' => '/storage/' . $path,
+        ]);
     }
 }

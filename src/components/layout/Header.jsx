@@ -3,6 +3,7 @@ import { NavLink, Link } from 'react-router-dom';
 import { Menu, X, PhoneCall } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
+import AnnouncementTicker from './AnnouncementTicker';
 
 const links = [
   { name: 'Home', hi: 'मुख्य पृष्ठ', path: '/' },
@@ -24,7 +25,9 @@ export default function Header() {
   const { t } = useLanguage();
 
   return (
-    <header className="fixed w-full z-50 transition-all duration-300 glass-morphism shadow-sm" role="banner">
+    <header className="fixed top-0 w-full z-50 transition-all duration-300 shadow-sm" role="banner">
+      <AnnouncementTicker />
+      <div className="glass-morphism">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20 gap-2">
           <Link to="/" className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0" aria-label="Shri Digambar Jain Atishaya Kshetra, Jambudweep Home">
@@ -73,6 +76,7 @@ export default function Header() {
             </button>
           </div>
         </div>
+      </div>
       </div>
 
       <AnimatePresence>

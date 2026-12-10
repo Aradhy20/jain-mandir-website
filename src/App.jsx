@@ -4,6 +4,7 @@ import Layout from './components/layout/Layout';
 import Home from './pages/Home';
 import ProtectedRoute from './admin/components/ProtectedRoute';
 import { LanguageProvider } from './context/LanguageContext';
+import { AnnouncementProvider } from './context/AnnouncementContext';
 
 const About = lazy(() => import('./pages/About'));
 const News = lazy(() => import('./pages/News'));
@@ -56,7 +57,8 @@ const PageLoader = () => (
 function App() {
   return (
     <LanguageProvider>
-      <BrowserRouter>
+      <AnnouncementProvider>
+        <BrowserRouter>
         <Suspense fallback={<PageLoader />}>
       <Routes>
         {/* Public Website Routes */}
@@ -119,6 +121,7 @@ function App() {
       </Routes>
       </Suspense>
     </BrowserRouter>
+    </AnnouncementProvider>
     </LanguageProvider>
   );
 }

@@ -79,6 +79,34 @@ html[lang="hi"] h6 {
   width: 6px;
 }
 
+@keyframes ticker-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker-rtl {
+  display: flex;
+  width: max-content;
+  animation: ticker-rtl 34s linear infinite;
+}
+
+.animate-ticker-rtl:hover,
+.animate-ticker-rtl:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker-rtl {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 .custom-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
