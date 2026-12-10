@@ -8,7 +8,7 @@
       "event_date": "2027-02-05",
       "end_date": "2027-02-11",
       "status": "Upcoming • Featured",
-      "is_popup": true,
+      "is_popup": false,
       "poster": "/assets/images/events/panchkalyanak-feb-2027-ayodhya.webp",
       "live_url": "https://www.youtube.com/@ganinigyanmatimataji/streams",
       "location": "Bhagwan Rishabhdev Janmabhoomi Digambar Jain Tirthkshetra, Badi Murti, Ayodhya (U.P.)",
@@ -23,7 +23,7 @@
       "event_date": "2026-12-28",
       "end_date": "2027-01-01",
       "status": "Upcoming",
-      "is_popup": false,
+      "is_popup": true,
       "poster": "/assets/images/events/kalpadrum-vidhan-dec-2026-main.webp",
       "extra_posters": [
         "/assets/images/events/kalpadrum-vidhan-dec-2026-saudharm.webp",
