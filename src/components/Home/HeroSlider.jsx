@@ -15,7 +15,7 @@ export default function HeroSlider() {
   });
   const videoRef = useRef(null);
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, localizedPath } = useLanguage();
 
   const currentVideo = heroPlaylist[currentIndex] || heroPlaylist[0];
   const heroImageSrc =
@@ -140,13 +140,13 @@ export default function HeroSlider() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center max-w-4xl"
           >
-            <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold text-white mb-4 sm:mb-6 tracking-tight drop-shadow-2xl font-serif leading-[1.15]">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-4 sm:mb-6 tracking-tight drop-shadow-2xl font-serif leading-[1.15]">
               {t(
                 currentIndex === 0
-                  ? 'A Living Model of the Jain Universe'
+                  ? 'Discover the Sacred Heritage of Jambudweep, Hastinapur'
                   : currentVideo.title,
                 currentIndex === 0
-                  ? 'जैन ब्रह्मांड का जीवंत स्वरूप — जम्बूद्वीप'
+                  ? 'जम्बूद्वीप हस्तिनापुर की पवित्र आध्यात्मिक विरासत का अनुभव करें'
                   : currentVideo.title_hi || 'जम्बूद्वीप हस्तिनापुर'
               )}
             </h1>
@@ -154,10 +154,10 @@ export default function HeroSlider() {
             <p className="text-base sm:text-xl md:text-2xl text-gray-100 max-w-3xl drop-shadow-md mb-8 sm:mb-10 font-light leading-relaxed px-2">
               {t(
                 currentIndex === 0
-                  ? 'Explore the 250-ft Jambudweep mandala, 101-ft Mount Sumeru, and the spiritual legacy of Ganini Gyanmati Mataji in Hastinapur.'
+                  ? 'Explore the magnificent Jambudweep complex, understand Jain cosmology, and discover the spiritual legacy of Ganini Pramukh Shri Gyanmati Mataji in Hastinapur.'
                   : currentVideo.subtitle,
                 currentIndex === 0
-                  ? 'हस्तिनापुर में २५० फुट जम्बूद्वीप मंडल, १०१ फुट सुमेरु पर्वत और गणिनी ज्ञानमती माताजी की पावन विरासत का दर्शन करें।'
+                  ? 'यहाँ जम्बूद्वीप की भव्य रचना का दर्शन करें, जैन ब्रह्मांड विज्ञान को समझें, पूज्य ज्ञानमती माताजी के योगदान को जानें तथा हस्तिनापुर की पवित्र तीर्थ परंपरा का अनुभव करें।'
                   : currentVideo.subtitle_hi ||
                       'जैन ब्रह्मांड विज्ञान और पूज्य गणिनी ज्ञानमती माताजी की पावन प्रेरणा का अद्भुत केंद्र।'
               )}
@@ -168,21 +168,21 @@ export default function HeroSlider() {
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto max-w-xs sm:max-w-none">
           <button
             type="button"
-            onClick={() => navigate('/virtual-tour')}
+            onClick={() => navigate(localizedPath('/virtual-tour'))}
             className="bg-amber-600 hover:bg-amber-700 text-white px-7 sm:px-9 py-3.5 rounded-full font-bold text-sm sm:text-base transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 active:scale-95 min-h-[48px]"
           >
             {t('Start Virtual Tour →', 'वर्चुअल दर्शन शुरू करें →')}
           </button>
           <button
             type="button"
-            onClick={() => navigate('/pilgrim-guide')}
+            onClick={() => navigate(localizedPath('/pilgrim-guide'))}
             className="bg-primary hover:bg-primary-dark text-white border border-white/25 px-7 sm:px-9 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all shadow-xl hover:-translate-y-0.5 active:scale-95 min-h-[48px]"
           >
             {t('Plan Your Visit', 'यात्रा योजना')}
           </button>
           <button
             type="button"
-            onClick={() => navigate('/learn')}
+            onClick={() => navigate(localizedPath('/learn'))}
             className="bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30 px-7 sm:px-9 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 active:scale-95 min-h-[48px]"
           >
             {t('Jain Learning Centre', 'जैन ज्ञान केंद्र')}

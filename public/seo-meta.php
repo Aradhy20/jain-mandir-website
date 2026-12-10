@@ -145,8 +145,108 @@ if ($path === '/' && !empty($heritageItems)) {
     $meta['body'] = ($meta['body'] ?? '') . $listHtml;
 }
 
-// Handle /heritage/{slug} and /temples/{slug}
-if ($meta === null && preg_match('#^/(?:heritage|temples)/([a-z0-9-]+)$#', $path, $matches)) {
+// Bilingual /en/ and /hi/ route pair map for reciprocal hreflang & Hindi SSR
+$bilingualPairs = [
+    '/' => ['/en/', '/hi/'],
+    '/en' => ['/en/', '/hi/'],
+    '/hi' => ['/en/', '/hi/'],
+    '/about' => ['/en/about-jambudweep', '/hi/jambudweep-parichay'],
+    '/en/about-jambudweep' => ['/en/about-jambudweep', '/hi/jambudweep-parichay'],
+    '/hi/jambudweep-parichay' => ['/en/about-jambudweep', '/hi/jambudweep-parichay'],
+    '/history' => ['/en/history-of-hastinapur', '/hi/hastinapur-ka-itihas'],
+    '/en/history-of-hastinapur' => ['/en/history-of-hastinapur', '/hi/hastinapur-ka-itihas'],
+    '/hi/hastinapur-ka-itihas' => ['/en/history-of-hastinapur', '/hi/hastinapur-ka-itihas'],
+    '/gyanmati-mataji' => ['/en/gyanmati-mataji', '/hi/gyanmati-mataji'],
+    '/en/gyanmati-mataji' => ['/en/gyanmati-mataji', '/hi/gyanmati-mataji'],
+    '/hi/gyanmati-mataji' => ['/en/gyanmati-mataji', '/hi/gyanmati-mataji'],
+    '/leaders' => ['/en/leaders', '/hi/adhyatmik-margdarshak'],
+    '/en/leaders' => ['/en/leaders', '/hi/adhyatmik-margdarshak'],
+    '/hi/adhyatmik-margdarshak' => ['/en/leaders', '/hi/adhyatmik-margdarshak'],
+    '/jambudweep' => ['/en/jambudweep', '/hi/jambudweep'],
+    '/en/jambudweep' => ['/en/jambudweep', '/hi/jambudweep'],
+    '/hi/jambudweep' => ['/en/jambudweep', '/hi/jambudweep'],
+    '/pilgrim-guide' => ['/en/plan-your-visit', '/hi/hastinapur-yatra'],
+    '/en/plan-your-visit' => ['/en/plan-your-visit', '/hi/hastinapur-yatra'],
+    '/hi/hastinapur-yatra' => ['/en/plan-your-visit', '/hi/hastinapur-yatra'],
+    '/virtual-tour' => ['/en/virtual-tour', '/hi/virtual-darshan'],
+    '/en/virtual-tour' => ['/en/virtual-tour', '/hi/virtual-darshan'],
+    '/hi/virtual-darshan' => ['/en/virtual-tour', '/hi/virtual-darshan'],
+    '/learn' => ['/en/learn-jainism', '/hi/jain-dharma-seekhen'],
+    '/en/learn-jainism' => ['/en/learn-jainism', '/hi/jain-dharma-seekhen'],
+    '/hi/jain-dharma-seekhen' => ['/en/learn-jainism', '/hi/jain-dharma-seekhen'],
+    '/jain-library' => ['/en/jain-library', '/hi/jain-granth-sangrah'],
+    '/en/jain-library' => ['/en/jain-library', '/hi/jain-granth-sangrah'],
+    '/hi/jain-granth-sangrah' => ['/en/jain-library', '/hi/jain-granth-sangrah'],
+    '/bhajans' => ['/en/bhajans', '/hi/bhajans'],
+    '/en/bhajans' => ['/en/bhajans', '/hi/bhajans'],
+    '/hi/bhajans' => ['/en/bhajans', '/hi/bhajans'],
+    '/events' => ['/en/events', '/hi/dharmik-karyakram'],
+    '/en/events' => ['/en/events', '/hi/dharmik-karyakram'],
+    '/hi/dharmik-karyakram' => ['/en/events', '/hi/dharmik-karyakram'],
+    '/gallery' => ['/en/gallery', '/hi/gallery'],
+    '/en/gallery' => ['/en/gallery', '/hi/gallery'],
+    '/hi/gallery' => ['/en/gallery', '/hi/gallery'],
+    '/sister-sites' => ['/en/sister-sites', '/hi/sahayogi-tirth'],
+    '/en/sister-sites' => ['/en/sister-sites', '/hi/sahayogi-tirth'],
+    '/hi/sahayogi-tirth' => ['/en/sister-sites', '/hi/sahayogi-tirth'],
+    '/contact' => ['/en/contact', '/hi/sampark'],
+    '/en/contact' => ['/en/contact', '/hi/sampark'],
+    '/hi/sampark' => ['/en/contact', '/hi/sampark'],
+];
+
+$isHindiRoute = ($path === '/hi' || str_starts_with($path, '/hi/'));
+$hindiRoutes = [
+    '/hi' => [
+        'title' => 'जम्बूद्वीप हस्तिनापुर — जैन ब्रह्मांड विज्ञान एवं पावन विरासत',
+        'description' => 'जम्बूद्वीप हस्तिनापुर जैन धर्म की आध्यात्मिक विरासत, १०१ फुट सुमेरु पर्वत, कमल मंदिर और गणिनी प्रमुख श्री ज्ञानमती माताजी की पावन प्रेरणा का केंद्र है।',
+        'image' => $baseUrl . '/assets/images/jambudweep-sumeru-parvat-wide.webp',
+        'h1' => 'जम्बूद्वीप हस्तिनापुर की पवित्र आध्यात्मिक विरासत का अनुभव करें',
+        'body' => '<section><h2>जम्बूद्वीप हस्तिनापुर परिचय</h2><p>जम्बूद्वीप हस्तिनापुर जैन धर्म की आध्यात्मिक विरासत, धार्मिक ज्ञान और अद्भुत वास्तुकला का एक महत्वपूर्ण केंद्र है। यहाँ जम्बूद्वीप की भव्य रचना का दर्शन करें, जैन ब्रह्मांड विज्ञान को समझें, पूज्य आध्यात्मिक मार्गदर्शकों के योगदान को जानें तथा हस्तिनापुर की पवित्र तीर्थ परंपरा का अनुभव करें।</p></section>',
+    ],
+    '/hi/jambudweep-parichay' => [
+        'title' => 'जम्बूद्वीप परिचय — इतिहास एवं दिगम्बर जैन त्रिलोक शोध संस्थान',
+        'description' => 'श्री दिगम्बर जैन अतिशय क्षेत्र जम्बूद्वीप हस्तिनापुर और पूज्य गणिनी प्रमुख श्री १०५ ज्ञानमती माताजी की प्रेरणा से स्थापित संस्थान का परिचय।',
+        'image' => $baseUrl . '/use-assets/18.jpg',
+    ],
+    '/hi/hastinapur-ka-itihas' => [
+        'title' => 'हस्तिनापुर का इतिहास एवं जैन धर्म में आध्यात्मिक महत्व',
+        'description' => 'सोलहवें तीर्थंकर भगवान शांतिनाथ, सत्रहवें कुंथुनाथ एवं अठारहवें अरनाथ की जन्मभूमि तथा भगवान ऋषभदेव के प्रथम आहार की पावन भूमि हस्तिनापुर।',
+        'image' => $baseUrl . '/assets/images/jambudweep-sumeru-parvat-sky.webp',
+        'body' => '<section><h2>हस्तिनापुर की पावन परंपरा</h2><p>हस्तिनापुर जैन धर्म की धार्मिक एवं आध्यात्मिक परंपरा में विशेष स्थान रखता है। इसे भगवान शांतिनाथ, भगवान कुंथुनाथ तथा भगवान अरनाथ की जन्मभूमि के रूप में श्रद्धापूर्वक माना जाता है। अक्षय तृतीया के पावन अवसर पर राजा श्रेयांस द्वारा भगवान ऋषभदेव को इक्षुरस आहार दान की परंपरा भी इसी भूमि से जुड़ी है।</p></section>',
+    ],
+    '/hi/gyanmati-mataji' => [
+        'title' => 'परम पूज्य गणिनी प्रमुख आर्यिका श्री १०५ ज्ञानमती माताजी',
+        'description' => 'दिगम्बर जैन परंपरा की पूजनीय आध्यात्मिक विभूति, ३५०+ जैन ग्रंथों की रचयिता एवं जम्बूद्वीप की प्रेरणास्रोत गणिनी ज्ञानमती माताजी का जीवन परिचय।',
+        'image' => $baseUrl . '/assets/images/gyanmati-mataji-campus-walk.webp',
+    ],
+    '/hi/hastinapur-yatra' => [
+        'title' => 'हस्तिनापुर यात्रा मार्गदर्शिका — दर्शन समय, आवास एवं मार्ग',
+        'description' => 'जम्बूद्वीप हस्तिनापुर दर्शन समय (प्रातः ५:३०–१२:००, सायं २:००–६:००), दिल्ली/मेरठ से मार्ग, धर्मशाला आवास एवं सात्विक भोजनालय की जानकारी।',
+        'image' => $baseUrl . '/assets/images/jambudweep-courtyard-gate.webp',
+    ],
+    '/hi/jain-dharma-seekhen' => [
+        'title' => 'जैन ज्ञान केंद्र — ब्रह्मांड विज्ञान, २४ तीर्थंकर एवं अहिंसा',
+        'description' => 'जम्बूद्वीप, सुमेरु पर्वत, २४ तीर्थंकर, अहिंसा, सम्यक् दर्शन-ज्ञान-चारित्र और जैन दर्शन पर सरल हिंदी व अंग्रेजी मार्गदर्शिकाएँ।',
+        'image' => $baseUrl . '/assets/images/jambudweep-sumeru-parvat-sky.webp',
+    ],
+];
+
+if ($meta === null && isset($hindiRoutes[$path])) {
+    $meta = $hindiRoutes[$path];
+}
+
+// Resolve English /en/... aliases cleanly to base route metadata
+if ($meta === null && str_starts_with($path, '/en/')) {
+    foreach ($bilingualPairs as $baseKey => $pair) {
+        if ($pair[0] === $path && isset($routes[$baseKey])) {
+            $meta = $routes[$baseKey];
+            break;
+        }
+    }
+}
+
+// Handle /en/heritage/{slug}, /hi/jain-virasat/{slug}, /heritage/{slug}, /temples/{slug}
+if ($meta === null && preg_match('#^/(?:en/heritage|hi/jain-virasat|heritage|temples)/([a-z0-9-]+)$#', $path, $matches)) {
     $slug = $matches[1];
     $matched = null;
     foreach ($heritageItems as $hItem) {
@@ -162,27 +262,29 @@ if ($meta === null && preg_match('#^/(?:heritage|temples)/([a-z0-9-]+)$#', $path
         $descHi = $matched['description_hi'] ?? '';
         $imgPath = $matched['image'] ?? '/assets/images/heritage/heritage-photo-pending.webp';
         $meta = [
-            'title' => "{$nameEn} — Jambudweep Hastinapur",
-            'description' => $descEn,
+            'title' => $isHindiRoute && $nameHi ? "{$nameHi} — जम्बूद्वीप हस्तिनापुर" : "{$nameEn} — Jambudweep Hastinapur",
+            'description' => $isHindiRoute && $descHi ? $descHi : $descEn,
             'image' => $baseUrl . $imgPath,
-            'h1' => $nameEn . ($nameHi ? " ({$nameHi})" : ''),
-            'body' => '<section><h2>About ' . htmlspecialchars($nameEn, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</h2><p>' . htmlspecialchars($descEn, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p><p>' . htmlspecialchars($descHi, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p><p>Location: ' . htmlspecialchars($matched['location'] ?? 'Hastinapur, Uttar Pradesh', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p></section>',
+            'h1' => $isHindiRoute && $nameHi ? $nameHi : ($nameEn . ($nameHi ? " ({$nameHi})" : '')),
+            'hreflang_en' => $baseUrl . '/en/heritage/' . $slug,
+            'hreflang_hi' => $baseUrl . '/hi/jain-virasat/' . $slug,
+            'body' => '<section><h2>' . htmlspecialchars($isHindiRoute && $nameHi ? $nameHi : $nameEn, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</h2><p>' . htmlspecialchars($descEn, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p><p>' . htmlspecialchars($descHi, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p></section>',
             'jsonld' => json_encode([
                 '@context' => 'https://schema.org',
                 '@graph' => [
                     [
                         '@type' => 'BreadcrumbList',
                         'itemListElement' => [
-                            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $baseUrl . '/'],
-                            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Hastinapur Heritage', 'item' => $baseUrl . '/jambudweep'],
-                            ['@type' => 'ListItem', 'position' => 3, 'name' => $nameEn, 'item' => $baseUrl . '/heritage/' . $slug],
+                            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $baseUrl . ($isHindiRoute ? '/hi/' : '/en/')],
+                            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Hastinapur Heritage', 'item' => $baseUrl . ($isHindiRoute ? '/hi/jambudweep' : '/en/jambudweep')],
+                            ['@type' => 'ListItem', 'position' => 3, 'name' => $isHindiRoute && $nameHi ? $nameHi : $nameEn, 'item' => $baseUrl . $path],
                         ],
                     ],
                     [
                         '@type' => 'Place',
-                        'name' => $nameEn,
-                        'alternateName' => $nameHi,
-                        'description' => $descEn,
+                        'name' => $isHindiRoute && $nameHi ? $nameHi : $nameEn,
+                        'alternateName' => $isHindiRoute ? $nameEn : $nameHi,
+                        'description' => $isHindiRoute && $descHi ? $descHi : $descEn,
                         'image' => $baseUrl . $imgPath,
                         'address' => [
                             '@type' => 'PostalAddress',
@@ -194,44 +296,18 @@ if ($meta === null && preg_match('#^/(?:heritage|temples)/([a-z0-9-]+)$#', $path
                 ],
             ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
         ];
-    } else {
-        $readable = ucwords(str_replace('-', ' ', $slug));
-        $meta = [
-            'title' => "{$readable} — Jambudweep Hastinapur",
-            'description' => "Explore {$readable} at Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur.",
-            'image' => $baseUrl . '/assets/images/heritage/heritage-photo-pending.webp',
-        ];
     }
 }
 
-// Handle /jain-library/{slug} safely with strict slug validation
-if ($meta === null && preg_match('#^/jain-library/([a-z0-9-]+)$#', $path, $matches)) {
-    $slug = $matches[1];
-    $readable = ucwords(str_replace(['jb-', '-'], ['', ' '], $slug));
-    $meta = [
-        'title' => $readable . ' — Jain Digital Knowledge Library',
-        'description' => 'Bibliographic record and edition details for ' . $readable . ' in the Jain Digital Knowledge Library of Pujya Ganini Gyanmati Mataji.',
-        'image' => $baseUrl . '/use-assets/11.jpg',
-    ];
-}
-
-// Handle /learn/{slug} safely with strict slug validation
-if ($meta === null && preg_match('#^/learn/([a-z0-9-]+)$#', $path, $matches)) {
-    $slug = $matches[1];
-    $readable = ucwords(str_replace('-', ' ', $slug));
-    $meta = [
-        'title' => $readable . ' — Jain Learning Centre | Jambudweep Hastinapur',
-        'description' => 'Bilingual educational guide on ' . $readable . ' from Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur.',
-        'image' => $baseUrl . '/use-assets/22.jpg',
-    ];
-}
-
 if ($meta === null) {
-    $meta = $routes['/'];
-    $canonical = $baseUrl . '/';
-} else {
+    $meta = $isHindiRoute ? $hindiRoutes['/hi'] : $routes['/'];
     $canonical = $baseUrl . ($path === '/' ? '/' : $path);
+} else {
+    $canonical = $baseUrl . ($path === '/' ? '/' : ($path === '/en' || $path === '/hi' ? $path . '/' : $path));
 }
+
+$pairEn = $meta['hreflang_en'] ?? ($issetPair = $bilingualPairs[$path][0] ?? null ? $baseUrl . $bilingualPairs[$path][0] : $canonical);
+$pairHi = $meta['hreflang_hi'] ?? (isset($bilingualPairs[$path][1]) ? $baseUrl . $bilingualPairs[$path][1] : $canonical);
 
 $indexFile = __DIR__ . '/index.html';
 if (!is_file($indexFile)) {
@@ -242,15 +318,21 @@ if (!is_file($indexFile)) {
 $html = file_get_contents($indexFile);
 $e = static fn (string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
+if ($isHindiRoute) {
+    $html = preg_replace('/<html\s+lang="[^"]*"/i', '<html lang="hi"', $html, 1);
+}
+
 $title = $e($meta['title']);
 $desc = $e($meta['description']);
 $canon = $e($canonical);
 $img = $e($meta['image']);
+$hrefEn = $e($pairEn);
+$hrefHi = $e($pairHi);
 
 $html = preg_replace('/<title>.*?<\/title>/s', '<title>' . $title . '</title>', $html, 1);
 $html = preg_replace('/<meta\s+name="title"\s+content="[^"]*"\s*\/?>/i', '<meta name="title" content="' . $title . '" />', $html, 1);
 $html = preg_replace('/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i', '<meta name="description" content="' . $desc . '" />', $html, 1);
-$html = preg_replace('/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i', '<link rel="canonical" href="' . $canon . '" />' . "\n    " . '<link rel="alternate" hreflang="en-IN" href="' . $canon . '" />' . "\n    " . '<link rel="alternate" hreflang="hi-IN" href="' . $canon . '" />' . "\n    " . '<link rel="alternate" hreflang="x-default" href="' . $canon . '" />', $html, 1);
+$html = preg_replace('/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i', '<link rel="canonical" href="' . $canon . '" />' . "\n    " . '<link rel="alternate" hreflang="en-IN" href="' . $hrefEn . '" />' . "\n    " . '<link rel="alternate" hreflang="hi-IN" href="' . $hrefHi . '" />' . "\n    " . '<link rel="alternate" hreflang="x-default" href="' . $hrefEn . '" />', $html, 1);
 
 if (!empty($meta['jsonld'])) {
     $html = str_replace('</head>', '<script type="application/ld+json">' . $meta['jsonld'] . '</script>' . "\n  </head>", $html);

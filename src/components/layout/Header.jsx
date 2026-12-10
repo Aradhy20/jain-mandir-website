@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { Menu, X, PhoneCall } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
+import { getLocalizedPath } from '../../utils/bilingualRoutes';
 import AnnouncementTicker from './AnnouncementTicker';
 
 const links = [
@@ -22,7 +23,10 @@ const links = [
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const { t } = useLanguage();
+  const { lang, t, localizedPath } = useLanguage();
+  const location = useLocation();
+  const enHref = getLocalizedPath(location.pathname, 'en');
+  const hiHref = getLocalizedPath(location.pathname, 'hi');
 
   return (
     <header className="fixed top-0 w-full z-50 transition-all duration-300 shadow-sm" role="banner">
@@ -30,7 +34,7 @@ export default function Header() {
       <div className="glass-morphism">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20 gap-2">
-          <Link to="/" className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0" aria-label="Shri Digambar Jain Atishaya Kshetra, Jambudweep Home">
+          <Link to={localizedPath('/')} className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0" aria-label="Shri Digambar Jain Atishaya Kshetra, Jambudweep Home">
             <img fetchPriority="high" width="48" height="48" src="/use-assets/logo.jpg" alt="Jambudweep Logo" className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 object-contain bg-white rounded shadow-md border border-primary/20" />
             <div className="flex flex-col min-w-0">
               <span className="font-serif font-bold text-base sm:text-lg text-primary-dark leading-tight whitespace-nowrap">
@@ -42,11 +46,12 @@ export default function Header() {
             </div>
           </Link>
           
-          <nav className="hidden xl:flex space-x-2.5 2xl:space-x-3.5 items-center" aria-label="Main Navigation">
+          <nav className="hidden xl:flex space-x-2.5 2xl:space-x-3 items-center" aria-label="Main Navigation">
             {links.map((item) => (
               <NavLink 
                 key={item.path} 
-                to={item.path}
+                to={localizedPath(item.path)}
+                end={item.path === '/'}
                 className={({ isActive }) => 
                   `relative text-xs font-semibold transition-all duration-300 hover:text-primary focus:outline-none group whitespace-nowrap ${isActive ? 'text-primary' : 'text-text-main'}`
                 }
@@ -60,12 +65,46 @@ export default function Header() {
               </NavLink>
             ))}
 
-            <Link to="/donations" className="bg-primary hover:bg-primary-dark text-white px-3.5 py-2 rounded-full text-xs font-medium transition flex items-center gap-1.5 shadow-lg hover:shadow-xl hover:-translate-y-0.5 duration-300 whitespace-nowrap" aria-label="Support the Mandir - Donate Now">
+            {/* URL-based Bilingual Switcher */}
+            <div className="inline-flex items-center rounded-full border border-[#C39A50]/60 bg-white/90 p-0.5 text-[11px] font-bold shrink-0" role="group" aria-label="Language switcher">
+              <Link
+                to={enHref}
+                hrefLang="en-IN"
+                className={`px-2 py-1 rounded-full transition ${lang === 'en' ? 'bg-[#70253B] text-white' : 'text-[#70253B] hover:bg-[#F5EFE4]'}`}
+              >
+                EN
+              </Link>
+              <Link
+                to={hiHref}
+                hrefLang="hi-IN"
+                className={`px-2 py-1 rounded-full transition ${lang === 'hi' ? 'bg-[#70253B] text-white' : 'text-[#70253B] hover:bg-[#F5EFE4]'}`}
+              >
+                हिंदी
+              </Link>
+            </div>
+
+            <Link to={localizedPath('/donations')} className="bg-primary hover:bg-primary-dark text-white px-3.5 py-2 rounded-full text-xs font-medium transition flex items-center gap-1.5 shadow-lg hover:shadow-xl hover:-translate-y-0.5 duration-300 whitespace-nowrap" aria-label="Support the Mandir - Donate Now">
               <PhoneCall size={13} /> {t('Donate', 'दान')}
             </Link>
           </nav>
 
           <div className="xl:hidden flex items-center gap-1.5 shrink-0">
+            <div className="inline-flex items-center rounded-full border border-[#C39A50]/60 bg-white/90 p-0.5 text-[11px] font-bold" role="group" aria-label="Mobile language switcher">
+              <Link
+                to={enHref}
+                hrefLang="en-IN"
+                className={`px-2 py-1 rounded-full ${lang === 'en' ? 'bg-[#70253B] text-white' : 'text-[#70253B]'}`}
+              >
+                EN
+              </Link>
+              <Link
+                to={hiHref}
+                hrefLang="hi-IN"
+                className={`px-2 py-1 rounded-full ${lang === 'hi' ? 'bg-[#70253B] text-white' : 'text-[#70253B]'}`}
+              >
+                हिं
+              </Link>
+            </div>
             <button 
               onClick={() => setIsOpen(!isOpen)} 
               className="text-text-main hover:text-primary transition focus:outline-none p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
@@ -91,7 +130,8 @@ export default function Header() {
               {links.map((item) => (
                 <NavLink 
                   key={item.path} 
-                  to={item.path}
+                  to={localizedPath(item.path)}
+                  end={item.path === '/'}
                   onClick={() => setIsOpen(false)}
                   className={({ isActive }) => 
                     `block px-3 py-3 rounded-md text-base font-medium ${isActive ? 'bg-primary/10 text-primary' : 'text-text-main hover:bg-gray-50'}`
@@ -101,7 +141,7 @@ export default function Header() {
                 </NavLink>
               ))}
               <Link 
-                to="/donations" 
+                to={localizedPath('/donations')} 
                 onClick={() => setIsOpen(false)}
                 className="block px-3 py-4 text-center bg-primary text-white rounded-xl font-bold mt-4"
               >

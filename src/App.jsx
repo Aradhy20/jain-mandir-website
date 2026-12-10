@@ -55,43 +55,81 @@ const PageLoader = () => (
 );
 
 function App() {
+  const publicRoutes = (
+    <>
+      <Route index element={<Home />} />
+      <Route path="about" element={<About />} />
+      <Route path="about-jambudweep" element={<About />} />
+      <Route path="jambudweep-parichay" element={<About />} />
+      <Route path="leaders" element={<Leaders />} />
+      <Route path="adhyatmik-margdarshak" element={<Leaders />} />
+      <Route path="leaders/gyanmati-mataji" element={<GyanmatiMatajiBiography />} />
+      <Route path="gyanmati-mataji" element={<GyanmatiMatajiBiography />} />
+      <Route path="gallery" element={<GalleryPage />} />
+      <Route path="events" element={<Events />} />
+      <Route path="dharmik-karyakram" element={<Events />} />
+      <Route path="jambudweep" element={<Jambudweep />} />
+      <Route path="donations" element={<Donations />} />
+      <Route path="seva-daan" element={<Donations />} />
+      <Route path="contact" element={<Contact />} />
+      <Route path="sampark" element={<Contact />} />
+      <Route path="news" element={<News />} />
+      <Route path="samachar" element={<News />} />
+
+      {/* Spiritual and Heritage Routes */}
+      <Route path="pilgrim-guide" element={<PilgrimGuide />} />
+      <Route path="plan-your-visit" element={<PilgrimGuide />} />
+      <Route path="hastinapur-yatra" element={<PilgrimGuide />} />
+      <Route path="bhajans" element={<BhajansVideos />} />
+      <Route path="videos" element={<BhajansVideos />} />
+      <Route path="history" element={<HistoricalTimelinePage />} />
+      <Route path="history-of-hastinapur" element={<HistoricalTimelinePage />} />
+      <Route path="hastinapur-ka-itihas" element={<HistoricalTimelinePage />} />
+      <Route path="virtual-tour" element={<VirtualTour />} />
+      <Route path="virtual-darshan" element={<VirtualTour />} />
+      <Route path="heritage/:slug" element={<TempleDetail />} />
+      <Route path="jain-virasat/:slug" element={<TempleDetail />} />
+      <Route path="temples/:slug" element={<TempleDetail />} />
+      <Route path="sister-sites" element={<SisterSites />} />
+      <Route path="sahayogi-tirth" element={<SisterSites />} />
+      <Route path="learn" element={<LearningCentre />} />
+      <Route path="learn-jainism" element={<LearningCentre />} />
+      <Route path="jain-dharma-seekhen" element={<LearningCentre />} />
+      <Route path="learn/:slug" element={<ArticleDetail />} />
+      <Route path="learn-jainism/:slug" element={<ArticleDetail />} />
+      <Route path="jain-dharma-seekhen/:slug" element={<ArticleDetail />} />
+      <Route path="jain-library" element={<JainLibrary />} />
+      <Route path="jain-granth-sangrah" element={<JainLibrary />} />
+      <Route path="jain-library/:slug" element={<LibraryBookDetail />} />
+      <Route path="jain-granth-sangrah/:slug" element={<LibraryBookDetail />} />
+      <Route path="privacy-policy" element={<PrivacyPolicy />} />
+      <Route path="terms" element={<TermsOfUse />} />
+    </>
+  );
+
   return (
-    <LanguageProvider>
-      <AnnouncementProvider>
-        <BrowserRouter>
-        <Suspense fallback={<PageLoader />}>
-      <Routes>
-        {/* Public Website Routes */}
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="about" element={<About />} />
-          <Route path="leaders" element={<Leaders />} />
-          <Route path="leaders/gyanmati-mataji" element={<GyanmatiMatajiBiography />} />
-          <Route path="gyanmati-mataji" element={<GyanmatiMatajiBiography />} />
-          <Route path="gallery" element={<GalleryPage />} />
-          <Route path="events" element={<Events />} />
-          <Route path="jambudweep" element={<Jambudweep />} />
-          <Route path="donations" element={<Donations />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path="news" element={<News />} />
-          
-          {/* New Spiritual and Heritage Routes */}
-          <Route path="pilgrim-guide" element={<PilgrimGuide />} />
-          <Route path="bhajans" element={<BhajansVideos />} />
-          <Route path="videos" element={<BhajansVideos />} />
-          <Route path="history" element={<HistoricalTimelinePage />} />
-          <Route path="virtual-tour" element={<VirtualTour />} />
-          <Route path="heritage/:slug" element={<TempleDetail />} />
-          <Route path="temples/:slug" element={<TempleDetail />} />
-          <Route path="sister-sites" element={<SisterSites />} />
-          <Route path="learn" element={<LearningCentre />} />
-          <Route path="learn/:slug" element={<ArticleDetail />} />
-          <Route path="jain-library" element={<JainLibrary />} />
-          <Route path="jain-library/:slug" element={<LibraryBookDetail />} />
-          <Route path="privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="terms" element={<TermsOfUse />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
+    <BrowserRouter>
+      <LanguageProvider>
+        <AnnouncementProvider>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              {/* Root Public Website Routes (Preserved) */}
+              <Route path="/" element={<Layout />}>
+                {publicRoutes}
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Route>
+
+              {/* English (/en/) Public Website Routes */}
+              <Route path="/en" element={<Layout />}>
+                {publicRoutes}
+                <Route path="*" element={<Navigate to="/en/" replace />} />
+              </Route>
+
+              {/* Hindi (/hi/) Public Website Routes */}
+              <Route path="/hi" element={<Layout />}>
+                {publicRoutes}
+                <Route path="*" element={<Navigate to="/hi/" replace />} />
+              </Route>
 
         {/* Admin Dashboard Routes */}
         <Route path="/admin/login" element={<AdminLogin />} />
@@ -120,9 +158,9 @@ function App() {
         </Route>
       </Routes>
       </Suspense>
-    </BrowserRouter>
-    </AnnouncementProvider>
+      </AnnouncementProvider>
     </LanguageProvider>
+  </BrowserRouter>
   );
 }
 
