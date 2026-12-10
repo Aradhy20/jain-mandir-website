@@ -79,6 +79,7 @@ function App() {
           <Route path="videos" element={<BhajansVideos />} />
           <Route path="history" element={<HistoricalTimelinePage />} />
           <Route path="virtual-tour" element={<VirtualTour />} />
+          <Route path="heritage/:slug" element={<TempleDetail />} />
           <Route path="temples/:slug" element={<TempleDetail />} />
           <Route path="sister-sites" element={<SisterSites />} />
           <Route path="learn" element={<LearningCentre />} />

@@ -13,11 +13,18 @@ export default function ManageLandmarks() {
     const [formData, setFormData] = useState({
         name: '',
         hindi_name: '',
+        category: 'campus',
         short_description: '',
+        short_description_hi: '',
         full_description: '',
         architectural_significance: '',
         cosmology_reference: '',
         image_url: '',
+        image_alt_en: '',
+        image_alt_hi: '',
+        image_credit: '',
+        location: 'Hastinapur, Uttar Pradesh',
+        status: 'published',
         tour_enabled: true,
         tour_zone: 'Core Mandala',
         map_x: 50,
@@ -64,11 +71,18 @@ export default function ManageLandmarks() {
         setFormData({
             name: '',
             hindi_name: '',
+            category: 'campus',
             short_description: '',
+            short_description_hi: '',
             full_description: '',
             architectural_significance: '',
             cosmology_reference: '',
             image_url: '',
+            image_alt_en: '',
+            image_alt_hi: '',
+            image_credit: '',
+            location: 'Hastinapur, Uttar Pradesh',
+            status: 'published',
             tour_enabled: true,
             tour_zone: 'Sacred Temples',
             map_x: 50,
@@ -93,11 +107,18 @@ export default function ManageLandmarks() {
         setFormData({
             name: item.name || '',
             hindi_name: item.hindi_name || '',
+            category: item.category || 'campus',
             short_description: item.short_description || '',
+            short_description_hi: item.short_description_hi || '',
             full_description: item.full_description || '',
             architectural_significance: item.architectural_significance || '',
             cosmology_reference: item.cosmology_reference || '',
             image_url: item.image_url || '',
+            image_alt_en: item.image_alt_en || '',
+            image_alt_hi: item.image_alt_hi || '',
+            image_credit: item.image_credit || '',
+            location: item.location || 'Hastinapur, Uttar Pradesh',
+            status: item.status || 'published',
             tour_enabled: item.tour_enabled !== false,
             tour_zone: item.tour_zone || 'Sacred Temples',
             map_x: item.map_x ?? 50,
@@ -352,8 +373,50 @@ export default function ManageLandmarks() {
                                         type="text"
                                         value={formData.image_url}
                                         onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-                                        placeholder="/use-assets/23.jpg"
+                                        placeholder="/assets/images/heritage/..."
                                         className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-amber-500"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-semibold text-white/70 uppercase mb-1">
+                                        Heritage Slider Category
+                                    </label>
+                                    <select
+                                        value={formData.category}
+                                        onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                                    >
+                                        <option value="campus" className="bg-[#18181b]">Category A — Jambudweep Campus</option>
+                                        <option value="hastinapur" className="bg-[#18181b]">Category B — Other Hastinapur Tirths</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label className="block text-xs font-semibold text-white/70 uppercase mb-1">
+                                        Publication Status
+                                    </label>
+                                    <select
+                                        value={formData.status}
+                                        onChange={(e) => setFormData({ ...formData, status: e.target.value })}
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                                    >
+                                        <option value="published" className="bg-[#18181b]">Published (Verified Photo)</option>
+                                        <option value="pending" className="bg-[#18181b]">Pending Photo Approval</option>
+                                        <option value="draft" className="bg-[#18181b]">Draft</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-semibold text-white/70 uppercase mb-1">
+                                        Image Credit
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={formData.image_credit}
+                                        onChange={(e) => setFormData({ ...formData, image_credit: e.target.value })}
+                                        placeholder="Shri Digambar Jain Trilok Shodh Sansthan"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
                                     />
                                 </div>
                                 <div>

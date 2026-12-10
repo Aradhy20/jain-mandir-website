@@ -126,14 +126,82 @@ if ($path === '//') {
 
 $meta = $routes[$path] ?? null;
 
-// Handle /temples/{slug}
-if ($meta === null && preg_match('#^/temples/([a-z0-9-]+)$#', $path, $matches)) {
-    $readable = ucwords(str_replace('-', ' ', $matches[1]));
-    $meta = [
-        'title' => "{$readable} — Jambudweep Hastinapur",
-        'description' => "Explore {$readable} at Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur.",
-        'image' => $baseUrl . '/assets/images/jambudweep-sumeru-parvat-sky.webp',
-    ];
+$heritageJsonFile = __DIR__ . '/heritage22Data.json';
+$heritageItems = is_file($heritageJsonFile) ? json_decode(file_get_contents($heritageJsonFile), true) : [];
+if (!is_array($heritageItems)) {
+    $heritageItems = [];
+}
+
+// On homepage, expose all 22 heritage sites in crawlable HTML
+if ($path === '/' && !empty($heritageItems)) {
+    $listHtml = '<section aria-label="Sacred Heritage of Hastinapur"><h2>Explore the Sacred Heritage of Hastinapur (22 Locations)</h2><ul>';
+    foreach ($heritageItems as $hItem) {
+        $hUrl = '/heritage/' . ($hItem['slug'] ?? '');
+        $hTitle = htmlspecialchars(($hItem['name_en'] ?? '') . ' (' . ($hItem['name_hi'] ?? '') . ')', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $hDesc = htmlspecialchars($hItem['description_en'] ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $listHtml .= '<li><a href="' . $hUrl . '">' . $hTitle . '</a> — ' . $hDesc . '</li>';
+    }
+    $listHtml .= '</ul></section>';
+    $meta['body'] = ($meta['body'] ?? '') . $listHtml;
+}
+
+// Handle /heritage/{slug} and /temples/{slug}
+if ($meta === null && preg_match('#^/(?:heritage|temples)/([a-z0-9-]+)$#', $path, $matches)) {
+    $slug = $matches[1];
+    $matched = null;
+    foreach ($heritageItems as $hItem) {
+        if (($hItem['slug'] ?? '') === $slug) {
+            $matched = $hItem;
+            break;
+        }
+    }
+    if ($matched !== null) {
+        $nameEn = $matched['name_en'];
+        $nameHi = $matched['name_hi'] ?? '';
+        $descEn = $matched['description_en'];
+        $descHi = $matched['description_hi'] ?? '';
+        $imgPath = $matched['image'] ?? '/assets/images/heritage/heritage-photo-pending.webp';
+        $meta = [
+            'title' => "{$nameEn} — Jambudweep Hastinapur",
+            'description' => $descEn,
+            'image' => $baseUrl . $imgPath,
+            'h1' => $nameEn . ($nameHi ? " ({$nameHi})" : ''),
+            'body' => '<section><h2>About ' . htmlspecialchars($nameEn, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</h2><p>' . htmlspecialchars($descEn, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p><p>' . htmlspecialchars($descHi, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p><p>Location: ' . htmlspecialchars($matched['location'] ?? 'Hastinapur, Uttar Pradesh', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p></section>',
+            'jsonld' => json_encode([
+                '@context' => 'https://schema.org',
+                '@graph' => [
+                    [
+                        '@type' => 'BreadcrumbList',
+                        'itemListElement' => [
+                            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $baseUrl . '/'],
+                            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Hastinapur Heritage', 'item' => $baseUrl . '/jambudweep'],
+                            ['@type' => 'ListItem', 'position' => 3, 'name' => $nameEn, 'item' => $baseUrl . '/heritage/' . $slug],
+                        ],
+                    ],
+                    [
+                        '@type' => 'Place',
+                        'name' => $nameEn,
+                        'alternateName' => $nameHi,
+                        'description' => $descEn,
+                        'image' => $baseUrl . $imgPath,
+                        'address' => [
+                            '@type' => 'PostalAddress',
+                            'addressLocality' => 'Hastinapur',
+                            'addressRegion' => 'Uttar Pradesh',
+                            'addressCountry' => 'IN',
+                        ],
+                    ],
+                ],
+            ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+        ];
+    } else {
+        $readable = ucwords(str_replace('-', ' ', $slug));
+        $meta = [
+            'title' => "{$readable} — Jambudweep Hastinapur",
+            'description' => "Explore {$readable} at Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur.",
+            'image' => $baseUrl . '/assets/images/heritage/heritage-photo-pending.webp',
+        ];
+    }
 }
 
 // Handle /jain-library/{slug} safely with strict slug validation
@@ -182,7 +250,11 @@ $img = $e($meta['image']);
 $html = preg_replace('/<title>.*?<\/title>/s', '<title>' . $title . '</title>', $html, 1);
 $html = preg_replace('/<meta\s+name="title"\s+content="[^"]*"\s*\/?>/i', '<meta name="title" content="' . $title . '" />', $html, 1);
 $html = preg_replace('/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i', '<meta name="description" content="' . $desc . '" />', $html, 1);
-$html = preg_replace('/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i', '<link rel="canonical" href="' . $canon . '" />', $html, 1);
+$html = preg_replace('/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i', '<link rel="canonical" href="' . $canon . '" />' . "\n    " . '<link rel="alternate" hreflang="en-IN" href="' . $canon . '" />' . "\n    " . '<link rel="alternate" hreflang="hi-IN" href="' . $canon . '" />' . "\n    " . '<link rel="alternate" hreflang="x-default" href="' . $canon . '" />', $html, 1);
+
+if (!empty($meta['jsonld'])) {
+    $html = str_replace('</head>', '<script type="application/ld+json">' . $meta['jsonld'] . '</script>' . "\n  </head>", $html);
+}
 
 $html = preg_replace('/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i', '<meta property="og:url" content="' . $canon . '" />', $html, 1);
 $html = preg_replace('/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i', '<meta property="og:title" content="' . $title . '" />', $html, 1);
