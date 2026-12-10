@@ -8,15 +8,15 @@ import { useRevealOnScroll } from '../../utils/motion';
 const fallbackAnnouncements = [
   {
     id: 1,
-    title: 'Kalpadrum Mahamandal Vidhan & Live Broadcast',
-    description: 'Join daily morning and evening Vidhan, Abhishek, and Pujya Ganini Gyanmati Mataji Sangh Pravachans live online.',
-    image_url: '/assets/images/events/kalpadrum-vidhan-dec-2026-1.webp',
+    title: 'श्री कल्पद्रुम आराधना का ऑनलाइन महानुष्ठान (Daily 3:30 PM)',
+    description: '3–27 दिसंबर 2026 • प्रतिदिन दोपहर 3:30 बजे पारस चैनल एवं भगवान ऋषभदेव ज़ूम पर। मीटिंग आईडी: 8110081008 | पासवर्ड: 1008।',
+    image_url: '/assets/images/events/kalpadrum-aradhana-online-dec-2026.webp',
     priority: 'urgent',
     category: 'Event Update',
     link_url: '/events',
-    live_url: 'https://www.youtube.com/@ganinigyanmatimataji/streams',
+    live_url: 'https://us02web.zoom.us/j/8110081008?pwd=QlEvQXdSakNuYzdiMlZpcGtxNnpVdz09',
     is_live: true,
-    link_text: 'View Schedule',
+    link_text: 'Zoom ID: 8110081008 • Pass: 1008',
   },
   {
     id: 2,
