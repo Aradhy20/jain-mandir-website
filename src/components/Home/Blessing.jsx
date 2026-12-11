@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 
 export default function Blessing() {
-  const { t } = useLanguage();
+  const { t, localizedPath } = useLanguage();
   return (
     <section className="py-24 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -28,9 +29,23 @@ export default function Blessing() {
                   'परम पूज्य गणिनीप्रमुख आर्यिका श्री ज्ञानमती माताजी के पावन मार्गदर्शन में, दिगम्बर जैन त्रिलोक शोध संस्थान आध्यात्मिक जागरण एवं हमारी पवित्र विरासत के संरक्षण का कार्य निरंतर कर रहा है।'
                 )}
               </p>
-              <div className="flex items-center gap-6">
-                <div className="w-16 h-1 bg-secondary"></div>
-                <span className="text-white font-bold tracking-widest uppercase text-sm">{t('Ganinipramukh Shri Gyanmati Mataji', 'गणिनीप्रमुख श्री ज्ञानमती माताजी')}</span>
+              <p className="text-secondary/90 text-sm sm:text-base font-serif italic mb-6 border-l-2 border-secondary/60 pl-4">
+                {t(
+                  '"Rare are the noble souls who forge a new path; walking upon it, countless seekers attain wisdom."',
+                  '"नवमार्ग बनाने वाले, होते हैं विरले प्राणी। उस पथ पर चलकर फिर तो, बन जाते कितने ज्ञानी।।'
+                )}
+              </p>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-1 bg-secondary"></div>
+                  <span className="text-white font-bold tracking-widest uppercase text-xs sm:text-sm">{t('Ganinipramukh Shri Gyanmati Mataji', 'गणिनीप्रमुख श्री ज्ञानमती माताजी')}</span>
+                </div>
+                <Link
+                  to={localizedPath('/gyanmati-mataji#prasangikta')}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-secondary text-primary-dark font-bold text-xs sm:text-sm hover:bg-white transition shadow"
+                >
+                  {t('24 Pillars of Her Works →', 'माताजी के कार्यों की प्रासंगिकता →')}
+                </Link>
               </div>
             </motion.div>
 

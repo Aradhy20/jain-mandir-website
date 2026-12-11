@@ -10,9 +10,15 @@ import {
   Video,
   Landmark,
   Sparkles,
+  ChevronDown,
 } from 'lucide-react';
 import { useDocumentMeta } from '../utils/seo';
 import { useLanguage } from '../context/LanguageContext';
+import {
+  GYANMATI_PRASANGIKTA_AUTHOR,
+  PRASANGIKTA_24_HEADLINES,
+  PRASANGIKTA_ESSAY_SECTIONS,
+} from '../data/gyanmatiPrasangikta';
 
 const BIO_TIMELINE = [
   {
@@ -92,6 +98,7 @@ const LITERARY_CATEGORIES = [
 
 export default function GyanmatiMatajiBiography() {
   const { t, lang, localizedPath } = useLanguage();
+  const [showFullEssay, setShowFullEssay] = React.useState(false);
   useDocumentMeta({
     title: t(
       'Param Pujya Ganini Pramukh Aryika Shiromani Shri 105 Gyanmati Mataji — Biography & Legacy',
@@ -390,6 +397,79 @@ export default function GyanmatiMatajiBiography() {
               <li><strong>{t('Ayodhya Tirth Development (Uttar Pradesh):', 'शाश्वत तीर्थ अयोध्या विकास (उ.प्र.):')}</strong> {t('Birthplace shrine enhancements for five Tirthankaras.', 'पाँच तीर्थंकरों की जन्मभूमि अयोध्या तीर्थ का भव्य विकास।')}</li>
               <li><strong>{t('Kailash Parvat (Prayagraj) & Sammed Shikhar Replica (Madhorajpura, Jaipur).', 'कैलाश पर्वत (प्रयागराज) एवं सम्मेद शिखर रचना (माधोराजपुरा, जयपुर)।')}</strong></li>
             </ul>
+          </div>
+        </section>
+
+        {/* 24 Pillars of Relevance — Institutional Essay by Dr. Jeevan Prakash Jain */}
+        <section id="prasangikta" className="bg-surface rounded-3xl p-6 sm:p-10 md:p-12 border border-secondary/30 shadow-sm space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-primary/10 pb-6">
+            <div className="space-y-3 max-w-3xl">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest">
+                {t('Institutional Perspective • Sansthan Archive', 'संस्थान विशेष आलेख • दिगम्बर जैन त्रिलोक शोध संस्थान')}
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-text-main leading-snug">
+                {t(GYANMATI_PRASANGIKTA_AUTHOR.titleEn, GYANMATI_PRASANGIKTA_AUTHOR.titleHi)}
+              </h2>
+              <p className="text-sm font-semibold text-primary">
+                {t(GYANMATI_PRASANGIKTA_AUTHOR.authorEn, GYANMATI_PRASANGIKTA_AUTHOR.authorHi)} —{' '}
+                <span className="text-text-muted font-normal">
+                  {t(GYANMATI_PRASANGIKTA_AUTHOR.roleEn, GYANMATI_PRASANGIKTA_AUTHOR.roleHi)}
+                </span>
+              </p>
+            </div>
+            <blockquote className="bg-white rounded-2xl p-4 sm:p-5 border-l-4 border-secondary shadow-sm text-sm italic text-primary-dark font-serif whitespace-pre-line shrink-0 max-w-md">
+              {t(GYANMATI_PRASANGIKTA_AUTHOR.coupletEn, GYANMATI_PRASANGIKTA_AUTHOR.coupletHi)}
+            </blockquote>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {PRASANGIKTA_24_HEADLINES.map((pt) => (
+              <div
+                key={pt.num}
+                className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-start gap-3"
+              >
+                <span className="w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  {pt.num}
+                </span>
+                <p className="text-xs sm:text-sm text-text-main font-medium leading-relaxed">
+                  {lang === 'hi' ? pt.hi : pt.en}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => setShowFullEssay((v) => !v)}
+              aria-expanded={showFullEssay}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition shadow-sm"
+            >
+              <span>
+                {showFullEssay
+                  ? t('Hide Full Essay (Hindi)', 'संपूर्ण आलेख बंद करें')
+                  : t('Read Full Institutional Essay (Hindi)', 'संपूर्ण आलेख पढ़ें (डॉ. जीवन प्रकाश जैन)')}
+              </span>
+              <ChevronDown size={16} className={`transition-transform ${showFullEssay ? 'rotate-180' : ''}`} />
+            </button>
+
+            {showFullEssay && (
+              <div className="mt-6 space-y-6 bg-white rounded-2xl p-6 sm:p-8 border border-gray-100">
+                {PRASANGIKTA_ESSAY_SECTIONS.map((sec) => (
+                  <div key={sec.heading} className="space-y-2.5">
+                    <h3 className="text-lg font-serif font-bold text-primary-dark">{sec.heading}</h3>
+                    {sec.paragraphs.map((p, idx) => (
+                      <p key={idx} className="text-sm sm:text-base text-text-muted leading-relaxed">
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                ))}
+                <p className="text-xs text-text-muted pt-4 border-t border-gray-100">
+                  संपर्क: {GYANMATI_PRASANGIKTA_AUTHOR.authorHi}, {GYANMATI_PRASANGIKTA_AUTHOR.roleHi} | मो.: +91-{GYANMATI_PRASANGIKTA_AUTHOR.phone}
+                </p>
+              </div>
+            )}
           </div>
         </section>
 
