@@ -23,7 +23,7 @@ const links = [
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const { lang, t, localizedPath } = useLanguage();
+  const { lang, t, localizedPath, rememberLang } = useLanguage();
   const location = useLocation();
   const enHref = getLocalizedPath(location.pathname, 'en');
   const hiHref = getLocalizedPath(location.pathname, 'hi');
@@ -70,6 +70,7 @@ export default function Header() {
               <Link
                 to={enHref}
                 hrefLang="en-IN"
+                onClick={() => rememberLang('en')}
                 className={`px-2 py-1 rounded-full transition ${lang === 'en' ? 'bg-[#70253B] text-white' : 'text-[#70253B] hover:bg-[#F5EFE4]'}`}
               >
                 EN
@@ -77,6 +78,7 @@ export default function Header() {
               <Link
                 to={hiHref}
                 hrefLang="hi-IN"
+                onClick={() => rememberLang('hi')}
                 className={`px-2 py-1 rounded-full transition ${lang === 'hi' ? 'bg-[#70253B] text-white' : 'text-[#70253B] hover:bg-[#F5EFE4]'}`}
               >
                 हिंदी
@@ -93,6 +95,7 @@ export default function Header() {
               <Link
                 to={enHref}
                 hrefLang="en-IN"
+                onClick={() => rememberLang('en')}
                 className={`px-2 py-1 rounded-full ${lang === 'en' ? 'bg-[#70253B] text-white' : 'text-[#70253B]'}`}
               >
                 EN
@@ -100,6 +103,7 @@ export default function Header() {
               <Link
                 to={hiHref}
                 hrefLang="hi-IN"
+                onClick={() => rememberLang('hi')}
                 className={`px-2 py-1 rounded-full ${lang === 'hi' ? 'bg-[#70253B] text-white' : 'text-[#70253B]'}`}
               >
                 हिं

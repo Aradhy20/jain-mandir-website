@@ -25,6 +25,26 @@ DirectorySlash Off
         Header set Pragma "no-cache"
         Header set Expires "0"
     </FilesMatch>
+
+    # Long-term immutable cache for hashed Vite JS/CSS bundles
+    <FilesMatch "\.(js|css|woff2|woff)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    # High-concurrency browser + CDN cache for photos, graphics & icons
+    <FilesMatch "\.(webp|avif|jpg|jpeg|png|gif|svg|ico)$">
+        Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=86400"
+    </FilesMatch>
+
+    # Byte-range streaming + cache headers for temple & future drone videos
+    <FilesMatch "\.(mp4|webm|mov|m4v)$">
+        Header set Accept-Ranges "bytes"
+        Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=86400"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
 </IfModule>
 
 <IfModule mod_rewrite.c>

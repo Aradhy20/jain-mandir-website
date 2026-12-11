@@ -3,41 +3,53 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Clock, Home, Utensils, ShieldCheck, HelpCircle, ChevronDown, Phone, Bus, Train, Plane } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import { useLanguage } from '../../context/LanguageContext';
 
 const fallbackFaqs = [
   {
     id: 1,
     question: 'What are the temple opening and Darshan hours?',
+    questionHi: 'मंदिर खुलने एवं दर्शन का समय क्या है?',
     answer: 'Morning Darshan is from 05:30 AM to 12:00 PM. Evening Darshan is from 02:00 PM to 06:00 PM.',
+    answerHi: 'प्रातः दर्शन का समय सुबह ५:३० से दोपहर १२:०० बजे तक तथा सायं दर्शन का समय दोपहर २:०० से शाम ६:०० बजे तक है।',
     category: 'Darshan',
   },
   {
     id: 2,
     question: 'How can I reach Jambudweep Hastinapur from Delhi or Meerut?',
+    questionHi: 'दिल्ली या मेरठ से जम्बूद्वीप हस्तिनापुर कैसे पहुँचें?',
     answer: 'Hastinapur is approximately 110 km northeast of Delhi and 37 km from Meerut City. From Delhi, one can drive via Delhi-Meerut Expressway to Meerut, then take the Mawana-Hastinapur road. Frequent state buses and private taxis operate directly between Meerut and Hastinapur.',
+    answerHi: 'हस्तिनापुर दिल्ली से लगभग ११० किमी उत्तर-पूर्व और मेरठ शहर से ३७ किमी दूर है। दिल्ली से दिल्ली-मेरठ एक्सप्रेसवे द्वारा मेरठ पहुँचकर मवाना-हस्तिनापुर मार्ग से आया जा सकता है। मेरठ से नियमित बसें एवं टैक्सियाँ उपलब्ध हैं।',
     category: 'Travel',
   },
   {
     id: 3,
     question: 'Are accommodation and Dharamshala facilities available for pilgrims?',
+    questionHi: 'क्या यात्रियों के लिए धर्मशाला एवं आवास की सुविधा उपलब्ध है?',
     answer: 'Yes, the Kshetra manages clean, well-maintained Dharamshalas and guest rooms (both AC and Non-AC) equipped with modern sanitation for visiting families, yatris, and spiritual seekers.',
+    answerHi: 'हाँ, तीर्थ क्षेत्र परिसर में परिवारों एवं श्रद्धालुओं के लिए स्वच्छ एवं सुसज्जित एसी व नॉन-एसी धर्मशाला कक्ष उपलब्ध हैं।',
     category: 'Accommodation',
   },
   {
     id: 4,
     question: 'Is pure Jain Bhojanalaya (dining facility) available on site?',
+    questionHi: 'क्या परिसर में शुद्ध जैन भोजनालय की व्यवस्था है?',
     answer: 'Yes, a consecrated, hygienic Jain Bhojanalaya operates within the premises serving pure, freshly prepared Satvik meals according to strict Jain dietary guidelines during morning and afternoon hours before sunset.',
+    answerHi: 'हाँ, परिसर में शुद्ध एवं सात्विक जैन भोजनालय संचालित है, जहाँ सूर्यास्त से पूर्व जैन मर्यादा के अनुसार ताजा शुद्ध भोजन उपलब्ध रहता है।',
     category: 'Facilities',
   },
   {
     id: 5,
     question: 'What attire and guidelines are expected from visitors?',
+    questionHi: 'तीर्थ दर्शन के लिए वेशभूषा एवं मर्यादा के क्या नियम हैं?',
     answer: 'Visitors are requested to maintain traditional decorum and modesty. Leather items, smoking, tobacco, non-vegetarian articles, and footwear are strictly prohibited inside temple precincts. Devotees are encouraged to wear clean, modest clothing suitable for a holy tirth.',
+    answerHi: 'श्रद्धालुओं से मर्यादित एवं शालीन भारतीय वेशभूषा धारण करने का अनुरोध है। मंदिर परिसर के भीतर चमड़े की वस्तुएँ, जूते-चप्पल, तंबाकू एवं मांसाहार पूर्णतः वर्जित हैं।',
     category: 'Guidelines',
   },
 ];
 
 export default function PilgrimInfo() {
+  const { t, isHindi, localizedPath } = useLanguage();
   const [faqs, setFaqs] = useState(fallbackFaqs);
   const [openFaq, setOpenFaq] = useState(null);
 
@@ -67,13 +79,16 @@ export default function PilgrimInfo() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-4">
             <MapPin size={14} className="text-secondary" />
-            <span>Yatri & Pilgrim Guidance</span>
+            <span>{t('Yatri & Pilgrim Guidance', 'यात्री एवं तीर्थ मार्गदर्शन')}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-text-main mb-6 leading-tight">
-            Plan Your Pilgrimage to Jambudweep
+            {t('Plan Your Pilgrimage to Jambudweep', 'जम्बूद्वीप तीर्थ यात्रा की योजना बनाएँ')}
           </h2>
           <p className="text-text-muted text-base sm:text-lg leading-relaxed font-light">
-            Everything you need to know for a peaceful, reverent visit to Shri Digambar Jain Atishaya Kshetra, Hastinapur.
+            {t(
+              'Everything you need to know for a peaceful, reverent visit to Shri Digambar Jain Atishaya Kshetra, Hastinapur.',
+              'श्री दिगम्बर जैन अतिशय क्षेत्र जम्बूद्वीप, हस्तिनापुर की शांतिपूर्ण एवं भक्तिमय यात्रा के लिए आवश्यक संपूर्ण जानकारी।'
+            )}
           </p>
         </div>
 
@@ -87,21 +102,21 @@ export default function PilgrimInfo() {
                 <Clock size={24} className="text-secondary" />
               </div>
               <h3 className="font-serif font-bold text-2xl text-text-main mb-4">
-                Darshan Timings
+                {t('Darshan Timings', 'दर्शन का समय')}
               </h3>
               <ul className="space-y-3.5 text-sm">
                 <li className="flex justify-between items-center p-3 rounded-xl bg-white border border-border/60">
-                  <span className="text-text-muted font-medium">Morning Darshan</span>
-                  <span className="font-bold text-text-main">05:30 AM – 12:00 PM</span>
+                  <span className="text-text-muted font-medium">{t('Morning Darshan', 'प्रातः दर्शन')}</span>
+                  <span className="font-bold text-text-main">{t('05:30 AM – 12:00 PM', 'प्रातः ५:३० – दोपहर १२:००')}</span>
                 </li>
                 <li className="flex justify-between items-center p-3 rounded-xl bg-white border border-border/60">
-                  <span className="text-text-muted font-medium">Evening Darshan</span>
-                  <span className="font-bold text-text-main">02:00 PM – 06:00 PM</span>
+                  <span className="text-text-muted font-medium">{t('Evening Darshan', 'सायं दर्शन')}</span>
+                  <span className="font-bold text-text-main">{t('02:00 PM – 06:00 PM', 'दोपहर २:०० – सायं ६:००')}</span>
                 </li>
               </ul>
             </div>
             <div className="mt-6 pt-4 border-t border-border/60 text-xs text-text-muted">
-              Timings may vary slightly during specific festival parvas.
+              {t('Timings may vary slightly during specific festival parvas.', 'विशेष पर्वों एवं महोत्सवों के समय दर्शन समय में आंशिक परिवर्तन संभव है।')}
             </div>
           </div>
 
@@ -112,26 +127,26 @@ export default function PilgrimInfo() {
                 <MapPin size={24} className="text-secondary" />
               </div>
               <h3 className="font-serif font-bold text-2xl text-text-main mb-4">
-                How to Reach
+                {t('How to Reach', 'यहाँ कैसे पहुँचें')}
               </h3>
               <ul className="space-y-3 text-xs sm:text-sm text-text-muted">
                 <li className="flex items-start gap-3">
                   <Bus size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span><strong>By Road:</strong> 110 km from Delhi via Delhi-Meerut Expressway. 37 km from Meerut via Mawana Road.</span>
+                  <span><strong>{t('By Road:', 'सड़क मार्ग:')}</strong> {t('110 km from Delhi via Delhi-Meerut Expressway. 37 km from Meerut via Mawana Road.', 'दिल्ली से दिल्ली-मेरठ एक्सप्रेसवे द्वारा ११० किमी तथा मेरठ से मवाना मार्ग द्वारा ३७ किमी।')}</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Train size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span><strong>By Train:</strong> Meerut City Railway Station (MTC) is ~40 km away, connected to major express trains nationwide.</span>
+                  <span><strong>{t('By Train:', 'रेल मार्ग:')}</strong> {t('Meerut City Railway Station (MTC) is ~40 km away, connected to major express trains nationwide.', 'निकटतम रेलवे स्टेशन मेरठ सिटी (MTC) लगभग ४० किमी दूर है।')}</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Plane size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span><strong>By Air:</strong> Indira Gandhi International Airport (DEL) in Delhi is ~130 km away with road access.</span>
+                  <span><strong>{t('By Air:', 'वायु मार्ग:')}</strong> {t('Indira Gandhi International Airport (DEL) in Delhi is ~130 km away with road access.', 'दिल्ली का इंदिरा गांधी अंतर्राष्ट्रीय हवाई अड्डा (DEL) लगभग १३० किमी दूर है।')}</span>
                 </li>
               </ul>
             </div>
             <div className="mt-6 pt-4 border-t border-border/60">
-              <Link to="/contact" className="text-xs font-bold text-primary hover:underline">
-                View Detailed Map & Driving Directions →
+              <Link to={localizedPath('/contact')} className="text-xs font-bold text-primary hover:underline">
+                {t('View Detailed Map & Driving Directions →', 'विस्तृत मानचित्र एवं दिशा-निर्देश देखें →')}
               </Link>
             </div>
           </div>
@@ -143,25 +158,25 @@ export default function PilgrimInfo() {
                 <Home size={24} className="text-secondary" />
               </div>
               <h3 className="font-serif font-bold text-2xl text-text-main mb-4">
-                Facilities & Dining
+                {t('Facilities & Dining', 'आवास एवं भोजन सुविधा')}
               </h3>
               <ul className="space-y-3 text-xs sm:text-sm text-text-muted">
                 <li className="flex items-start gap-3">
                   <Home size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span><strong>Dharamshalas:</strong> Over 200 comfortable AC and Non-AC guest rooms with modern washrooms.</span>
+                  <span><strong>{t('Dharamshalas:', 'धर्मशाला:')}</strong> {t('Over 200 comfortable AC and Non-AC guest rooms with modern washrooms.', '२०० से अधिक स्वच्छ एवं सुसज्जित एसी व नॉन-एसी यात्री कक्ष।')}</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Utensils size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span><strong>Satvik Bhojanalaya:</strong> Consecrated Jain meals prepared strictly according to Agamic tenets.</span>
+                  <span><strong>{t('Satvik Bhojanalaya:', 'सात्विक भोजनालय:')}</strong> {t('Consecrated Jain meals prepared strictly according to Agamic tenets.', 'जैन आगम मर्यादा के अनुसार निर्मित शुद्ध सात्विक भोजन।')}</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <ShieldCheck size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span><strong>Dispensary & Care:</strong> First-aid hospital, charitable dispensary, and 24x7 security on premises.</span>
+                  <span><strong>{t('Dispensary & Care:', 'चिकित्सा एवं सुरक्षा:')}</strong> {t('First-aid hospital, charitable dispensary, and 24x7 security on premises.', 'प्राथमिक चिकित्सा केंद्र, धर्मार्थ औषधालय एवं २४ घंटे सुरक्षा व्यवस्था।')}</span>
                 </li>
               </ul>
             </div>
             <div className="mt-6 pt-4 border-t border-border/60">
-              <span className="text-xs text-text-muted">Managed by Digambar Jain Trilok Shodh Sansthan.</span>
+              <span className="text-xs text-text-muted">{t('Managed by Digambar Jain Trilok Shodh Sansthan.', 'दिगम्बर जैन त्रिलोक शोध संस्थान द्वारा संचालित।')}</span>
             </div>
           </div>
 
@@ -171,7 +186,7 @@ export default function PilgrimInfo() {
         <div className="max-w-4xl mx-auto bg-surface rounded-3xl p-8 sm:p-10 border border-border shadow-sm">
           <div className="flex items-center gap-3 mb-8">
             <HelpCircle size={22} className="text-secondary" />
-            <h3 className="font-serif font-bold text-2xl text-text-main">Frequently Asked Questions</h3>
+            <h3 className="font-serif font-bold text-2xl text-text-main">{t('Frequently Asked Questions', 'अक्सर पूछे जाने वाले प्रश्न (FAQ)')}</h3>
           </div>
 
           <div className="space-y-4">
@@ -187,7 +202,7 @@ export default function PilgrimInfo() {
                     className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 font-serif font-semibold text-text-main hover:text-primary transition-colors text-base"
                     aria-expanded={isOpen}
                   >
-                    <span>{faq.question}</span>
+                    <span>{isHindi && faq.questionHi ? faq.questionHi : faq.question}</span>
                     <ChevronDown size={18} className={`text-text-muted shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   <AnimatePresence>
@@ -199,7 +214,7 @@ export default function PilgrimInfo() {
                         transition={{ duration: 0.3 }}
                         className="px-6 pb-5 pt-1 text-text-muted text-sm leading-relaxed border-t border-border/40"
                       >
-                        {faq.answer}
+                        {isHindi && faq.answerHi ? faq.answerHi : faq.answer}
                       </motion.div>
                     )}
                   </AnimatePresence>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { History, MapPin, Info } from 'lucide-react';
 import axios from 'axios';
+import { useLanguage } from '../../context/LanguageContext';
 
 const fallbackMilestones = [
   {
@@ -77,6 +78,7 @@ const fallbackMilestones = [
 ];
 
 export default function HistoricalTimeline() {
+  const { t } = useLanguage();
   const [milestones, setMilestones] = useState(fallbackMilestones);
 
   useEffect(() => {
@@ -107,13 +109,16 @@ export default function HistoricalTimeline() {
         <div className="text-center max-w-3xl mx-auto mb-20">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-4">
             <History size={14} className="text-secondary" />
-            <span>Chronicles of Faith</span>
+            <span>{t('Chronicles of Faith', 'आस्था एवं इतिहास की गाथा')}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-text-main mb-6 leading-tight">
-            Historical Milestones of Jambudweep Hastinapur
+            {t('Historical Milestones of Jambudweep Hastinapur', 'जम्बूद्वीप हस्तिनापुर के ऐतिहासिक पड़ाव')}
           </h2>
           <p className="text-text-muted text-base sm:text-lg leading-relaxed font-light">
-            The documented journey of bringing scriptural cosmography to life at Hastinapur under the visionary guidance of Ganini Pramukh Aryika Shri 105 Gyanmati Mataji.
+            {t(
+              'The documented journey of bringing scriptural cosmography to life at Hastinapur under the visionary guidance of Ganini Pramukh Aryika Shri 105 Gyanmati Mataji.',
+              'गणिनी प्रमुख आर्यिका श्री १०५ ज्ञानमती माताजी के पावन मार्गदर्शन में हस्तिनापुर में शास्त्रीय ब्रह्माण्ड रचना को साकार करने की ऐतिहासिक यात्रा।'
+            )}
           </p>
         </div>
 
@@ -203,17 +208,20 @@ export default function HistoricalTimeline() {
           <div className="md:col-span-8 space-y-3">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-secondary">
               <MapPin size={14} />
-              <span>Wider Institutional Project • Mangi-Tungi, Nashik (Maharashtra)</span>
+              <span>{t('Wider Institutional Project • Mangi-Tungi, Nashik (Maharashtra)', 'संस्थान की विशाल कीर्ति • मांगी-तुंगी, नासिक (महाराष्ट्र)')}</span>
             </div>
             <h3 className="text-2xl font-serif font-bold text-text-main">
-              2016: 108-Foot Statue of Ahimsa (Separate from Hastinapur Campus)
+              {t('2016: 108-Foot Statue of Ahimsa (Separate from Hastinapur Campus)', '२०१६: १०८ फुट उत्तुंग अहिंसा मूर्ति (मांगी-तुंगी तीर्थ, महाराष्ट्र)')}
             </h3>
             <p className="text-sm text-text-muted leading-relaxed">
-              While not located inside the Hastinapur campus, the 108-foot monolithic idol of Bhagwan Rishabhdev at Mangi-Tungi (Maharashtra) was inspired by Pujya Ganini Gyanmati Mataji and consecrated in 2016, earning a Guinness World Record as the tallest Jain idol.
+              {t(
+                'While not located inside the Hastinapur campus, the 108-foot monolithic idol of Bhagwan Rishabhdev at Mangi-Tungi (Maharashtra) was inspired by Pujya Ganini Gyanmati Mataji and consecrated in 2016, earning a Guinness World Record as the tallest Jain idol.',
+                'हस्तिनापुर परिसर से पृथक, महाराष्ट्र के मांगी-तुंगी में स्थित भगवान ऋषभदेव की १०८ फुट उत्तुंग एकाश्म प्रतिमा का निर्माण पूज्य गणिनी ज्ञानमती माताजी की प्रेरणा से हुआ, जिसे २०१६ में विश्व की सबसे ऊँची जैन प्रतिमा के रूप में गिनीज़ वर्ल्ड रिकॉर्ड प्राप्त हुआ।'
+              )}
             </p>
             <p className="text-xs text-text-muted flex items-center gap-1.5 pt-1">
               <Info size={13} className="text-primary shrink-0" />
-              <span>Timeline dates cross-checked against Encyclopedia of Jainism institutional records.</span>
+              <span>{t('Timeline dates cross-checked against Encyclopedia of Jainism institutional records.', 'यह ऐतिहासिक तिथियाँ संस्थान के प्रामाणिक अभिलेखों के अनुरूप संकलित हैं।')}</span>
             </p>
           </div>
         </div>

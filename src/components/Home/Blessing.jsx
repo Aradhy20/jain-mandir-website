@@ -1,7 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function Blessing() {
+  const { t } = useLanguage();
   return (
     <section className="py-24 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -16,16 +18,19 @@ export default function Blessing() {
               viewport={{ once: true }}
               className="order-2 lg:order-1"
             >
-              <span className="text-secondary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Divine Presence</span>
+              <span className="text-secondary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">{t('Divine Presence', 'पावन सान्निध्य')}</span>
               <h2 className="text-3xl md:text-5xl font-bold text-white mb-8 font-serif leading-tight">
-                "Spreading the Message of Peace & Ahimsa Across the World"
+                {t('"Spreading the Message of Peace & Ahimsa Across the World"', '"विश्व भर में शांति एवं अहिंसा के संदेश का प्रसार"')}
               </h2>
               <p className="text-white/80 text-lg leading-relaxed mb-10 italic">
-                Under the profound guidance of Pujya Ganinipramukh Aryika Shri Gyanmati Mataji, the Digambar Jain Trilok Shodh Sansthan continues its mission of spiritual awakening and the restoration of our sacred heritage.
+                {t(
+                  'Under the profound guidance of Pujya Ganinipramukh Aryika Shri Gyanmati Mataji, the Digambar Jain Trilok Shodh Sansthan continues its mission of spiritual awakening and the restoration of our sacred heritage.',
+                  'परम पूज्य गणिनीप्रमुख आर्यिका श्री ज्ञानमती माताजी के पावन मार्गदर्शन में, दिगम्बर जैन त्रिलोक शोध संस्थान आध्यात्मिक जागरण एवं हमारी पवित्र विरासत के संरक्षण का कार्य निरंतर कर रहा है।'
+                )}
               </p>
               <div className="flex items-center gap-6">
                 <div className="w-16 h-1 bg-secondary"></div>
-                <span className="text-white font-bold tracking-widest uppercase text-sm">Ganinipramukh Shri Gyanmati Mataji</span>
+                <span className="text-white font-bold tracking-widest uppercase text-sm">{t('Ganinipramukh Shri Gyanmati Mataji', 'गणिनीप्रमुख श्री ज्ञानमती माताजी')}</span>
               </div>
             </motion.div>
 

@@ -3,6 +3,7 @@ import { BookOpen, User, ArrowRight, ExternalLink, Sparkles, Clock, Tv } from 'l
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import YouTubeEmbed from '../common/YouTubeEmbed';
+import { useLanguage } from '../../context/LanguageContext';
 
 const fallbackPravachans = [
   {
@@ -59,6 +60,7 @@ const fallbackPravachans = [
 ];
 
 export default function PravachanSection() {
+  const { t, localizedPath } = useLanguage();
   const [pravachans, setPravachans] = useState(fallbackPravachans);
   const [channelUrl, setChannelUrl] = useState('https://youtube.com/@ganinigyanmatimataji?si=i0nWj1o3ZJ2vtIr9');
 
@@ -105,22 +107,22 @@ export default function PravachanSection() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-4">
               <BookOpen size={14} className="text-secondary" />
-              <span>Spiritual Wisdom &amp; Official Video Collection</span>
+              <span>{t('Spiritual Wisdom & Official Video Collection', 'आध्यात्मिक ज्ञान एवं आधिकारिक प्रवचन संग्रह')}</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-text-main mb-4 leading-tight">
-              Divine Wisdom of Pujya Ganini Pramukh Shri Gyanmati Mataji
+              {t('Divine Wisdom of Pujya Ganini Pramukh Shri Gyanmati Mataji', 'परम पूज्य गणिनी प्रमुख श्री ज्ञानमती माताजी की मंगल वाणी')}
             </h2>
             <p className="text-text-muted text-base sm:text-lg leading-relaxed">
-              Explore spiritual discourses, Jain philosophy and devotional teachings through selected video recordings.
+              {t('Explore spiritual discourses, Jain philosophy and devotional teachings through selected video recordings.', 'चयनित वीडियो प्रवचनों के माध्यम से आध्यात्मिक उपदेश, जैन दर्शन एवं भक्तिमय शिक्षाओं का श्रवण करें।')}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
-              to="/bhajans?collection=gyanmati"
+              to={localizedPath('/bhajans?collection=gyanmati')}
               className="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-full font-semibold text-sm shadow-lg hover:shadow-xl transition-all group"
             >
-              <span>View All Pravachans</span>
+              <span>{t('View All Pravachans', 'सभी प्रवचन देखें')}</span>
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <a
@@ -129,7 +131,7 @@ export default function PravachanSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-white hover:bg-secondary/10 text-primary-dark border border-border hover:border-secondary px-6 py-3 rounded-full font-semibold text-sm shadow-sm transition-all"
             >
-              <span>Visit YouTube Channel</span>
+              <span>{t('Visit YouTube Channel', 'यूट्यूब चैनल देखें')}</span>
               <ExternalLink size={15} className="text-secondary" />
             </a>
           </div>
@@ -153,7 +155,7 @@ export default function PravachanSection() {
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-secondary/15 text-primary-dark border border-secondary/30">
                     <Sparkles size={13} className="text-secondary" />
-                    Featured Discourse
+                    {t('Featured Discourse', 'प्रमुख मंगल प्रवचन')}
                   </span>
                   {featuredVideo.duration && (
                     <span className="text-xs text-text-muted flex items-center gap-1 font-medium">

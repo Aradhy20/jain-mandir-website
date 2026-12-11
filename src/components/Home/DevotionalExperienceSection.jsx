@@ -4,6 +4,7 @@ import { Sparkles, Music, BookOpen, Compass, Library } from 'lucide-react';
 import axios from 'axios';
 import FeaturedDevotionalVideo from './FeaturedDevotionalVideo';
 import DevotionalCategoryCard from './DevotionalCategoryCard';
+import { useLanguage } from '../../context/LanguageContext';
 
 // Verified default featured video dedicated to Pujya Ganini Pramukh Gyanmati Mataji
 const fallbackFeaturedVideo = {
@@ -72,6 +73,7 @@ const categoryPathways = [
 ];
 
 export default function DevotionalExperienceSection() {
+  const { t, isHindi, localizedPath } = useLanguage();
   const [featuredVideo, setFeaturedVideo] = useState(fallbackFeaturedVideo);
 
   useEffect(() => {
@@ -123,7 +125,7 @@ export default function DevotionalExperienceSection() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-4"
           >
             <Sparkles size={14} className="text-secondary" />
-            <span>Spiritual Experience</span>
+            <span>{t('Spiritual Experience', 'आध्यात्मिक एवं भक्ति अनुभव')}</span>
           </motion.div>
 
           <motion.h2
@@ -133,7 +135,7 @@ export default function DevotionalExperienceSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-text-main mb-4 leading-tight"
           >
-            Experience Jain Devotion
+            {t('Experience Jain Devotion', 'जैन भक्ति एवं आराधना का अनुभव करें')}
           </motion.h2>
 
           <motion.p
@@ -143,7 +145,10 @@ export default function DevotionalExperienceSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-text-muted text-base sm:text-lg leading-relaxed font-light"
           >
-            Explore devotional music, spiritual teachings, and the timeless heritage of Jain Dharma at Jambudweep, Hastinapur.
+            {t(
+              'Explore devotional music, spiritual teachings, and the timeless heritage of Jain Dharma at Jambudweep, Hastinapur.',
+              'जम्बूद्वीप, हस्तिनापुर में भक्ति संगीत, आध्यात्मिक प्रवचन एवं जैन धर्म की शाश्वत विरासत का अनुभव करें।'
+            )}
           </motion.p>
         </div>
 
@@ -157,10 +162,13 @@ export default function DevotionalExperienceSection() {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h3 className="font-serif font-bold text-xl sm:text-2xl text-text-main">
-                Spiritual Pathways & Collections
+                {t('Spiritual Pathways & Collections', 'भक्ति मार्ग एवं ज्ञान संग्रह')}
               </h3>
               <p className="text-xs sm:text-sm text-text-muted mt-1">
-                Deepen your connection with devotional literature, guided tours, and Gyanmati Mataji’s teachings
+                {t(
+                  'Deepen your connection with devotional literature, guided tours, and Gyanmati Mataji’s teachings',
+                  'भक्ति साहित्य, वर्चुअल दर्शन एवं पूज्य ज्ञानमती माताजी की शिक्षाओं से जुड़ें'
+                )}
               </p>
             </div>
           </div>
@@ -170,12 +178,12 @@ export default function DevotionalExperienceSection() {
               <DevotionalCategoryCard
                 key={card.id}
                 icon={card.icon}
-                title={card.title}
+                title={isHindi && card.titleHi ? card.titleHi : card.title}
                 titleHi={card.titleHi}
                 subtitle={card.subtitle}
                 badge={card.badge}
                 description={card.description}
-                to={card.to}
+                to={localizedPath(card.to)}
                 delay={idx * 0.1}
               />
             ))}

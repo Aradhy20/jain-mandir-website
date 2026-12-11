@@ -1,7 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function AboutSection() {
+  const { t, isHindi } = useLanguage();
   return (
     <section className="py-24 bg-surface relative overflow-hidden" id="about">
       {/* Decorative texture */}
@@ -53,27 +55,39 @@ export default function AboutSection() {
             transition={{ duration: 0.8 }}
             className="lg:w-1/2 mt-12 lg:mt-0"
           >
-            <span className="text-primary font-bold tracking-[0.2em] uppercase text-xs mb-4 block">World-Class Research Institute</span>
+            <span className="text-primary font-bold tracking-[0.2em] uppercase text-xs mb-4 block">{t('World-Class Research Institute', 'विश्व-स्तरीय शोध संस्थान')}</span>
             <h2 className="text-4xl md:text-5xl font-bold text-text-main mb-6 leading-tight font-serif">
-              A Global Hub for <span className="text-primary">Cosmographic Research</span> & Peace
+              {isHindi ? (
+                <>जैन <span className="text-primary">ब्रह्माण्ड विज्ञान एवं शांति</span> का वैश्विक केंद्र</>
+              ) : (
+                <>A Global Hub for <span className="text-primary">Cosmographic Research</span> &amp; Peace</>
+              )}
             </h2>
             <p className="text-text-muted text-lg mb-6 leading-relaxed">
-              Jambudweep is more than a temple—it is the world's premier institute for <strong className="text-primary-dark">Jain Cosmographic Research (Karananuyoga)</strong>. Spreading over 30 acres, this complex brings to life the ancient mathematical and geographical models of the universe, offering a unique bridge between spiritual wisdom and modern scientific inquiry.
+              {isHindi ? (
+                <>जम्बूद्वीप केवल एक मंदिर नहीं है—यह <strong className="text-primary-dark">जैन ब्रह्माण्ड विज्ञान (करणानुयोग)</strong> के अध्ययन का विश्व का प्रमुख संस्थान है। ३० एकड़ में फैला यह परिसर प्राचीन शास्त्रीय एवं भौगोलिक ब्रह्माण्ड मॉडल को साकार रूप देता है, जो आध्यात्मिक ज्ञान और आधुनिक वैज्ञानिक जिज्ञासा के बीच एक अद्वितीय सेतु है।</>
+              ) : (
+                <>Jambudweep is more than a temple—it is the world's premier institute for <strong className="text-primary-dark">Jain Cosmographic Research (Karananuyoga)</strong>. Spreading over 30 acres, this complex brings to life the ancient mathematical and geographical models of the universe, offering a unique bridge between spiritual wisdom and modern scientific inquiry.</>
+              )}
             </p>
             <div className="bg-primary/5 border-l-4 border-primary p-6 mb-8 rounded-r-xl shadow-sm">
-              <p className="text-primary-dark font-medium italic mb-2">"The Science of the Universe"</p>
+              <p className="text-primary-dark font-medium italic mb-2">{t('"The Science of the Universe"', '"ब्रह्माण्ड का आध्यात्मिक विज्ञान"')}</p>
               <p className="text-text-main text-sm">
-                Established under the guidance of <strong className="text-primary-dark">Ganinipramukh Gyanmati Mataji</strong>, the institute has published over 300 authoritative volumes, documenting the precise physical and spiritual structures of the middle universe (Madhyalok).
+                {isHindi ? (
+                  <>परम पूज्य <strong className="text-primary-dark">गणिनीप्रमुख श्री ज्ञानमती माताजी</strong> की पावन प्रेरणा से स्थापित इस संस्थान ने ३०० से अधिक प्रामाणिक ग्रंथों का प्रकाशन किया है, जो मध्यलोक की सटीक संरचना का वर्णन करते हैं।</>
+                ) : (
+                  <>Established under the guidance of <strong className="text-primary-dark">Ganinipramukh Gyanmati Mataji</strong>, the institute has published over 300 authoritative volumes, documenting the precise physical and spiritual structures of the middle universe (Madhyalok).</>
+                )}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-8">
               <div className="flex flex-col gap-2">
                 <span className="text-3xl font-bold text-primary">1985</span>
-                <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Inauguration of Jambudweep</span>
+                <span className="text-xs font-bold text-text-muted uppercase tracking-wider">{t('Inauguration of Jambudweep', 'जम्बूद्वीप का भव्य लोकार्पण')}</span>
               </div>
               <div className="flex flex-col gap-2">
-                <span className="text-3xl font-bold text-primary">101ft</span>
-                <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Height of Sumeru Parvat</span>
+                <span className="text-3xl font-bold text-primary">{t('101ft', '१०१ फीट')}</span>
+                <span className="text-xs font-bold text-text-muted uppercase tracking-wider">{t('Height of Sumeru Parvat', 'सुमेरु पर्वत की ऊँचाई')}</span>
               </div>
             </div>
           </motion.div>
