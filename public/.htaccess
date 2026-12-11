@@ -19,8 +19,8 @@ DirectorySlash Off
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 
-    # Never cache HTML / PHP application entrypoints
-    <FilesMatch "\.(html|php)$">
+    # Never cache SPA HTML / SEO entrypoint
+    <FilesMatch "^(index\.html|seo-meta\.php)$">
         Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
         Header set Pragma "no-cache"
         Header set Expires "0"
