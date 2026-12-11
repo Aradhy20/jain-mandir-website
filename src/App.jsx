@@ -48,6 +48,7 @@ const ManageTimeline = lazy(() => import('./admin/pages/ManageTimeline'));
 const ManageFaqs = lazy(() => import('./admin/pages/ManageFaqs'));
 const ManageUsers = lazy(() => import('./admin/pages/ManageUsers'));
 const ManageSisterSites = lazy(() => import('./admin/pages/ManageSisterSites'));
+const ManageEnquiries = lazy(() => import('./admin/pages/ManageEnquiries'));
 
 const PageLoader = () => (
   <div className="min-h-[60vh] flex items-center justify-center text-sm text-text-muted">
@@ -155,6 +156,7 @@ function App() {
           <Route path="events" element={<ManageEvents />} />
           <Route path="news" element={<ManageNews />} />
           <Route path="sister-sites" element={<ManageSisterSites />} />
+          <Route path="enquiries" element={<ManageEnquiries />} />
           <Route path="users" element={<ManageUsers />} />
         </Route>
       </Routes>

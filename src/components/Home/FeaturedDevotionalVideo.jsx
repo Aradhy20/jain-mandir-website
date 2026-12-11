@@ -3,16 +3,20 @@ import { motion } from 'framer-motion';
 import { Music, Clock, User, ArrowRight, Tv, Sparkles, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import YouTubeEmbed from '../common/YouTubeEmbed';
+import { useLanguage } from '../../context/LanguageContext';
 
 /**
  * FeaturedDevotionalVideo
  * Large presentation card for the primary featured Jain devotion on the homepage.
  */
 export default function FeaturedDevotionalVideo({ video }) {
+  const { t, isHindi } = useLanguage();
   if (!video) return null;
 
-  const displayTitle = video.title_hi || video.title;
-  const secondaryTitle = video.title_hi && video.title !== video.title_hi ? video.title : null;
+  const displayTitle = isHindi ? (video.title_hi || video.title) : (video.title || video.title_hi);
+  const secondaryTitle = video.title_hi && video.title !== video.title_hi
+    ? (isHindi ? video.title : video.title_hi)
+    : null;
   const artist = video.singer || video.performer;
   const channel = video.attribution || 'Jambudweep Hastinapur';
 
@@ -47,7 +51,7 @@ export default function FeaturedDevotionalVideo({ video }) {
 
               {video.rights_status === 'youtube_embed_permitted' && (
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
-                  Verified Video
+                  {t('Verified Video', 'सत्यापित वीडियो')}
                 </span>
               )}
             </div>
@@ -74,7 +78,7 @@ export default function FeaturedDevotionalVideo({ video }) {
                 <div className="flex items-start gap-2">
                   <User size={15} className="text-secondary mt-0.5 shrink-0" />
                   <div>
-                    <span className="text-[11px] uppercase tracking-wider text-text-muted/80 block">Singer / Artist</span>
+                    <span className="text-[11px] uppercase tracking-wider text-text-muted/80 block">{t('Singer / Artist', 'गायक / स्वर')}</span>
                     <strong className="text-text-main font-semibold">{artist}</strong>
                   </div>
                 </div>
@@ -84,7 +88,7 @@ export default function FeaturedDevotionalVideo({ video }) {
                 <div className="flex items-start gap-2">
                   <Sparkles size={15} className="text-secondary mt-0.5 shrink-0" />
                   <div>
-                    <span className="text-[11px] uppercase tracking-wider text-text-muted/80 block">Lyricist / Author</span>
+                    <span className="text-[11px] uppercase tracking-wider text-text-muted/80 block">{t('Lyricist / Author', 'गीतकार / रचनाकार')}</span>
                     <strong className="text-text-main font-semibold">{video.lyricist}</strong>
                   </div>
                 </div>
@@ -94,7 +98,7 @@ export default function FeaturedDevotionalVideo({ video }) {
                 <div className="flex items-start gap-2">
                   <Heart size={15} className="text-primary mt-0.5 shrink-0" />
                   <div>
-                    <span className="text-[11px] uppercase tracking-wider text-text-muted/80 block">Dedicated To</span>
+                    <span className="text-[11px] uppercase tracking-wider text-text-muted/80 block">{t('Dedicated To', 'समर्पित')}</span>
                     <strong className="text-text-main font-semibold">{video.dedicated_to}</strong>
                   </div>
                 </div>

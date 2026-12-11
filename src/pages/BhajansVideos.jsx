@@ -6,6 +6,7 @@ import YouTubeEmbed from '../components/common/YouTubeEmbed';
 import GyanmatiChannelSection from '../components/Bhajans/GyanmatiChannelSection';
 import BhajanAudioPlayer from '../components/Bhajans/BhajanAudioPlayer';
 import { useDocumentMeta, buildVideoListStructuredData } from '../utils/seo';
+import { useLanguage } from '../context/LanguageContext';
 
 const CATEGORIES = [
   'All',
@@ -208,10 +209,19 @@ export default function BhajansVideos() {
 
   const structuredData = useMemo(() => buildVideoListStructuredData(videos), [videos]);
 
+  const { t, lang, localizedPath } = useLanguage();
   useDocumentMeta({
-    title: 'Bhajans, Pravachan & Pujya Gyanmati Mataji Video Archive | Jambudweep Hastinapur',
-    description: 'Listen and watch authentic Jain Bhajans, Namokar Mahamantra chants, and spiritual discourses by Pujya Ganini Pramukh Shri Gyanmati Mataji from Jambudweep Hastinapur.',
-    canonicalUrl: 'https://jambudweephastinapur.com/bhajans',
+    title: t(
+      'Bhajans, Pravachan & Pujya Gyanmati Mataji Video Archive | Jambudweep Hastinapur',
+      'जैन भजन, आरती एवं पूज्य ज्ञानमती माताजी प्रवचन संग्रह | जम्बूद्वीप हस्तिनापुर'
+    ),
+    description: t(
+      'Listen and watch authentic Jain Bhajans, Namokar Mahamantra chants, and spiritual discourses by Pujya Ganini Pramukh Shri Gyanmati Mataji from Jambudweep Hastinapur.',
+      'जम्बूद्वीप हस्तिनापुर के पावन जैन भजन, णमोकार महामंत्र और परम पूज्य गणिनी प्रमुख श्री ज्ञानमती माताजी के मंगल प्रवचन सुनें व देखें।'
+    ),
+    canonicalUrl: lang === 'hi'
+      ? 'https://jambudweephastinapur.com/hi/bhajans'
+      : 'https://jambudweephastinapur.com/en/bhajans',
     structuredData,
   });
 
@@ -259,26 +269,29 @@ export default function BhajansVideos() {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-4">
             <Music size={14} className="text-secondary" />
-            <span>Sacred Audio &amp; Video Library</span>
+            <span>{t('Sacred Audio & Video Library', 'पावन भजन एवं प्रवचन संग्रह')}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-text-main mb-6 leading-tight break-words">
-            Devotional Bhajans &amp; Spiritual Pravachans
+            {t('Devotional Bhajans & Spiritual Pravachans', 'जैन भजन एवं मंगल प्रवचन')}
           </h1>
           <p className="text-text-muted text-base sm:text-lg leading-relaxed font-light mb-5">
-            Explore verified Jain Bhajans dedicated to Pujya Ganini Pramukh Shri 105 Gyanmati Mataji, compositions attributed to Aryika Chandnamati Mataji, Namokar Mahamantra chants, and spiritual discourses from Jambudweep Hastinapur.
+            {t(
+              'Explore verified Jain Bhajans dedicated to Pujya Ganini Pramukh Shri 105 Gyanmati Mataji, compositions attributed to Aryika Chandnamati Mataji, Namokar Mahamantra chants, and spiritual discourses from Jambudweep Hastinapur.',
+              'परम पूज्य गणिनी प्रमुख श्री १०५ ज्ञानमती माताजी को समर्पित पावन जैन भजन, आर्यिका श्री चंदनामती माताजी द्वारा रचित स्तुतियाँ, णमोकार मंत्र एवं मंगल प्रवचन।'
+            )}
           </p>
           <div className="flex flex-wrap justify-center gap-3 text-xs font-semibold">
-            <Link to="/leaders/gyanmati-mataji" className="px-3.5 py-1.5 rounded-full bg-white border border-border text-primary hover:border-primary transition">
-              Gyanmati Mataji Biography →
+            <Link to={localizedPath('/gyanmati-mataji')} className="px-3.5 py-1.5 rounded-full bg-white border border-border text-primary hover:border-primary transition">
+              {t('Gyanmati Mataji Biography →', 'ज्ञानमती माताजी जीवन परिचय →')}
             </Link>
-            <Link to="/jain-library" className="px-3.5 py-1.5 rounded-full bg-white border border-border text-primary hover:border-primary transition">
-              Jain Digital Library →
+            <Link to={localizedPath('/jain-library')} className="px-3.5 py-1.5 rounded-full bg-white border border-border text-primary hover:border-primary transition">
+              {t('Jain Digital Library →', 'जैन डिजिटल पुस्तकालय →')}
             </Link>
-            <Link to="/history" className="px-3.5 py-1.5 rounded-full bg-white border border-border text-primary hover:border-primary transition">
-              Jambudweep History →
+            <Link to={localizedPath('/history')} className="px-3.5 py-1.5 rounded-full bg-white border border-border text-primary hover:border-primary transition">
+              {t('Jambudweep History →', 'जम्बूद्वीप इतिहास →')}
             </Link>
-            <Link to="/virtual-tour" className="px-3.5 py-1.5 rounded-full bg-white border border-border text-primary hover:border-primary transition">
-              Virtual Tour →
+            <Link to={localizedPath('/virtual-tour')} className="px-3.5 py-1.5 rounded-full bg-white border border-border text-primary hover:border-primary transition">
+              {t('Virtual Tour →', 'वर्चुअल दर्शन →')}
             </Link>
           </div>
         </div>
@@ -351,10 +364,16 @@ export default function BhajansVideos() {
             <div className="relative w-full md:flex-1">
               <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" />
               <input
+                id="bhajans-search"
+                name="search"
                 type="text"
+                aria-label={t('Search bhajans and pravachans', 'भजन एवं प्रवचन खोजें')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search by bhajan title, Hindi title, lyricist, singer, or channel..."
+                placeholder={t(
+                  'Search by bhajan title, Hindi title, lyricist, singer, or channel...',
+                  'भजन, हिंदी शीर्षक, गायक या चैनल से खोजें...'
+                )}
                 className="w-full bg-white border border-border rounded-full pl-11 pr-4 py-3 text-sm text-text-main placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition"
               />
             </div>

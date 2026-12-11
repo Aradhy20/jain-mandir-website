@@ -30,16 +30,23 @@ export default function Contact() {
     setErrorMessage('');
     
     const formData = new FormData(e.target);
+    const visitorsRaw = formData.get('visitors_count');
     const data = {
       name: formData.get('name'),
       email: formData.get('email'),
+      phone: formData.get('phone') || undefined,
+      visitors_count: visitorsRaw ? Number(visitorsRaw) : undefined,
+      visit_date: formData.get('visit_date') || undefined,
+      visit_purpose: formData.get('visit_purpose') || undefined,
       message: formData.get('message'),
+      website: formData.get('website') || '',
     };
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/contact`, {
+      const apiBase = import.meta.env.VITE_API_URL || '/api';
+      const response = await fetch(`${apiBase}/contact`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data),
       });
 
@@ -152,38 +159,112 @@ export default function Contact() {
                   onSubmit={handleSubmit}
                   className="space-y-6"
                 >
-                  <h3 className="text-2xl font-bold text-text-main mb-8 font-serif">Send us a Message</h3>
-                  
-                  <div>
-                    <label className="block text-sm font-semibold text-text-main mb-2">Full Name</label>
-                    <input 
-                      required 
-                      name="name"
-                      type="text" 
-                      className="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/5 transition outline-none" 
-                      placeholder="Your Name"
-                    />
+                  <h3 className="text-2xl font-bold text-text-main mb-2 font-serif">{t('Pilgrim & Visitor Enquiry', 'यात्री एवं दर्शन पूछताछ')}</h3>
+                  <p className="text-xs text-text-muted mb-6">
+                    {t(
+                      'Submit your visit or stay enquiry below. Our Ashram office will contact you — this form is an enquiry request, not an automatic room confirmation.',
+                      'यात्रा या धर्मशाला आवास संबंधी पूछताछ के लिए नीचे विवरण भरें। यह केवल पूछताछ अनुरोध है; कक्ष आवंटन कार्यालय पुष्टि के बाद होता है।'
+                    )}
+                  </p>
+
+                  {/* Honeypot field for spam protection */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="contact-website">Website</label>
+                    <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="contact-name" className="block text-sm font-semibold text-text-main mb-2">{t('Full Name', 'पूरा नाम')} *</label>
+                      <input 
+                        id="contact-name"
+                        required 
+                        name="name"
+                        type="text"
+                        autoComplete="name"
+                        className="w-full px-5 py-3.5 rounded-2xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/5 transition outline-none" 
+                        placeholder={t('Your Full Name', 'आपका पूरा नाम')}
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-phone" className="block text-sm font-semibold text-text-main mb-2">{t('Mobile Number', 'मोबाइल नंबर')}</label>
+                      <input 
+                        id="contact-phone"
+                        name="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        className="w-full px-5 py-3.5 rounded-2xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/5 transition outline-none" 
+                        placeholder="+91 98XXXXXXXX"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="contact-email" className="block text-sm font-semibold text-text-main mb-2">{t('Email Address', 'ईमेल पता')} *</label>
+                      <input 
+                        id="contact-email"
+                        required 
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        className="w-full px-5 py-3.5 rounded-2xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/5 transition outline-none" 
+                        placeholder="email@example.com"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-visitors" className="block text-sm font-semibold text-text-main mb-2">{t('Number of Visitors', 'यात्रियों की संख्या')}</label>
+                      <input 
+                        id="contact-visitors"
+                        name="visitors_count"
+                        type="number"
+                        min="1"
+                        max="500"
+                        className="w-full px-5 py-3.5 rounded-2xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/5 transition outline-none" 
+                        placeholder="e.g. 4"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="contact-date" className="block text-sm font-semibold text-text-main mb-2">{t('Expected Visit Date', 'संभावित यात्रा तिथि')}</label>
+                      <input 
+                        id="contact-date"
+                        name="visit_date"
+                        type="date"
+                        min={new Date().toISOString().split('T')[0]}
+                        className="w-full px-5 py-3.5 rounded-2xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/5 transition outline-none" 
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-purpose" className="block text-sm font-semibold text-text-main mb-2">{t('Visit Purpose', 'यात्रा का उद्देश्य')}</label>
+                      <select
+                        id="contact-purpose"
+                        name="visit_purpose"
+                        className="w-full px-5 py-3.5 rounded-2xl border border-gray-200 bg-white focus:border-primary focus:ring-4 focus:ring-primary/5 transition outline-none"
+                      >
+                        <option value="General Enquiry">{t('General Enquiry', 'सामान्य पूछताछ')}</option>
+                        <option value="Darshan & Pooja">{t('Darshan & Pooja', 'दर्शन एवं पूजन')}</option>
+                        <option value="Dharamshala Stay Enquiry">{t('Dharamshala Stay Enquiry', 'धर्मशाला आवास पूछताछ')}</option>
+                        <option value="Group Yatra / School Visit">{t('Group Yatra / School Visit', 'सामूहिक यात्रा / शैक्षणिक भ्रमण')}</option>
+                        <option value="Event / Vidhan Enquiry">{t('Event / Vidhan Enquiry', 'विधान / कार्यक्रम पूछताछ')}</option>
+                      </select>
+                    </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-text-main mb-2">Email Address</label>
-                    <input 
-                      required 
-                      name="email"
-                      type="email" 
-                      className="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/5 transition outline-none" 
-                      placeholder="email@example.com"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-text-main mb-2">Message</label>
+                    <label htmlFor="contact-message" className="block text-sm font-semibold text-text-main mb-2">{t('Message', 'संदेश')} *</label>
                     <textarea 
+                      id="contact-message"
                       required 
                       rows="4" 
                       name="message"
-                      className="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/5 transition outline-none resize-none" 
-                      placeholder="How can we help you?"
+                      className="w-full px-5 py-3.5 rounded-2xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/5 transition outline-none resize-none" 
+                      placeholder={t('How can we help you?', 'कृपया अपनी यात्रा या पूछताछ का विवरण लिखें...')}
                     ></textarea>
                   </div>
 
@@ -203,7 +284,7 @@ export default function Contact() {
                     ) : (
                       <>
                         <Send size={20} />
-                        Send Message
+                        {t('Send Enquiry', 'पूछताछ भेजें')}
                       </>
                     )}
                   </button>
@@ -218,15 +299,15 @@ export default function Contact() {
                   <div className="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-8">
                     <CheckCircle size={48} />
                   </div>
-                  <h3 className="text-3xl font-bold text-text-main mb-4 font-serif">Message Sent!</h3>
+                  <h3 className="text-3xl font-bold text-text-main mb-4 font-serif">{t('Enquiry Sent!', 'पूछताछ प्राप्त हुई!')}</h3>
                   <p className="text-text-muted mb-10 leading-relaxed">
-                    Thank you for reaching out. Our team will get back to you shortly.
+                    {t('Thank you for reaching out. Our Ashram office will review your enquiry and get back to you shortly.', 'संपर्क करने के लिए धन्यवाद। संस्थान कार्यालय शीघ्र ही आपसे संपर्क करेगा।')}
                   </p>
                   <button 
                     onClick={() => setSubmitted(false)}
                     className="text-primary font-bold hover:underline"
                   >
-                    Send another message
+                    {t('Send another enquiry', 'एक और पूछताछ भेजें')}
                   </button>
                 </motion.div>
               )}

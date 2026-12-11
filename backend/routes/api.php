@@ -74,6 +74,11 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/library/books/{libraryBook}/upload-pdf', [LibraryController::class, 'uploadPdf']);
     Route::get('/library/books/{libraryBook}/preview-pdf', [LibraryController::class, 'previewPdf']);
     Route::post('/library/import-csv', [LibraryController::class, 'importCsv']);
+
+    // Visitor Enquiries CMS Routes
+    Route::get('/admin/enquiries', [ContactController::class, 'index']);
+    Route::patch('/admin/enquiries/{contactSubmission}', [ContactController::class, 'updateStatus']);
+    Route::delete('/admin/enquiries/{contactSubmission}', [ContactController::class, 'destroy']);
     // Super Admin User Management & System Control Routes
     Route::middleware('super_admin')->group(function () {
         Route::get('/admin/users', [UserManagementController::class, 'index']);

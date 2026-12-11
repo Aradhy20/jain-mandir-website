@@ -17,7 +17,8 @@ import {
     BookOpen,
     Users,
     Menu,
-    X 
+    X,
+    MessageSquare
 } from 'lucide-react';
 import client from '../api/client';
 
@@ -72,6 +73,7 @@ const AdminLayout = () => {
         { name: 'Gallery', icon: <ImageIcon size={18} />, path: '/admin/gallery' },
         { name: 'Events', icon: <Calendar size={18} />, path: '/admin/events' },
         { name: 'News', icon: <Newspaper size={18} />, path: '/admin/news' },
+        { name: 'Visitor Enquiries', icon: <MessageSquare size={18} />, path: '/admin/enquiries' },
         ...(currentUser?.is_super_admin
             ? [{ name: 'Users & Roles', icon: <Users size={18} />, path: '/admin/users' }]
             : []),

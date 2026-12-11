@@ -18,6 +18,7 @@ import SpiritualKnowledge from '../components/Home/SpiritualKnowledge';
 import CuriosityQuiz from '../components/Home/CuriosityQuiz';
 import TrustMembers from '../components/Home/TrustMembers';
 import Gallery from '../components/Home/Gallery';
+import InstagramShowcase from '../components/Home/InstagramShowcase';
 
 export default function Home() {
   useDocumentMeta({
@@ -80,6 +81,9 @@ export default function Home() {
 
       {/* 14. Original Visual Chronicles & Gallery */}
       <Gallery />
+
+      {/* 15. Official Instagram Social Connect */}
+      <InstagramShowcase />
     </>
   );
 }
