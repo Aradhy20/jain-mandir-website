@@ -354,8 +354,14 @@ if ($meta === null && preg_match('#^/(?:en/heritage|hi/jain-virasat|heritage|tem
     }
 }
 
+$isNotFound = false;
 if ($meta === null) {
-    $meta = $isHindiRoute ? $hindiRoutes['/hi'] : $routes['/'];
+    $isNotFound = true;
+    $meta = [
+        'title' => $isHindiRoute ? '४०४ — पृष्ठ उपलब्ध नहीं है | जम्बूद्वीप हस्तिनापुर' : '404 — Page Not Found | Jambudweep Hastinapur',
+        'description' => $isHindiRoute ? 'यह पृष्ठ उपलब्ध नहीं है।' : 'The requested page could not be found on Jambudweep Hastinapur.',
+        'image' => $baseUrl . '/assets/images/jambudweep-sumeru-parvat-wide.webp',
+    ];
     $canonical = $baseUrl . ($path === '/' ? '/' : $path);
 } else {
     $canonical = $baseUrl . ($path === '/' ? '/' : ($path === '/en' || $path === '/hi' ? $path . '/' : $path));
@@ -423,6 +429,9 @@ $ssrFallback = '<div id="root"><main style="max-width:960px;margin:0 auto;paddin
     . '</ul></nav></main></div>';
 $html = str_replace('<div id="root"></div>', $ssrFallback, $html);
 
+if ($isNotFound) {
+    http_response_code(404);
+}
 header('Content-Type: text/html; charset=UTF-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');

@@ -114,7 +114,7 @@ export default function SisterSites() {
   return (
     <>
 
-      <main className="min-h-screen bg-[#FAF7F2] py-16 sm:py-20">
+      <div className="min-h-screen bg-[#FAF7F2] py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-4">
@@ -199,7 +199,7 @@ export default function SisterSites() {
             ))}
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
 import ProtectedRoute from './admin/components/ProtectedRoute';
@@ -29,6 +29,7 @@ const LearningCentre = lazy(() => import('./pages/LearningCentre'));
 const ArticleDetail = lazy(() => import('./pages/ArticleDetail'));
 const TempleDetail = lazy(() => import('./pages/TempleDetail'));
 const SisterSites = lazy(() => import('./pages/SisterSites'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Admin CMS Components
 const AdminLayout = lazy(() => import('./admin/components/AdminLayout'));
@@ -116,19 +117,19 @@ function App() {
               {/* Root Public Website Routes (Preserved) */}
               <Route path="/" element={<Layout />}>
                 {publicRoutes}
-                <Route path="*" element={<Navigate to="/" replace />} />
+                <Route path="*" element={<NotFound />} />
               </Route>
 
               {/* English (/en/) Public Website Routes */}
               <Route path="/en" element={<Layout />}>
                 {publicRoutes}
-                <Route path="*" element={<Navigate to="/en/" replace />} />
+                <Route path="*" element={<NotFound />} />
               </Route>
 
               {/* Hindi (/hi/) Public Website Routes */}
               <Route path="/hi" element={<Layout />}>
                 {publicRoutes}
-                <Route path="*" element={<Navigate to="/hi/" replace />} />
+                <Route path="*" element={<NotFound />} />
               </Route>
 
         {/* Admin Dashboard Routes */}

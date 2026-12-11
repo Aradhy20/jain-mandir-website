@@ -193,32 +193,38 @@ export default function PilgrimInfo() {
             {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div 
-                  key={faq.id || idx}
-                  className="rounded-2xl border border-border/80 bg-white overflow-hidden transition-all duration-200"
-                >
-                  <button
-                    onClick={() => toggleFaq(idx)}
-                    className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 font-serif font-semibold text-text-main hover:text-primary transition-colors text-base"
-                    aria-expanded={isOpen}
-                  >
-                    <span>{isHindi && faq.questionHi ? faq.questionHi : faq.question}</span>
-                    <ChevronDown size={18} className={`text-text-muted shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-                  </button>
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="px-6 pb-5 pt-1 text-text-muted text-sm leading-relaxed border-t border-border/40"
+                    <div
+                      key={faq.id || idx}
+                      className="rounded-2xl border border-border/80 bg-white overflow-hidden transition-all duration-200"
+                    >
+                      <button
+                        onClick={() => toggleFaq(idx)}
+                        className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 font-serif font-semibold text-text-main hover:text-primary transition-colors text-base"
+                        aria-expanded={isOpen}
                       >
-                        {isHindi && faq.answerHi ? faq.answerHi : faq.answer}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+                        <span>
+                          {isHindi
+                            ? (faq.questionHi || fallbackFaqs.find((f) => f.id === faq.id || f.question === faq.question)?.questionHi || faq.question)
+                            : faq.question}
+                        </span>
+                        <ChevronDown size={18} className={`text-text-muted shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                      </button>
+                      <AnimatePresence>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.3 }}
+                            className="px-6 pb-5 pt-1 text-text-muted text-sm leading-relaxed border-t border-border/40"
+                          >
+                            {isHindi
+                              ? (faq.answerHi || fallbackFaqs.find((f) => f.id === faq.id || f.question === faq.question)?.answerHi || faq.answer)
+                              : faq.answer}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
               );
             })}
           </div>

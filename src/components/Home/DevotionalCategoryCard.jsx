@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../../context/LanguageContext';
 
 /**
  * DevotionalCategoryCard
@@ -21,6 +22,7 @@ export default function DevotionalCategoryCard({
   to,
   delay = 0,
 }) {
+  const { t } = useLanguage();
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -77,7 +79,7 @@ export default function DevotionalCategoryCard({
 
         {/* Footer Link Label */}
         <div className="pt-4 mt-5 border-t border-border/70 flex items-center text-xs font-bold text-primary group-hover:text-secondary transition-colors">
-          <span>Explore Now</span>
+          <span>{t('Explore Now', 'अभी देखें')}</span>
           <span className="ml-1 text-sm leading-none transition-transform group-hover:translate-x-1">→</span>
         </div>
       </Link>

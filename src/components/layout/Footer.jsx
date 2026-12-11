@@ -4,7 +4,7 @@ import { MapPin, Phone, Mail, Clock, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, localizedPath } = useLanguage();
   return (
     <footer className="relative bg-gradient-to-b from-[#1c1216] via-[#140c10] to-[#0a0507] text-white overflow-hidden border-t-2 border-secondary/40">
       {/* Subtle atmospheric temple backdrop */}
@@ -126,43 +126,43 @@ export default function Footer() {
             </h2>
             <ul className="space-y-3 text-sm">
               <li>
-                <Link to="/learn" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                <Link to={localizedPath('/learn')} className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
                   <span>{t('Jain Learning Centre', 'जैन ज्ञान केंद्र')}</span>
                 </Link>
               </li>
               <li>
-                <Link to="/pilgrim-guide" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                <Link to={localizedPath('/pilgrim-guide')} className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
                   <span>{t('Pilgrim & Visitor Guide', 'यात्री मार्गदर्शिका')}</span>
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                <Link to={localizedPath('/about')} className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
                   <span>{t('About Our Temple', 'संस्थान परिचय')}</span>
                 </Link>
               </li>
               <li>
-                <Link to="/virtual-tour" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                <Link to={localizedPath('/virtual-tour')} className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
                   <span>{t('Virtual Tour', 'वर्चुअल दर्शन')}</span>
                 </Link>
               </li>
               <li>
-                <Link to="/jain-library" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                <Link to={localizedPath('/jain-library')} className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
                   <span>{t('Jain Knowledge Library', 'जैन ज्ञान पुस्तकालय')}</span>
                 </Link>
               </li>
               <li>
-                <Link to="/donations" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                <Link to={localizedPath('/donations')} className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
                   <span>{t('Seva & Support', 'दान एवं सेवा')}</span>
                 </Link>
               </li>
               <li>
-                <Link to="/sister-sites" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                <Link to={localizedPath('/sister-sites')} className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
                   <span>{t('Sister Tirth Sites', 'सहयोगी तीर्थ क्षेत्र')}</span>
                 </Link>
@@ -179,7 +179,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <Link to="/contact" className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
+                <Link to={localizedPath('/contact')} className="group flex items-center text-gray-300/80 hover:text-secondary transition-colors duration-200">
                   <ChevronRight size={14} className="text-secondary/60 mr-2 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
                   <span>{t('Contact Us', 'संपर्क करें')}</span>
                 </Link>
@@ -245,12 +245,12 @@ export default function Footer() {
       <div className="border-t border-white/10 bg-black/40 py-5 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-gray-400 text-xs text-center md:text-left">
-            &copy; {new Date().getFullYear()} Shri Digambar Jain Atishaya Kshetra, Jambudweep. All Rights Reserved.
+            &copy; {new Date().getFullYear()} {t('Shri Digambar Jain Atishaya Kshetra, Jambudweep. All Rights Reserved.', 'श्री दिगम्बर जैन अतिशय क्षेत्र, जम्बूद्वीप। सर्वाधिकार सुरक्षित।')}
           </p>
           <div className="flex space-x-6 text-xs text-gray-400">
-            <Link to="/privacy-policy" className="hover:text-secondary transition-colors">Privacy Policy</Link>
+            <Link to={localizedPath('/privacy-policy')} className="hover:text-secondary transition-colors">{t('Privacy Policy', 'गोपनीयता नीति')}</Link>
             <span className="text-gray-700">•</span>
-            <Link to="/terms" className="hover:text-secondary transition-colors">Terms of Service</Link>
+            <Link to={localizedPath('/terms')} className="hover:text-secondary transition-colors">{t('Terms of Service', 'सेवा की शर्तें')}</Link>
           </div>
         </div>
       </div>
