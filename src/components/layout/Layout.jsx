@@ -7,7 +7,7 @@ export default function Layout() {
   return (
     <div className="flex flex-col min-h-screen w-full max-w-full overflow-x-hidden">
       <Header />
-      <main className="flex-grow w-full min-w-0 overflow-x-hidden pt-[118px]">
+      <main className="flex-grow w-full min-w-0 overflow-x-hidden pt-[150px]">
         <Outlet />
       </main>
       <Footer />
