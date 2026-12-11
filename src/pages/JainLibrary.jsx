@@ -7,6 +7,7 @@ import {
   Award, BookMarked, ArrowRight, RotateCcw
 } from 'lucide-react';
 import { useDocumentMeta } from '../utils/seo';
+import { useLanguage } from '../context/LanguageContext';
 import BookCoverPlaceholder from '../components/Library/BookCoverPlaceholder';
 import PdfReaderModal from '../components/Library/PdfReaderModal';
 
@@ -42,6 +43,7 @@ const FEATURED_THEMES = [
 ];
 
 export default function JainLibrary() {
+  const { t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const catalogRef = useRef(null);
 
@@ -241,14 +243,13 @@ export default function JainLibrary() {
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-white leading-tight mb-5">
-              Jain Digital Knowledge Library
+              {t('Jain Digital Knowledge Library', 'जैन डिजिटल ज्ञान पुस्तकालय')}
             </h1>
             <p className="text-white/85 text-base sm:text-lg leading-relaxed max-w-3xl font-light mb-8">
-              An authoritative digital bibliography archiving the sacred literary legacy of{' '}
-              <strong className="font-semibold text-secondary">
-                Pujya Ganini Pramukh Aryika Shiromani Shri 105 Gyanmati Mataji
-              </strong>{' '}
-              — spanning Agam commentaries, Jain Vidhans, Karananuyoga cosmology, Sanskrit grammar, and spiritual biographies.
+              {t(
+                'An authoritative digital bibliography archiving the sacred literary legacy of Pujya Ganini Pramukh Aryika Shiromani Shri 105 Gyanmati Mataji — spanning Agam commentaries, Jain Vidhans, Karananuyoga cosmology, Sanskrit grammar, and spiritual biographies.',
+                'परम पूज्य गणिनी प्रमुख आर्यिका श्री १०५ ज्ञानमती माताजी द्वारा रचित आगम टीका, जैन विधान, करणानुयोग भूगोल, संस्कृत व्याकरण एवं चरित्र साहित्य का डिजिटल ग्रंथ संग्रह।'
+              )}
             </p>
 
             {/* Transparent Multi-Source Counts Ribbon */}

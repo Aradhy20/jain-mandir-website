@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Maximize2, Share2, Download, Play, Pause } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { useDocumentMeta } from '../utils/seo';
 
 const galleryData = [
   { id: 1, src: '/use-assets/1.jpg', category: 'Temple', title: 'Jambudweep Main Entrance', desc: 'The grand entrance to the 30-acre spiritual campus of Jambudweep.' },
@@ -48,6 +50,20 @@ const galleryData = [
 const categories = ['All', 'Architecture', 'Temple', 'Events', 'Spiritual', 'Campus'];
 
 export default function GalleryPage() {
+  const { t, lang } = useLanguage();
+  useDocumentMeta({
+    title: t(
+      'Photo & Video Gallery — Jambudweep Hastinapur',
+      'पावन चित्र एवं वीडियो दीर्घा — जम्बूद्वीप हस्तिनापुर'
+    ),
+    description: t(
+      'Explore architectural photographs, campus views, and spiritual moments from Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur.',
+      'श्री दिगम्बर जैन अतिशय क्षेत्र जम्बूद्वीप हस्तिनापुर की भव्य वास्तुकला, सुमेरु पर्वत, कमल मंदिर एवं पावन अवसरों की चित्र दीर्घा।'
+    ),
+    canonicalUrl: lang === 'hi'
+      ? 'https://jambudweephastinapur.com/hi/gallery'
+      : 'https://jambudweephastinapur.com/en/gallery',
+  });
   const [filter, setFilter] = useState('All');
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [isSlideshowActive, setIsSlideshowActive] = useState(false);
@@ -96,14 +112,14 @@ export default function GalleryPage() {
             animate={{ opacity: 1, y: 0 }}
             className="text-primary font-bold tracking-[0.4em] uppercase text-xs mb-4 block"
           >
-            Visual Chronicles
+            {t('Visual Chronicles', 'पावन दृश्य संग्रह')}
           </motion.span>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-5xl md:text-7xl font-bold text-primary-dark mb-8 font-serif"
           >
-            Divine <span className="italic text-text-main">Gallery</span>
+            {t('Divine ', 'पावन ')}<span className="italic text-text-main">{t('Gallery', 'चित्र दीर्घा')}</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0 }}
@@ -111,7 +127,10 @@ export default function GalleryPage() {
             transition={{ delay: 0.2 }}
             className="text-xl text-text-muted max-w-2xl mx-auto leading-relaxed"
           >
-            Explore the spiritual serenity and architectural grandeur of Jambudweep Hastinapur through our curated collection.
+            {t(
+              'Explore the spiritual serenity and architectural grandeur of Jambudweep Hastinapur through our curated collection.',
+              'जम्बूद्वीप हस्तिनापुर की आध्यात्मिक शांति और भव्य वास्तुकला के पावन चित्रों का अवलोकन करें।'
+            )}
           </motion.p>
         </div>
 

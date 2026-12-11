@@ -229,6 +229,61 @@ $hindiRoutes = [
         'description' => 'जम्बूद्वीप, सुमेरु पर्वत, २४ तीर्थंकर, अहिंसा, सम्यक् दर्शन-ज्ञान-चारित्र और जैन दर्शन पर सरल हिंदी व अंग्रेजी मार्गदर्शिकाएँ।',
         'image' => $baseUrl . '/assets/images/jambudweep-sumeru-parvat-sky.webp',
     ],
+    '/hi/adhyatmik-margdarshak' => [
+        'title' => 'जम्बूद्वीप के आध्यात्मिक मार्गदर्शक एवं संस्थान नेतृत्व',
+        'description' => 'परम पूज्य गणिनी प्रमुख आर्यिका श्री १०५ ज्ञानमती माताजी, आर्यिका चन्दनामती माताजी, पीठाधीश स्वस्तिश्री रवीन्द्रकीर्ति स्वामीजी एवं संस्थान परिचय।',
+        'image' => $baseUrl . '/assets/images/gyanmati-mataji-scripture-wide.webp',
+    ],
+    '/hi/jambudweep' => [
+        'title' => 'जम्बूद्वीप परिसर एवं पावन जैन रचनाएँ — हस्तिनापुर',
+        'description' => 'जम्बूद्वीप जैन ब्रह्मांड विज्ञान की २५० फुट रचना, १०१ फुट सुमेरु पर्वत, कमल मंदिर, तेरहद्वीप जिनालय एवं पावन हस्तिनापुर दर्शन।',
+        'image' => $baseUrl . '/assets/images/jambudweep-sumeru-parvat-wide.webp',
+    ],
+    '/hi/virtual-darshan' => [
+        'title' => 'वर्चुअल दर्शन — जम्बूद्वीप हस्तिनापुर ऑनलाइन भ्रमण',
+        'description' => 'सुमेरु पर्वत, कमल मंदिर, ध्यान मंदिर, नौका विहार और जम्बूद्वीप परिसर का ऑनलाइन ३६०° वर्चुअल दर्शन करें।',
+        'image' => $baseUrl . '/assets/images/terahdweep-jinalaya-facade.webp',
+    ],
+    '/hi/jain-granth-sangrah' => [
+        'title' => 'जैन डिजिटल ज्ञान पुस्तकालय — गणिनी ज्ञानमती माताजी साहित्य',
+        'description' => 'परम पूज्य गणिनी प्रमुख श्री १०५ ज्ञानमती माताजी द्वारा रचित ३५०+ ग्रंथों, आगम टीका और जैन विधान साहित्य की खोज करें।',
+        'image' => $baseUrl . '/assets/images/press-500-granth-digitization.webp',
+    ],
+    '/hi/bhajans' => [
+        'title' => 'जैन भजन एवं प्रवचन — जम्बूद्वीप हस्तिनापुर',
+        'description' => 'जैन भजन ऑडियो (डाउनलोड सहित), आरती, णमोकार महामंत्र और पूज्य गणिनी ज्ञानमती माताजी के पावन प्रवचन सुनें।',
+        'image' => $baseUrl . '/assets/images/terahdweep-jinalaya-interior.webp',
+    ],
+    '/hi/dharmik-karyakram' => [
+        'title' => 'धार्मिक कार्यक्रम एवं महोत्सव — जम्बूद्वीप हस्तिनापुर',
+        'description' => 'पंचकल्याणक प्रतिष्ठा, कल्पद्रुम महामंडल विधान, जैन पर्व एवं जम्बूद्वीप हस्तिनापुर के आगामी धार्मिक कार्यक्रम देखें।',
+        'image' => $baseUrl . '/assets/images/jambudweep-sumeru-parvat-sky.webp',
+    ],
+    '/hi/gallery' => [
+        'title' => 'पावन चित्र एवं वीडियो दीर्घा — जम्बूद्वीप हस्तिनापुर',
+        'description' => 'जम्बूद्वीप हस्तिनापुर के सुमेरु पर्वत, कमल मंदिर, तेरहद्वीप जिनालय और धार्मिक आयोजनों के पावन चित्र देखें।',
+        'image' => $baseUrl . '/assets/images/terahdweep-jinalaya-interior.webp',
+    ],
+    '/hi/sahayogi-tirth' => [
+        'title' => 'सहयोगी पावन तीर्थ क्षेत्र — जम्बूद्वीप हस्तिनापुर',
+        'description' => 'गणिनी प्रमुख श्री १०५ ज्ञानमती माताजी की मंगल प्रेरणा से देशभर में विकसित अयोध्या, काकंदी, मांगी-तुंगी आदि पावन जैन तीर्थ।',
+        'image' => $baseUrl . '/assets/images/terahdweep-jinalaya-facade.webp',
+    ],
+    '/hi/sampark' => [
+        'title' => 'संपर्क करें — श्री दिगम्बर जैन अतिशय क्षेत्र जम्बूद्वीप, हस्तिनापुर',
+        'description' => 'जम्बूद्वीप आश्रम कार्यालय (+91-9520554138, jambudweeptirth@gmail.com) से संपर्क करें एवं गूगल मैप्स मार्ग देखें।',
+        'image' => $baseUrl . '/assets/images/jambudweep-courtyard-gate.webp',
+    ],
+    '/hi/samachar' => [
+        'title' => 'समाचार एवं प्रेस अभिलेखागार — जम्बूद्वीप हस्तिनापुर',
+        'description' => 'जम्बूद्वीप हस्तिनापुर से जुड़े नवीनतम समाचार, आश्रम सूचनाएं एवं ऐतिहासिक प्रेस अभिलेख पढ़ें।',
+        'image' => $baseUrl . '/assets/images/press-500-granth-digitization.webp',
+    ],
+    '/hi/seva-daan' => [
+        'title' => 'दान एवं सेवा — जम्बूद्वीप हस्तिनापुर',
+        'description' => 'दिगम्बर जैन त्रिलोक शोध संस्थान, वीर ज्ञानोदय ग्रंथमाला एवं सम्यक्ज्ञान के अधिकृत बैंक खाते व भीम यूपीआई विवरण।',
+        'image' => $baseUrl . '/assets/images/donations/trilok-shodh-sansthan-upi-qr.webp',
+    ],
 ];
 
 if ($meta === null && isset($hindiRoutes[$path])) {

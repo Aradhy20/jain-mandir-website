@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { CalendarDays, Archive, Newspaper } from 'lucide-react';
 import axios from 'axios';
 import { useDocumentMeta } from '../utils/seo';
+import { useLanguage } from '../context/LanguageContext';
 
 const archivedNewsItems = [
   {
@@ -53,12 +54,21 @@ const pressArchiveItems = [
 ];
 
 export default function News() {
+  const { t, lang } = useLanguage();
   const [cmsNews, setCmsNews] = useState([]);
 
   useDocumentMeta({
-    title: 'Institutional News & Archive — Jambudweep Hastinapur',
-    description: 'Read institutional news, Ashram updates, and archived articles on Jain philosophy from Jambudweep Hastinapur.',
-    canonicalUrl: 'https://jambudweephastinapur.com/news',
+    title: t(
+      'Institutional News & Archive — Jambudweep Hastinapur',
+      'समाचार एवं प्रेस अभिलेखागार — जम्बूद्वीप हस्तिनापुर'
+    ),
+    description: t(
+      'Read institutional news, Ashram updates, and archived articles on Jain philosophy from Jambudweep Hastinapur.',
+      'जम्बूद्वीप हस्तिनापुर से जुड़े नवीनतम समाचार, आश्रम सूचनाएं एवं ऐतिहासिक प्रेस अभिलेख पढ़ें।'
+    ),
+    canonicalUrl: lang === 'hi'
+      ? 'https://jambudweephastinapur.com/hi/samachar'
+      : 'https://jambudweephastinapur.com/en/news',
   });
 
   useEffect(() => {
@@ -92,19 +102,19 @@ export default function News() {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-4">
             <Archive size={14} />
-            <span>{cmsNews.length > 0 ? 'Ashram Updates' : 'News & Articles Archive'}</span>
+            <span>{cmsNews.length > 0 ? t('Ashram Updates', 'आश्रम समाचार') : t('News & Articles Archive', 'समाचार एवं लेख संग्रह')}</span>
           </div>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-3xl md:text-5xl font-bold text-primary-dark mb-6 font-serif"
           >
-            News &amp; Articles {cmsNews.length === 0 && 'Archive'}
+            {t('News & Articles', 'समाचार एवं लेख')} {cmsNews.length === 0 && t('Archive', 'अभिलेखागार')}
           </motion.h1>
           <p className="text-xl text-text-muted max-w-2xl mx-auto">
             {cmsNews.length > 0
-              ? 'Institutional updates and articles on Jain philosophy from Jambudweep Hastinapur.'
-              : 'Archived articles and institutional highlights from early 2026 on Jain philosophy and Jambudweep.'}
+              ? t('Institutional updates and articles on Jain philosophy from Jambudweep Hastinapur.', 'जम्बूद्वीप हस्तिनापुर से संस्थान समाचार एवं जैन दर्शन पर लेख।')
+              : t('Archived articles and institutional highlights from early 2026 on Jain philosophy and Jambudweep.', 'जैन दर्शन एवं जम्बूद्वीप हस्तिनापुर से संबंधित संकलित लेख व समाचार।')}
           </p>
         </div>
 
