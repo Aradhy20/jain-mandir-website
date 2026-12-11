@@ -26,25 +26,29 @@ export function getLangFromPath(pathname = '/') {
 }
 
 export function getLocalizedPath(pathname = '/', targetLang = 'en') {
-  const clean = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  const str = String(pathname || '/');
+  const qIndex = str.search(/[?#]/);
+  const rawPath = qIndex >= 0 ? str.slice(0, qIndex) : str;
+  const suffix = qIndex >= 0 ? str.slice(qIndex) : '';
+  const clean = rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '');
 
   // Dynamic prefixes
   const heritageMatch = clean.match(/^\/(?:en\/heritage|hi\/jain-virasat|heritage|temples)\/([^/]+)$/);
   if (heritageMatch) {
     const slug = heritageMatch[1];
-    return targetLang === 'hi' ? `/hi/jain-virasat/${slug}` : `/en/heritage/${slug}`;
+    return (targetLang === 'hi' ? `/hi/jain-virasat/${slug}` : `/en/heritage/${slug}`) + suffix;
   }
 
   const learnMatch = clean.match(/^\/(?:en\/learn-jainism|hi\/jain-dharma-seekhen|learn)\/([^/]+)$/);
   if (learnMatch) {
     const slug = learnMatch[1];
-    return targetLang === 'hi' ? `/hi/jain-dharma-seekhen/${slug}` : `/en/learn-jainism/${slug}`;
+    return (targetLang === 'hi' ? `/hi/jain-dharma-seekhen/${slug}` : `/en/learn-jainism/${slug}`) + suffix;
   }
 
   const libMatch = clean.match(/^\/(?:en\/jain-library|hi\/jain-granth-sangrah|jain-library)\/([^/]+)$/);
   if (libMatch) {
     const slug = libMatch[1];
-    return targetLang === 'hi' ? `/hi/jain-granth-sangrah/${slug}` : `/en/jain-library/${slug}`;
+    return (targetLang === 'hi' ? `/hi/jain-granth-sangrah/${slug}` : `/en/jain-library/${slug}`) + suffix;
   }
 
   const match = BILINGUAL_ROUTE_PAIRS.find((pair) => {
@@ -54,8 +58,8 @@ export function getLocalizedPath(pathname = '/', targetLang = 'en') {
   });
 
   if (match) {
-    return targetLang === 'hi' ? match.hi : match.en;
+    return (targetLang === 'hi' ? match.hi : match.en) + suffix;
   }
 
-  return targetLang === 'hi' ? '/hi/' : '/en/';
+  return (targetLang === 'hi' ? '/hi/' : '/en/') + suffix;
 }

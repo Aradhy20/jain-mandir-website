@@ -290,7 +290,10 @@ if ($meta === null && isset($hindiRoutes[$path])) {
     $meta = $hindiRoutes[$path];
 }
 
-// Resolve English /en/... aliases cleanly to base route metadata
+// Resolve English /en and /en/... aliases cleanly to base route metadata
+if ($meta === null && $path === '/en') {
+    $meta = $routes['/'];
+}
 if ($meta === null && str_starts_with($path, '/en/')) {
     foreach ($bilingualPairs as $baseKey => $pair) {
         if ($pair[0] === $path && isset($routes[$baseKey])) {

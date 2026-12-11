@@ -67,7 +67,7 @@ export default function TempleDetail() {
   const titlePrimary = lang === 'hi' && item.name_hi ? item.name_hi : item.name_en;
 
   return (
-    <main className="min-h-screen bg-[#F5EFE4] py-12 sm:py-16">
+    <div className="min-h-screen bg-[#F5EFE4] py-12 sm:py-16">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#5C534A] mb-6 flex-wrap">
@@ -206,6 +206,6 @@ export default function TempleDetail() {
           )}
         </div>
       </div>
-    </main>
+    </div>
   );
 }
