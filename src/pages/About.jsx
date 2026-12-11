@@ -2,13 +2,24 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, Book, Globe, Heart, ShieldCheck, Zap } from 'lucide-react';
 import { useDocumentMeta } from '../utils/seo';
+import { useLanguage } from '../context/LanguageContext';
+import { Link } from 'react-router-dom';
 
 
 export default function About() {
+  const { t, lang, localizedPath } = useLanguage();
   useDocumentMeta({
-    title: 'About Jambudweep Hastinapur — History, Mission & Sansthan',
-    description: 'Learn about Shri Digambar Jain Atishaya Kshetra Jambudweep, Digambar Jain Trilok Shodh Sansthan, and the vision of Pujya Ganini Gyanmati Mataji.',
-    canonicalUrl: 'https://jambudweephastinapur.com/about',
+    title: t(
+      'About Jambudweep Hastinapur — History, Mission & Sansthan',
+      'जम्बूद्वीप हस्तिनापुर परिचय — इतिहास, उद्देश्य एवं संस्थान'
+    ),
+    description: t(
+      'Learn about Shri Digambar Jain Atishaya Kshetra Jambudweep, Digambar Jain Trilok Shodh Sansthan, and the vision of Pujya Ganini Gyanmati Mataji.',
+      'श्री दिगम्बर जैन अतिशय क्षेत्र जम्बूद्वीप हस्तिनापुर, दिगम्बर जैन त्रिलोक शोध संस्थान और पूज्य गणिनी ज्ञानमती माताजी की पावन प्रेरणा का परिचय।'
+    ),
+    canonicalUrl: lang === 'hi'
+      ? 'https://jambudweephastinapur.com/hi/jambudweep-parichay'
+      : 'https://jambudweephastinapur.com/en/about-jambudweep',
     ogImage: 'https://jambudweephastinapur.com/use-assets/18.jpg',
   });
 
@@ -33,16 +44,27 @@ export default function About() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Shri Digambar Jain Atishaya Kshetra, Jambudweep</span>
+              <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">
+                {t('Shri Digambar Jain Atishaya Kshetra, Jambudweep', 'श्री दिगम्बर जैन अतिशय क्षेत्र, जम्बूद्वीप')}
+              </span>
               <h1 className="text-4xl md:text-7xl font-bold text-text-main mb-8 font-serif leading-tight">
-                Where Ancient <span className="text-primary">Wisdom</span> Meets Science
+                {t('Where Ancient ', 'प्राचीन ज्ञान और ')}
+                <span className="text-primary">{t('Wisdom', 'ब्रह्मांड विज्ञान')}</span>
+                {t(' Meets Science', ' का संगम')}
               </h1>
               <p className="text-xl text-text-muted leading-relaxed mb-10">
-                Jambudweep Hastinapur is not just a temple; it is a global center for <strong className="text-primary-dark">Jain Cosmographic Research</strong> and spiritual awakening, envisioned by the greatest Jain saint of our time.
+                {t(
+                  'Jambudweep Hastinapur is a sacred center for Jain Cosmographic Research and spiritual awakening, envisioned by Pujya Ganini Pramukh Shri 105 Gyanmati Mataji.',
+                  'जम्बूद्वीप हस्तिनापुर जैन धर्म की आध्यात्मिक विरासत, धार्मिक ज्ञान और ब्रह्मांड विज्ञान के शोध का एक प्रमुख केंद्र है, जिसकी प्रेरणा परम पूज्य गणिनी प्रमुख श्री १०५ ज्ञानमती माताजी से प्राप्त हुई।'
+                )}
               </p>
-              <div className="flex gap-4">
-                <button className="bg-primary text-white px-8 py-4 rounded-full font-bold shadow-xl hover:bg-primary-dark transition">Explore History</button>
-                <button className="bg-white text-text-main border border-gray-200 px-8 py-4 rounded-full font-bold hover:bg-gray-50 transition">Watch Documentary</button>
+              <div className="flex flex-wrap gap-4">
+                <Link to={localizedPath('/history')} className="bg-primary text-white px-8 py-4 rounded-full font-bold shadow-xl hover:bg-primary-dark transition">
+                  {t('Explore History', 'इतिहास जानें')}
+                </Link>
+                <Link to={localizedPath('/virtual-tour')} className="bg-white text-text-main border border-gray-200 px-8 py-4 rounded-full font-bold hover:bg-gray-50 transition">
+                  {t('Virtual Tour', 'वर्चुअल दर्शन')}
+                </Link>
               </div>
             </motion.div>
             
@@ -76,19 +98,32 @@ export default function About() {
               viewport={{ once: true }}
               className="p-8 md:p-16"
             >
-              <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Ancient Legacy</span>
+              <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">
+                {t('Ancient Legacy', 'प्राचीन पावन परंपरा')}
+              </span>
               <h2 className="text-4xl md:text-5xl font-bold text-text-main mb-8 font-serif leading-tight">
-                Hastinapur: The <span className="text-primary">Eternal</span> Tirth
+                {t('Hastinapur: The ', 'हस्तिनापुर: ')}
+                <span className="text-primary">{t('Eternal', 'शाश्वत')}</span>
+                {t(' Tirth', ' जैन तीर्थ')}
               </h2>
               <div className="space-y-6 text-lg text-text-muted leading-relaxed">
                 <p>
-                  Hastinapur is one of the most sacred pilgrimage sites in the world, renowned as the <strong>Kalyanak Bhumi</strong> of the 16th, 17th, and 18th Tirthankaras—<strong>Lord Shantinatha</strong>, <strong>Lord Kunthunatha</strong>, and <strong>Lord Aranatha</strong>. 
+                  {t(
+                    'Hastinapur is one of the most sacred pilgrimage sites in the world, renowned as the Kalyanak Bhumi of the 16th, 17th, and 18th Tirthankaras—Lord Shantinatha, Lord Kunthunatha, and Lord Aranatha.',
+                    'हस्तिनापुर जैन धर्म की धार्मिक एवं आध्यात्मिक परंपरा में विशेष स्थान रखता है। इसे सोलहवें तीर्थंकर भगवान शांतिनाथ, सत्रहवें तीर्थंकर भगवान कुंथुनाथ तथा अठारहवें तीर्थंकर भगवान अरनाथ की जन्मभूमि के रूप में श्रद्धापूर्वक माना जाता है।'
+                  )}
                 </p>
                 <p>
-                  Each of these divine souls celebrated four major Kalyanaks (Garbha, Janma, Tap, and Gyan) on this holy land. It is also the site of <strong>Lord Rishabhdev's</strong> first Ahar (food intake) after his year-long fast, broken with sugarcane juice offered by King Shreyans.
+                  {t(
+                    "Each of these divine souls celebrated four major Kalyanaks (Garbha, Janma, Tap, and Gyan) on this holy land. It is also the site of Lord Rishabhdev's first Ahar, offered with sugarcane juice by King Shreyans.",
+                    'यह पवित्र भूमि भगवान ऋषभदेव की प्रथम आहार परंपरा से भी जुड़ी हुई है। जैन परंपरा के अनुसार, अक्षय तृतीया के पावन अवसर पर राजा श्रेयांस द्वारा भगवान ऋषभदेव को गन्ने के रस (इक्षुरस) का आहार दिया गया था।'
+                  )}
                 </p>
                 <p>
-                  Historically the capital of the Kuru dynasty and the heart of <strong>Bharatvarsh</strong>, Hastinapur bridges the gap between ancient royal grandeur and eternal spiritual peace.
+                  {t(
+                    'Historically the capital of the Kuru dynasty and the heart of Bharatvarsh, Hastinapur bridges ancient heritage and eternal spiritual peace.',
+                    'आज भी हस्तिनापुर जैन मंदिरों, आध्यात्मिक विरासत, जैन दर्शन और धार्मिक परंपराओं को जानने तथा अनुभव करने वाले श्रद्धालुओं एवं पर्यटकों का स्वागत करता है।'
+                  )}
                 </p>
               </div>
             </motion.div>

@@ -19,6 +19,7 @@ import {
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useDocumentMeta } from '../utils/seo';
+import { useLanguage } from '../context/LanguageContext';
 
 const fallbackFaqs = [
   {
@@ -60,10 +61,19 @@ const fallbackFaqs = [
 ];
 
 export default function PilgrimGuide() {
+  const { t, lang, localizedPath } = useLanguage();
   useDocumentMeta({
-    title: 'Pilgrim & Visitor Guide — Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur',
-    description: 'Comprehensive visitor guide for pilgrims to Jambudweep Hastinapur: temple Darshan timings, how to reach from Delhi/Meerut, Dharamshala accommodation, pure Jain Bhojanalaya rules, and visitor FAQs.',
-    canonicalUrl: 'https://jambudweephastinapur.com/pilgrim-guide',
+    title: t(
+      'Pilgrim & Visitor Guide — Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur',
+      'हस्तिनापुर यात्रा मार्गदर्शिका — दर्शन समय, आवास एवं मार्ग'
+    ),
+    description: t(
+      'Comprehensive visitor guide for pilgrims to Jambudweep Hastinapur: temple Darshan timings, how to reach from Delhi/Meerut, Dharamshala accommodation, pure Jain Bhojanalaya rules, and visitor FAQs.',
+      'जम्बूद्वीप हस्तिनापुर की यात्रा मार्गदर्शिका: दर्शन समय, दिल्ली/मेरठ से मार्ग, धर्मशाला आवास, सात्विक जैन भोजनालय एवं सामान्य प्रश्न।'
+    ),
+    canonicalUrl: lang === 'hi'
+      ? 'https://jambudweephastinapur.com/hi/hastinapur-yatra'
+      : 'https://jambudweephastinapur.com/en/plan-your-visit',
     ogImage: 'https://jambudweephastinapur.com/use-assets/11.jpg',
     structuredData: {
       '@context': 'https://schema.org',
@@ -145,22 +155,28 @@ export default function PilgrimGuide() {
 
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="text-xs text-text-muted flex items-center gap-2">
-          <Link to="/" className="hover:text-primary">Home</Link>
+          <Link to={localizedPath('/')} className="hover:text-primary">{t('Home', 'मुख्य पृष्ठ')}</Link>
           <span>/</span>
-          <span className="text-primary font-semibold">Pilgrim Guide</span>
+          <span className="text-primary font-semibold">{t('Pilgrim Guide', 'यात्री मार्गदर्शिका')}</span>
         </nav>
 
         {/* Hero Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase">
             <Compass size={14} className="text-secondary" />
-            <span>Official Yatri & Pilgrim Guide</span>
+            <span>{t('Official Yatri & Pilgrim Guide', 'आधिकारिक यात्री एवं तीर्थ मार्गदर्शिका')}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-text-main leading-tight">
-            Pilgrim’s Complete Guide to Jambudweep Hastinapur
+            {t(
+              'Pilgrim’s Complete Guide to Jambudweep Hastinapur',
+              'जम्बूद्वीप हस्तिनापुर की संपूर्ण यात्रा मार्गदर्शिका'
+            )}
           </h1>
           <p className="text-text-muted text-base sm:text-lg leading-relaxed">
-            Essential information on Darshan timings, transport routes, Dharamshala accommodation, pure Jain dining, and sacred conduct for a peaceful, fulfilling pilgrimage.
+            {t(
+              'Essential information on Darshan timings, transport routes, Dharamshala accommodation, pure Jain dining, and sacred conduct for a peaceful, fulfilling pilgrimage.',
+              'जम्बूद्वीप हस्तिनापुर की अपनी आध्यात्मिक यात्रा की योजना बनाएँ — दर्शन समय, आवास व्यवस्था, यात्रा मार्ग, भोजन व्यवस्था और आसपास के जैन मंदिरों की जानकारी।'
+            )}
           </p>
         </div>
 
@@ -174,15 +190,15 @@ export default function PilgrimGuide() {
                 <Clock size={24} className="text-secondary" />
               </div>
               <h2 className="font-serif font-bold text-2xl text-text-main mb-4">
-                Darshan Timings
+                {t('Darshan Timings', 'दर्शन समय')}
               </h2>
               <ul className="space-y-3.5 text-sm">
                 <li className="flex justify-between items-center p-3 rounded-xl bg-white border border-border/60">
-                  <span className="text-text-muted font-medium">Morning Darshan</span>
+                  <span className="text-text-muted font-medium">{t('Morning Darshan', 'प्रातः दर्शन')}</span>
                   <span className="font-bold text-text-main">05:30 AM – 12:00 PM</span>
                 </li>
                 <li className="flex justify-between items-center p-3 rounded-xl bg-white border border-border/60">
-                  <span className="text-text-muted font-medium">Evening Darshan</span>
+                  <span className="text-text-muted font-medium">{t('Evening Darshan', 'सायंकालीन दर्शन')}</span>
                   <span className="font-bold text-text-main">02:00 PM – 06:00 PM</span>
                 </li>
                 <li className="flex justify-between items-center p-3 rounded-xl bg-white border border-border/60">

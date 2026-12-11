@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useDocumentMeta } from '../utils/seo';
+import { useLanguage } from '../context/LanguageContext';
 import JambudweepEducationGuide from '../components/Jambudweep/JambudweepEducationGuide';
 import { 
   Globe, 
@@ -253,10 +254,19 @@ const galleryImages = [
 ];
 
 export default function Jambudweep() {
+  const { t, lang } = useLanguage();
   useDocumentMeta({
-    title: 'Jambudweep Complex & Cosmological Monuments — Hastinapur',
-    description: 'Explore the 250-ft Jambudweep model, 101-ft Mount Sumeru, Kamal Mandir, Terahdweep Jinayalaya, Teenlok Tower, and pilgrim facilities at Hastinapur.',
-    canonicalUrl: 'https://jambudweephastinapur.com/jambudweep',
+    title: t(
+      'Jambudweep Complex & Cosmological Monuments — Hastinapur',
+      'जम्बूद्वीप परिसर एवं पावन जैन रचनाएँ — हस्तिनापुर'
+    ),
+    description: t(
+      'Explore the 250-ft Jambudweep model, 101-ft Mount Sumeru, Kamal Mandir, Terahdweep Jinayalaya, Teenlok Tower, and pilgrim facilities at Hastinapur.',
+      'जम्बूद्वीप जैन ब्रह्मांड विज्ञान की २५० फुट रचना, १०१ फुट सुमेरु पर्वत, कमल मंदिर, तेरहद्वीप जिनालय एवं पावन हस्तिनापुर दर्शन।'
+    ),
+    canonicalUrl: lang === 'hi'
+      ? 'https://jambudweephastinapur.com/hi/jambudweep'
+      : 'https://jambudweephastinapur.com/en/jambudweep',
     ogImage: 'https://jambudweephastinapur.com/use-assets/16.jpg',
     structuredData: {
       '@context': 'https://schema.org',
@@ -331,27 +341,30 @@ export default function Jambudweep() {
             transition={{ duration: 0.8 }}
           >
             <span className="text-secondary font-bold tracking-[0.4em] uppercase text-sm mb-6 block drop-shadow-lg">
-              The Cosmic Center of Jainism
+              {t('The Cosmic Center of Jainism', 'जैन ब्रह्मांड विज्ञान का पावन केंद्र')}
             </span>
-            <h1 className="text-6xl md:text-8xl font-bold text-white mb-8 font-serif tracking-tight drop-shadow-2xl">
-              Jambudweep <br />
-              <span className="text-secondary italic">Hastinapur</span>
+            <h1 className="text-5xl md:text-8xl font-bold text-white mb-8 font-serif tracking-tight drop-shadow-2xl">
+              {t('Jambudweep', 'जम्बूद्वीप')} <br />
+              <span className="text-secondary italic">{t('Hastinapur', 'हस्तिनापुर')}</span>
             </h1>
             <p className="text-white/90 text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed mb-12 font-light drop-shadow-lg">
-              A 30-acre spiritual masterpiece where ancient cosmology meets architectural grandeur. Explore the cradle of Tirthankaras.
+              {t(
+                'A 30-acre spiritual masterpiece where ancient cosmology meets architectural grandeur. Explore the cradle of Tirthankaras.',
+                'जम्बूद्वीप जैन ब्रह्मांड विज्ञान की महत्वपूर्ण अवधारणा है। सुमेरु पर्वत, कमल मंदिर और तेरहद्वीप जिनालय के माध्यम से जैन दर्शन का प्रत्यक्ष अनुभव करें।'
+              )}
             </p>
             <div className="flex flex-wrap justify-center gap-6">
               <button 
                 onClick={() => document.getElementById('history-timeline')?.scrollIntoView({ behavior: 'smooth' })}
                 className="bg-secondary text-primary-dark font-bold px-10 py-4 rounded-full shadow-2xl hover:bg-white transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
               >
-                Explore The History <ChevronRight size={20} />
+                {t('Explore The History', 'इतिहास जानें')} <ChevronRight size={20} />
               </button>
               <button 
                 onClick={() => document.getElementById('visual-gallery')?.scrollIntoView({ behavior: 'smooth' })}
                 className="bg-white/10 backdrop-blur-md border border-white/30 text-white font-bold px-10 py-4 rounded-full hover:bg-white/20 transition-all flex items-center gap-2"
               >
-                <Play size={20} /> Virtual Darshan
+                <Play size={20} /> {t('Virtual Darshan', 'वर्चुअल दर्शन')}
               </button>
             </div>
           </motion.div>

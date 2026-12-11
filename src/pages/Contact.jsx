@@ -2,12 +2,22 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Phone, Mail, Globe, Send, CheckCircle } from 'lucide-react';
 import { useDocumentMeta } from '../utils/seo';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Contact() {
+  const { t, lang } = useLanguage();
   useDocumentMeta({
-    title: 'Contact & Visit Jambudweep Hastinapur — Address, Timings & Inquiry',
-    description: 'Plan your pilgrimage to Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur. Find Ashram phone numbers, address, and send an inquiry.',
-    canonicalUrl: 'https://jambudweephastinapur.com/contact',
+    title: t(
+      'Contact & Visit Jambudweep Hastinapur — Address, Timings & Inquiry',
+      'संपर्क करें — श्री दिगम्बर जैन अतिशय क्षेत्र जम्बूद्वीप, हस्तिनापुर'
+    ),
+    description: t(
+      'Plan your pilgrimage to Shri Digambar Jain Atishaya Kshetra, Jambudweep Hastinapur. Find Ashram phone numbers, address, and send an inquiry.',
+      'जम्बूद्वीप हस्तिनापुर की यात्रा हेतु कार्यालय संपर्क सूत्र, पता और पूछताछ संदेश भेजें।'
+    ),
+    canonicalUrl: lang === 'hi'
+      ? 'https://jambudweephastinapur.com/hi/sampark'
+      : 'https://jambudweephastinapur.com/en/contact',
   });
 
   const [submitted, setSubmitted] = useState(false);
@@ -55,9 +65,11 @@ export default function Contact() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Visit Us</span>
-          <h1 className="text-4xl md:text-5xl font-bold text-text-main mb-6 font-serif">Get in Touch</h1>
-          <p className="text-text-muted text-lg max-w-2xl mx-auto">Plan your spiritual journey to Jambudweep, Hastinapur.</p>
+          <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">{t('Visit Us', 'संपर्क सूत्र')}</span>
+          <h1 className="text-4xl md:text-5xl font-bold text-text-main mb-6 font-serif">{t('Get in Touch', 'संस्थान से संपर्क करें')}</h1>
+          <p className="text-text-muted text-lg max-w-2xl mx-auto">
+            {t('Plan your spiritual journey to Jambudweep, Hastinapur.', 'जम्बूद्वीप हस्तिनापुर की अपनी आध्यात्मिक यात्रा एवं आवास व्यवस्था हेतु संपर्क करें।')}
+          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">

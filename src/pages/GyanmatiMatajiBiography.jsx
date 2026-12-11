@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useDocumentMeta } from '../utils/seo';
+import { useLanguage } from '../context/LanguageContext';
 
 const BIO_TIMELINE = [
   {
@@ -90,10 +91,19 @@ const LITERARY_CATEGORIES = [
 ];
 
 export default function GyanmatiMatajiBiography() {
+  const { t, lang, localizedPath } = useLanguage();
   useDocumentMeta({
-    title: 'Param Pujya Ganini Pramukh Aryika Shiromani Shri 105 Gyanmati Mataji — Biography & Legacy',
-    description: 'Complete biography of Ganini Pramukh Shri 105 Gyanmati Mataji: early life as Maina (1934), renunciation (1952), Aryika Deeksha (1956), Jambudweep Hastinapur vision, and 350+ literary works.',
-    canonicalUrl: 'https://jambudweephastinapur.com/leaders/gyanmati-mataji',
+    title: t(
+      'Param Pujya Ganini Pramukh Aryika Shiromani Shri 105 Gyanmati Mataji — Biography & Legacy',
+      'परम पूज्य गणिनी प्रमुख आर्यिका श्री १०५ ज्ञानमती माताजी — जीवन परिचय एवं साहित्य'
+    ),
+    description: t(
+      'Complete biography of Ganini Pramukh Shri 105 Gyanmati Mataji: early life as Maina (1934), renunciation (1952), Aryika Deeksha (1956), Jambudweep Hastinapur vision, and 350+ literary works.',
+      'परम पूज्य गणिनी प्रमुख आर्यिका श्री १०५ ज्ञानमती माताजी का पावन जीवन परिचय, साधना यात्रा, साहित्यिक योगदान और जम्बूद्वीप हस्तिनापुर की प्रेरणा।'
+    ),
+    canonicalUrl: lang === 'hi'
+      ? 'https://jambudweephastinapur.com/hi/gyanmati-mataji'
+      : 'https://jambudweephastinapur.com/en/gyanmati-mataji',
     ogImage: 'https://jambudweephastinapur.com/jambudweep/gyanmati_mataji.png',
     structuredData: {
       '@context': 'https://schema.org',
@@ -132,11 +142,11 @@ export default function GyanmatiMatajiBiography() {
 
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="text-xs text-text-muted flex items-center gap-2">
-          <Link to="/" className="hover:text-primary">Home</Link>
+          <Link to={localizedPath('/')} className="hover:text-primary">{t('Home', 'मुख्य पृष्ठ')}</Link>
           <span>/</span>
-          <Link to="/leaders" className="hover:text-primary">Spiritual Leaders</Link>
+          <Link to={localizedPath('/leaders')} className="hover:text-primary">{t('Spiritual Leaders', 'आध्यात्मिक मार्गदर्शक')}</Link>
           <span>/</span>
-          <span className="text-primary font-semibold">Ganini Gyanmati Mataji</span>
+          <span className="text-primary font-semibold">{t('Ganini Gyanmati Mataji', 'गणिनी ज्ञानमती माताजी')}</span>
         </nav>
 
         {/* Hero Header */}
@@ -155,10 +165,16 @@ export default function GyanmatiMatajiBiography() {
               परम पूज्य गणिनीप्रमुख आर्यिका शिरोमणि
             </span>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-text-main leading-tight">
-              Param Pujya Ganini Pramukh Aryika Shiromani Shri 105 Gyanmati Mataji
+              {t(
+                'Param Pujya Ganini Pramukh Aryika Shiromani Shri 105 Gyanmati Mataji',
+                'परम पूज्य गणिनी प्रमुख आर्यिका श्री १०५ ज्ञानमती माताजी'
+              )}
             </h1>
             <p className="text-text-muted leading-relaxed text-base md:text-lg">
-              Preeminent 20th–21st century Digambar Jain Aryika, scholar of Jain Agamas and Karananuyoga cosmology, author of over 350 bibliographic works, and the spiritual inspiration behind Shri Digambar Jain Atishaya Kshetra, Jambudweep (Hastinapur).
+              {t(
+                'Preeminent 20th–21st century Digambar Jain Aryika, scholar of Jain Agamas and Karananuyoga cosmology, author of over 350 bibliographic works, and the spiritual inspiration behind Shri Digambar Jain Atishaya Kshetra, Jambudweep (Hastinapur).',
+                'परम पूज्य गणिनी प्रमुख आर्यिका श्री १०५ ज्ञानमती माताजी दिगम्बर जैन परंपरा की एक पूजनीय आध्यात्मिक विभूति हैं। जैन साहित्य, आगम, ब्रह्मांड विज्ञान एवं धार्मिक शिक्षा के क्षेत्र में उनका योगदान तथा हस्तिनापुर स्थित जम्बूद्वीप की प्रेरणा अत्यंत महत्वपूर्ण है।'
+              )}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs">
               <div className="p-3 rounded-xl bg-background border border-gray-100">

@@ -4,12 +4,22 @@ import { motion } from 'framer-motion';
 import leadersData from '../data/leadersData.json';
 import { Book, Award, ArrowRight } from 'lucide-react';
 import { useDocumentMeta } from '../utils/seo';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Leaders() {
+  const { t, lang, localizedPath } = useLanguage();
   useDocumentMeta({
-    title: 'Spiritual Guides & Institutional Leaders — Jambudweep Hastinapur',
-    description: 'Meet Pujya Ganini Pramukh Aryika Shri 105 Gyanmati Mataji, Aryika Chandnamati Mataji, Swami Ravindra Kirti Ji, and the Sansthan leadership.',
-    canonicalUrl: 'https://jambudweephastinapur.com/leaders',
+    title: t(
+      'Spiritual Guides & Institutional Leaders — Jambudweep Hastinapur',
+      'जम्बूद्वीप के आध्यात्मिक मार्गदर्शक एवं संस्थान नेतृत्व'
+    ),
+    description: t(
+      'Meet Pujya Ganini Pramukh Aryika Shri 105 Gyanmati Mataji, Aryika Chandnamati Mataji, Swami Ravindra Kirti Ji, and the Sansthan leadership.',
+      'परम पूज्य गणिनी प्रमुख आर्यिका श्री १०५ ज्ञानमती माताजी, आर्यिका चन्दनामती माताजी, पीठाधीश स्वस्तिश्री रवीन्द्रकीर्ति स्वामीजी एवं संस्थान परिचय।'
+    ),
+    canonicalUrl: lang === 'hi'
+      ? 'https://jambudweephastinapur.com/hi/adhyatmik-margdarshak'
+      : 'https://jambudweephastinapur.com/en/leaders',
     ogImage: 'https://jambudweephastinapur.com/jambudweep/gyanmati_mataji.png',
   });
 
@@ -76,16 +86,16 @@ export default function Leaders() {
 
               <div className="pt-4 flex flex-wrap gap-4">
                 <Link
-                  to="/leaders/gyanmati-mataji"
+                  to={localizedPath('/gyanmati-mataji')}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-semibold text-sm hover:bg-primary-dark transition-colors shadow-md"
                 >
-                  Read Complete Biography &amp; Legacy <ArrowRight size={16} />
+                  {t('Read Complete Biography & Legacy', 'संपूर्ण जीवन परिचय पढ़ें')} <ArrowRight size={16} />
                 </Link>
                 <Link
-                  to="/jain-library"
+                  to={localizedPath('/jain-library')}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-gray-200 text-text-main font-semibold text-sm hover:border-primary transition-colors"
                 >
-                  Browse 350+ Literary Works
+                  {t('Browse Literary Works', 'साहित्यिक ग्रंथ देखें')}
                 </Link>
               </div>
             </motion.div>
@@ -95,8 +105,12 @@ export default function Leaders() {
         {/* Other Leaders Section */}
         <section className="mb-24">
           <div className="text-center mb-16">
-            <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Spiritual Guidance</span>
-            <h2 className="text-4xl font-bold text-text-main mb-6 font-serif">Pujya Guru & Leadership</h2>
+            <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">
+              {t('Spiritual Guidance', 'आध्यात्मिक मार्गदर्शन')}
+            </span>
+            <h2 className="text-4xl font-bold text-text-main mb-6 font-serif">
+              {t('Pujya Guru & Sangh Leadership', 'पूज्य संघ एवं संस्थान नेतृत्व')}
+            </h2>
             <div className="w-24 h-1 bg-secondary mx-auto"></div>
           </div>
 
