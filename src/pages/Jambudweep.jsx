@@ -254,7 +254,7 @@ const galleryImages = [
 ];
 
 export default function Jambudweep() {
-  const { t, lang } = useLanguage();
+  const { t, lang, isHindi } = useLanguage();
   useDocumentMeta({
     title: t(
       'Jambudweep Complex & Cosmological Monuments — Hastinapur',
@@ -387,12 +387,19 @@ export default function Jambudweep() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <span className="text-primary font-bold tracking-widest uppercase text-xs mb-4 block">Antiquity of Hastinapur</span>
+              <span className="text-primary font-bold tracking-widest uppercase text-xs mb-4 block">{t('Antiquity of Hastinapur', 'हस्तिनापुर की प्राचीनता एवं गौरव')}</span>
               <h2 className="text-4xl md:text-3xl md:text-5xl font-bold text-text-main mb-8 font-serif leading-tight">
-                Where the <span className="text-secondary">Golden Pages</span> <br /> of History Were Written
+                {isHindi ? (
+                  <>जहाँ इतिहास के <span className="text-secondary">स्वर्णिम पृष्ठ</span> लिखे गए</>
+                ) : (
+                  <>Where the <span className="text-secondary">Golden Pages</span> <br /> of History Were Written</>
+                )}
               </h2>
               <p className="text-text-muted text-lg mb-8 leading-relaxed">
-                Hastinapur is more than just a place; it is the physical manifestation of spiritual greatness. As the birthplace of three Tirthankaras and the capital of Emperor Bharat, every stone here tells a story of sacrifice, wisdom, and eternal peace.
+                {t(
+                  'Hastinapur is more than just a place; it is the physical manifestation of spiritual greatness. As the birthplace of three Tirthankaras and the capital of Emperor Bharat, every stone here tells a story of sacrifice, wisdom, and eternal peace.',
+                  'हस्तिनापुर केवल एक तीर्थ नहीं, अपितु आध्यात्मिक महानता का साकार स्वरूप है। तीन तीर्थंकरों की जन्मभूमि एवं चक्रवर्ती सम्राट भरत की इस राजधानी का कण-कण त्याग, ज्ञान और शाश्वत शांति की गाथा कहता है।'
+                )}
               </p>
               <div className="space-y-6">
                 <div className="flex gap-6 items-start">
@@ -400,8 +407,8 @@ export default function Jambudweep() {
                     <Globe size={24} />
                   </div>
                   <div>
-                    <h4 className="text-xl font-bold text-text-main mb-1">Center of World Peace</h4>
-                    <p className="text-text-muted">Historically recognized as the cradle of great men, bridging ancient wisdom with the modern world.</p>
+                    <h4 className="text-xl font-bold text-text-main mb-1">{t('Center of World Peace', 'विश्व शांति का केंद्र')}</h4>
+                    <p className="text-text-muted">{t('Historically recognized as the cradle of great men, bridging ancient wisdom with the modern world.', 'प्राचीन ज्ञान एवं आधुनिक विश्व के मध्य अहिंसा और शांति का पावन सेतु।')}</p>
                   </div>
                 </div>
                 <div className="flex gap-6 items-start">
@@ -409,8 +416,8 @@ export default function Jambudweep() {
                     <BookOpen size={24} />
                   </div>
                   <div>
-                    <h4 className="text-xl font-bold text-text-main mb-1">Cosmographic Research</h4>
-                    <p className="text-text-muted">A dedicated institute providing physical form to complex Jain mathematical models of the universe.</p>
+                    <h4 className="text-xl font-bold text-text-main mb-1">{t('Cosmographic Research', 'जैन ब्रह्मांड विज्ञान शोध')}</h4>
+                    <p className="text-text-muted">{t('A dedicated institute providing physical form to complex Jain mathematical models of the universe.', 'जैन आगम वर्णित ब्रह्मांड रचना को प्रत्यक्ष रूप देने वाला विश्व का प्रमुख शोध संस्थान।')}</p>
                   </div>
                 </div>
               </div>
@@ -516,10 +523,10 @@ export default function Jambudweep() {
         <section className="py-32 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-24">
-              <span className="text-primary font-bold tracking-widest uppercase text-xs mb-4 block">National Impact</span>
-              <h2 className="text-3xl md:text-5xl font-serif text-primary-dark mb-6">Pan-India Spiritual Missions</h2>
+              <span className="text-primary font-bold tracking-widest uppercase text-xs mb-4 block">{t('National Impact', 'अखिल भारतीय तीर्थ प्रभाव')}</span>
+              <h2 className="text-3xl md:text-5xl font-serif text-primary-dark mb-6">{t('Pan-India Spiritual Missions', 'अखिल भारतीय आध्यात्मिक प्रकल्प')}</h2>
               <p className="text-gray-600 max-w-2xl mx-auto italic">
-                Extending the architectural and spiritual excellence of Jambudweep to the most sacred birthplaces and penance grounds of India.
+                {t('Extending the architectural and spiritual excellence of Jambudweep to the most sacred birthplaces and penance grounds of India.', 'हस्तिनापुर जम्बूद्वीप की पावन प्रेरणा से भारत के अन्य प्रमुख तीर्थों का विकास।')}
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -554,10 +561,10 @@ export default function Jambudweep() {
         <section className="py-32 bg-background border-t border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-24">
-              <span className="text-primary font-bold tracking-widest uppercase text-xs mb-4 block">Explore Hastinapur</span>
-              <h2 className="text-3xl md:text-5xl font-serif text-primary-dark mb-6">Nearby Sacred Sites</h2>
+              <span className="text-primary font-bold tracking-widest uppercase text-xs mb-4 block">{t('Explore Hastinapur', 'हस्तिनापुर दर्शन')}</span>
+              <h2 className="text-3xl md:text-5xl font-serif text-primary-dark mb-6">{t('Nearby Sacred Sites', 'हस्तिनापुर के समीपस्थ पावन तीर्थ')}</h2>
               <p className="text-gray-600 max-w-2xl mx-auto italic">
-                Hastinapur is a cluster of divine energy. Visit these ancient and modern architectural marvels located just minutes away from Jambudweep.
+                {t('Hastinapur is a cluster of divine energy. Visit these ancient and modern architectural marvels located just minutes away from Jambudweep.', 'हस्तिनापुर में जम्बूद्वीप के समीप स्थित अन्य प्रमुख जैन मंदिर एवं दर्शनीय तीर्थ स्थल।')}
               </p>
             </div>
             
@@ -610,9 +617,9 @@ export default function Jambudweep() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-4xl md:text-3xl md:text-5xl font-serif text-primary-dark mb-6">Knowledge & Devotion Centers</h2>
+              <h2 className="text-4xl md:text-3xl md:text-5xl font-serif text-primary-dark mb-6">{t('Knowledge & Devotion Centers', 'ज्ञान एवं साधना केंद्र')}</h2>
               <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-                Institutions dedicated to the preservation of ancient wisdom, scholarly research, and continuous spiritual practice.
+                {t('Institutions dedicated to the preservation of ancient wisdom, scholarly research, and continuous spiritual practice.', 'प्राचीन शास्त्र ज्ञान के संरक्षण, शोध एवं निरंतर साधना को समर्पित संस्थान।')}
               </p>
             </motion.div>
             
@@ -651,10 +658,10 @@ export default function Jambudweep() {
           <div className="max-w-7xl mx-auto px-6 md:px-20 relative z-10">
             <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
               <div className="lg:w-1/2">
-                <span className="text-secondary font-bold tracking-widest uppercase text-xs mb-4 block">Pilgrim Comfort</span>
-                <h2 className="text-3xl md:text-5xl lg:text-6xl font-serif mb-6">Sacred <span className="text-secondary">Hospitality</span></h2>
+                <span className="text-secondary font-bold tracking-widest uppercase text-xs mb-4 block">{t('Pilgrim Comfort', 'यात्री सुविधा एवं आतिथ्य')}</span>
+                <h2 className="text-3xl md:text-5xl lg:text-6xl font-serif mb-6">{isHindi ? <>पावन <span className="text-secondary">यात्री आतिथ्य</span></> : <>Sacred <span className="text-secondary">Hospitality</span></>}</h2>
                 <p className="text-white/60 text-lg mb-10 leading-relaxed">
-                  Experience a stay that balances spiritual discipline with modern comfort. Our facilities are designed to support your inward journey.
+                  {t('Experience a stay that balances spiritual discipline with modern comfort. Our facilities are designed to support your inward journey.', 'आध्यात्मिक अनुशासन और आधुनिक सुविधाओं के संतुलन के साथ सुखद प्रवास का अनुभव करें।')}
                 </p>
                 <div className="space-y-8">
                   {facilities.map((item, idx) => (
@@ -695,7 +702,7 @@ export default function Jambudweep() {
       <section id="history-timeline" className="py-32 bg-background border-y border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-3xl md:text-5xl font-bold text-primary-dark font-serif mb-6">The Journey of Enlightenment</h2>
+            <h2 className="text-4xl md:text-3xl md:text-5xl font-bold text-primary-dark font-serif mb-6">{t('The Journey of Enlightenment', 'ज्ञान एवं निर्माण की ऐतिहासिक यात्रा')}</h2>
             <div className="w-24 h-1 bg-secondary mx-auto"></div>
           </div>
 
@@ -731,10 +738,10 @@ export default function Jambudweep() {
       <section className="py-32 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <span className="text-primary font-bold tracking-widest uppercase text-xs mb-4 block">Interactive Devotion</span>
-            <h2 className="text-4xl md:text-3xl md:text-5xl font-bold text-text-main font-serif">Immersive <span className="text-secondary">Experiences</span></h2>
+            <span className="text-primary font-bold tracking-widest uppercase text-xs mb-4 block">{t('Interactive Devotion', 'जीवंत आध्यात्मिक अनुभव')}</span>
+            <h2 className="text-4xl md:text-3xl md:text-5xl font-bold text-text-main font-serif">{isHindi ? <>दिव्य <span className="text-secondary">दर्शन एवं अनुभव</span></> : <>Immersive <span className="text-secondary">Experiences</span></>}</h2>
             <p className="text-text-muted mt-6 max-w-2xl mx-auto text-lg">
-              Beyond viewing, Jambudweep offers unique ways to connect with ancient wisdom through physical interaction and participation.
+              {t('Beyond viewing, Jambudweep offers unique ways to connect with ancient wisdom through physical interaction and participation.', 'केवल दर्शन ही नहीं, नौका विहार, ध्यान मंदिर और ब्रह्मांड रचना के माध्यम से जैन दर्शन की प्रत्यक्ष अनुभूति।')}
             </p>
           </div>
 
@@ -773,11 +780,11 @@ export default function Jambudweep() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
             <div className="max-w-2xl">
-              <span className="text-primary font-bold tracking-widest uppercase text-xs mb-4 block">Architectural Marvels</span>
-              <h2 className="text-4xl md:text-3xl md:text-5xl font-bold text-text-main font-serif">A Physical Map of <br /> the <span className="text-secondary">Jain Universe</span></h2>
+              <span className="text-primary font-bold tracking-widest uppercase text-xs mb-4 block">{t('Architectural Marvels', 'अद्भुत स्थापत्य एवं रचनाएँ')}</span>
+              <h2 className="text-4xl md:text-3xl md:text-5xl font-bold text-text-main font-serif">{isHindi ? <>जैन ब्रह्मांड का <span className="text-secondary">साकार मानचित्र</span></> : <>A Physical Map of <br /> the <span className="text-secondary">Jain Universe</span></>}</h2>
             </div>
             <p className="text-text-muted text-lg max-w-sm">
-              Discover the monumental symbols of cosmology that have turned Hastinapur into a global hub for spiritual inquiry.
+              {t('Discover the monumental symbols of cosmology that have turned Hastinapur into a global hub for spiritual inquiry.', 'जैन ब्रह्मांड विज्ञान के भव्य प्रतीक, जिन्होंने हस्तिनापुर को वैश्विक आध्यात्मिक केंद्र बनाया है।')}
             </p>
           </div>
 
@@ -827,7 +834,7 @@ export default function Jambudweep() {
       <section id="visual-gallery" className="py-32 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-3xl md:text-5xl font-bold text-primary-dark font-serif mb-8 text-center">Visual Chronicles</h2>
+            <h2 className="text-4xl md:text-3xl md:text-5xl font-bold text-primary-dark font-serif mb-8 text-center">{t('Visual Chronicles', 'जम्बूद्वीप चित्र दीर्घा')}</h2>
             <div className="flex flex-wrap justify-center gap-3">
               {categories.map(cat => (
                 <button
@@ -911,9 +918,9 @@ export default function Jambudweep() {
               viewport={{ once: true }}
               className="order-1 lg:order-2"
             >
-              <span className="text-secondary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Presidential Endorsement</span>
+              <span className="text-secondary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">{t('Presidential Endorsement', 'राष्ट्रपति महोदया का पावन आगमन')}</span>
               <h2 className="text-4xl md:text-6xl font-bold mb-8 font-serif leading-tight">
-                A Landmark for <br /> <span className="text-secondary italic">Global Peace</span>
+                {isHindi ? <>विश्व शांति का <span className="text-secondary italic">पावन प्रतीक</span></> : <>A Landmark for <br /> <span className="text-secondary italic">Global Peace</span></>}
               </h2>
               <p className="text-white/70 text-xl leading-relaxed mb-10">
                 In a historic first for the Meerut district, Her Excellency **President Pratibha Devisingh Patil** graced Jambudweep in 2008. Her visit for the 'World Peace Non-Violence Conference' cemented the site's reputation as a sanctuary for universal harmony.
@@ -943,9 +950,9 @@ export default function Jambudweep() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-text-main font-serif mb-6">Plan Your Spiritual Pilgrimage</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-text-main font-serif mb-6">{t('Plan Your Spiritual Pilgrimage', 'अपनी आध्यात्मिक तीर्थ यात्रा की योजना बनाएँ')}</h2>
             <p className="text-text-muted text-lg mb-12">
-              Experience the cosmic serenity of Hastinapur in person. Jambudweep is open daily for devotees and seekers from around the world.
+              {t('Experience the cosmic serenity of Hastinapur in person. Jambudweep is open daily for devotees and seekers from around the world.', 'हस्तिनापुर की पावन शांति का प्रत्यक्ष अनुभव करें। जम्बूद्वीप प्रतिदिन सभी श्रद्धालुओं एवं जिज्ञासुओं के लिए खुला है।')}
             </p>
             <div className="bg-background p-6 md:p-10 rounded-3xl md:rounded-[4rem] shadow-inner border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="flex items-center gap-6 text-left">

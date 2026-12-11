@@ -81,8 +81,8 @@ export default function About() {
                   className="w-full h-full object-cover object-top" 
                 />
                 <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white">
-                  <p className="font-serif italic text-lg">"The creator of modern Jambudweep"</p>
-                  <p className="text-sm font-bold uppercase tracking-widest text-secondary mt-2">Ganinipramukh Gyanmati Mataji</p>
+                  <p className="font-serif italic text-lg">{t('"The creator of modern Jambudweep"', '"आधुनिक जम्बूद्वीप रचना की पावन प्रेरणा"')}</p>
+                  <p className="text-sm font-bold uppercase tracking-widest text-secondary mt-2">{t('Ganinipramukh Gyanmati Mataji', 'गणिनीप्रमुख श्री ज्ञानमती माताजी')}</p>
                 </div>
               </div>
             </motion.div>
@@ -145,18 +145,21 @@ export default function About() {
         </section>
         <section className="mb-32">
           <div className="text-center mb-20">
-            <h2 className="text-4xl font-bold text-text-main mb-4 font-serif italic">The Cosmic Vision</h2>
+            <h2 className="text-4xl font-bold text-text-main mb-4 font-serif italic">{t('The Cosmic Vision', 'ब्रह्मांडीय दृष्टिकोण एवं रचना')}</h2>
             <div className="w-24 h-1.5 bg-primary mx-auto mb-8"></div>
             <p className="max-w-2xl mx-auto text-text-muted">
-              Ganinipramukh Shri Gyanmati Mataji's divine vision of the middle universe (Madhyalok) was found to perfectly align with the ancient Jain scripture, <strong>Tiloyapannatti</strong>, leading to the creation of Jambudweep.
+              {t(
+                "Ganinipramukh Shri Gyanmati Mataji's divine vision of the middle universe (Madhyalok) was found to perfectly align with the ancient Jain scripture, Tiloyapannatti, leading to the creation of Jambudweep.",
+                'गणिनीप्रमुख श्री ज्ञानमती माताजी की मध्यलोक विषयक दिव्य अनुभूति प्राचीन जैन आगम तिलोयपण्णत्ति के पूर्ण अनुरूप सिद्ध हुई, जिससे जम्बूद्वीप रचना का भव्य निर्माण हुआ।'
+              )}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { icon: Globe, title: "7 Kshetras", desc: "A precise physical model of the seven regions of the middle universe (Madhyalok).", color: "bg-blue-50 text-blue-600" },
-              { icon: Zap, title: "Sumeru Parvat", desc: "The 101-foot high architectural marvel representing the center of the universe.", color: "bg-amber-50 text-amber-600" },
-              { icon: ShieldCheck, title: "Ahimsa Idol", desc: "Home to the world's tallest 108ft single-stone statue of Lord Rishabhdev.", color: "bg-emerald-50 text-emerald-600" }
+              { icon: Globe, title: t('7 Kshetras', '७ क्षेत्र एवं द्वीप'), desc: t('A precise physical model of the seven regions of the middle universe (Madhyalok).', 'मध्यलोक के सात क्षेत्रों एवं महाद्वीपों का सटीक एवं प्रमाणिक भौतिक मॉडल।'), color: 'bg-blue-50 text-blue-600' },
+              { icon: Zap, title: t('Sumeru Parvat', '१०१ फुट सुमेरु पर्वत'), desc: t('The 101-foot high architectural marvel representing the center of the universe.', 'ब्रह्मांड के केंद्र का प्रतीक १०१ फुट उत्तुंग अद्वितीय स्थापत्य चमत्कार।'), color: 'bg-amber-50 text-amber-600' },
+              { icon: ShieldCheck, title: t('Ahimsa Idol', 'अहिंसा मूर्ति (मांगी-तुंगी)'), desc: t("Home to the world's tallest 108ft single-stone statue of Lord Rishabhdev.", 'माताजी की प्रेरणा से निर्मित विश्व की सबसे ऊँची १०८ फुट एकाश्म भगवान ऋषभदेव प्रतिमा।'), color: 'bg-emerald-50 text-emerald-600' }
             ].map((feature, i) => (
               <motion.div 
                 key={i}
@@ -179,28 +182,28 @@ export default function About() {
           
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div>
-              <span className="text-secondary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Institutional Wings</span>
-              <h2 className="text-4xl md:text-5xl font-bold mb-8 font-serif leading-tight">Preserving Knowledge for Generations</h2>
+              <span className="text-secondary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">{t('Institutional Wings', 'संस्थान के प्रमुख प्रकल्प')}</span>
+              <h2 className="text-4xl md:text-5xl font-bold mb-8 font-serif leading-tight">{t('Preserving Knowledge for Generations', 'आगम ज्ञान का पीढ़ियों हेतु संरक्षण')}</h2>
               <div className="space-y-8">
                 <div className="flex gap-6">
                   <div className="bg-white/10 p-4 rounded-2xl h-fit"><Book className="text-secondary" /></div>
                   <div>
-                    <h4 className="text-xl font-bold mb-2">Veer Gyanoday Granthmala</h4>
-                    <p className="text-white/60">Publishing over 300 authoritative volumes on Jain philosophy and history.</p>
+                    <h4 className="text-xl font-bold mb-2">{t('Veer Gyanoday Granthmala', 'वीर ज्ञानोदय ग्रंथमाला')}</h4>
+                    <p className="text-white/60">{t('Publishing over 300 authoritative volumes on Jain philosophy and history.', 'जैन दर्शन, आगम एवं इतिहास पर ३०० से अधिक प्रामाणिक ग्रंथों का प्रकाशन।')}</p>
                   </div>
                 </div>
                 <div className="flex gap-6">
                   <div className="bg-white/10 p-4 rounded-2xl h-fit"><Globe className="text-secondary" /></div>
                   <div>
-                    <h4 className="text-xl font-bold mb-2">Trilok Shodh Sansthan</h4>
-                    <p className="text-white/60">The research engine dedicated to the science of the three-worlds (Trilok).</p>
+                    <h4 className="text-xl font-bold mb-2">{t('Trilok Shodh Sansthan', 'दिगम्बर जैन त्रिलोक शोध संस्थान')}</h4>
+                    <p className="text-white/60">{t('The research engine dedicated to the science of the three-worlds (Trilok).', 'तीन लोक के जैन शास्त्रीय विज्ञान एवं शोध को समर्पित प्रमुख संस्थान।')}</p>
                   </div>
                 </div>
                 <div className="flex gap-6">
                   <div className="bg-white/10 p-4 rounded-2xl h-fit"><Heart className="text-secondary" /></div>
                   <div>
-                    <h4 className="text-xl font-bold mb-2">Social Welfare</h4>
-                    <p className="text-white/60">Running schools, clinics, and animal shelters under the principle of Compassion.</p>
+                    <h4 className="text-xl font-bold mb-2">{t('Social Welfare', 'मानव सेवा एवं कल्याण प्रकल्प')}</h4>
+                    <p className="text-white/60">{t('Running schools, clinics, and animal shelters under the principle of Compassion.', 'करुणा एवं अहिंसा के सिद्धांत पर विद्यालय, औषधालय एवं जीवदया प्रकल्पों का संचालन।')}</p>
                   </div>
                 </div>
               </div>
@@ -216,19 +219,19 @@ export default function About() {
         {/* Golden Timeline (Swarnim Itihas) */}
         <section className="mb-32">
           <div className="text-center mb-20">
-            <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Milestones</span>
-            <h2 className="text-4xl font-bold text-text-main mb-4 font-serif italic">Golden History</h2>
-            <p className="text-text-muted">संस्थान के स्वर्णिम इतिहास की एक झलक</p>
+            <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">{t('Milestones', 'ऐतिहासिक पड़ाव')}</span>
+            <h2 className="text-4xl font-bold text-text-main mb-4 font-serif italic">{t('Golden History', 'संस्थान का स्वर्णिम इतिहास')}</h2>
+            <p className="text-text-muted">{t('A glimpse into the golden heritage of the Sansthan', 'संस्थान के स्वर्णिम इतिहास की एक झलक')}</p>
           </div>
 
           <div className="max-w-4xl mx-auto space-y-4">
             {[
-              { year: "1972", event: "Foundation stone laid by the Digambar Jain Trilok Shodh Sansthan." },
-              { year: "1982", event: "PM Indira Gandhi inaugurates 'Jambudweep Gyan Jyoti' tour from Red Fort." },
-              { year: "1985", event: "Grand dedication of the 101ft Mount Sumeru by P.V. Narasimha Rao." },
-              { year: "1997", event: "President Dr. Shankar Dayal Sharma inaugurates the Chovisi Vidhan." },
-              { year: "1998", event: "PM Atal Bihari Vajpayee inaugurates Rishabhdev Samavsaran Rath." },
-              { year: "2008", event: "President Pratibha Patil inaugurates the World Peace Non-Violence Conference." }
+              { year: "1972", event: t("Foundation stone laid by the Digambar Jain Trilok Shodh Sansthan.", "दिगम्बर जैन त्रिलोक शोध संस्थान की स्थापना।") },
+              { year: "1982", event: t("PM Indira Gandhi inaugurates 'Jambudweep Gyan Jyoti' tour from Red Fort.", "तत्कालीन प्रधानमंत्री श्रीमती इंदिरा गांधी द्वारा लाल किले से 'जम्बूद्वीप ज्ञान ज्योति' रथ यात्रा का शुभारंभ।") },
+              { year: "1985", event: t("Grand dedication of the 101ft Mount Sumeru by P.V. Narasimha Rao.", "श्री पी.वी. नरसिम्हा राव की उपस्थिति में १०१ फुट सुमेरु पर्वत एवं जम्बूद्वीप का भव्य लोकार्पण।") },
+              { year: "1997", event: t("President Dr. Shankar Dayal Sharma inaugurates the Chovisi Vidhan.", "राष्ट्रपति डॉ. शंकर दयाल शर्मा द्वारा चौबीसी विधान का उद्घाटन।") },
+              { year: "1998", event: t("PM Atal Bihari Vajpayee inaugurates Rishabhdev Samavsaran Rath.", "प्रधानमंत्री श्री अटल बिहारी वाजपेयी द्वारा भगवान ऋषभदेव समवशरण रथ का उद्घाटन।") },
+              { year: "2008", event: t("President Pratibha Patil inaugurates the World Peace Non-Violence Conference.", "राष्ट्रपति श्रीमती प्रतिभा पाटिल द्वारा विश्व शांति अहिंसा सम्मेलन का उद्घाटन।") }
             ].map((milestone, i) => (
               <motion.div 
                 key={i}
@@ -253,15 +256,18 @@ export default function About() {
           <div className="lg:w-1/2">
             <div className="flex items-center gap-4 text-secondary mb-6">
               <Award size={32} />
-              <span className="font-bold tracking-widest uppercase text-sm">Guinness World Record</span>
+              <span className="font-bold tracking-widest uppercase text-sm">{t('Guinness World Record', 'गिनीज़ वर्ल्ड रिकॉर्ड')}</span>
             </div>
-            <h2 className="text-4xl font-bold text-text-main mb-8 font-serif leading-tight">Tallest Jain Idol: 108ft Statue of Ahimsa</h2>
+            <h2 className="text-4xl font-bold text-text-main mb-8 font-serif leading-tight">{t('Tallest Jain Idol: 108ft Statue of Ahimsa', 'विश्व की सबसे ऊँची १०८ फुट अहिंसा मूर्ति')}</h2>
             <p className="text-lg text-text-muted leading-relaxed mb-10">
-              The monumental 108-foot idol of Lord Rishabhdev at Mangi-Tungi (Nashik) is a global symbol of peace and non-violence, realized through the tireless efforts of the Sansthan under Mataji's inspiration.
+              {t(
+                "The monumental 108-foot idol of Lord Rishabhdev at Mangi-Tungi (Nashik) is a global symbol of peace and non-violence, realized through the tireless efforts of the Sansthan under Mataji's inspiration.",
+                'मांगी-तुंगी (नासिक) में विराजमान भगवान ऋषभदेव की १०८ फुट उत्तुंग एकाश्म प्रतिमा विश्व शांति एवं अहिंसा का प्रतीक है, जो पूज्य माताजी की प्रेरणा से साकार हुई।'
+              )}
             </p>
             <div className="flex items-center gap-6 p-6 bg-white rounded-3xl shadow-sm border border-gray-100">
               <div className="text-4xl font-bold text-primary font-serif">108'</div>
-              <div className="text-sm text-text-muted">Feet tall single stone carving, a marvel of spiritual engineering.</div>
+              <div className="text-sm text-text-muted">{t('Feet tall single stone carving, a marvel of spiritual engineering.', 'फुट ऊँची एकाश्म पाषाण प्रतिमा, आध्यात्मिक शिल्प का अद्भुत उदाहरण।')}</div>
             </div>
           </div>
         </section>
@@ -269,10 +275,13 @@ export default function About() {
         {/* Legacy of Leadership - National Recognition */}
         <section className="pb-24">
           <div className="text-center mb-16">
-            <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">National Recognition</span>
-            <h2 className="text-4xl font-bold text-text-main mb-6 font-serif leading-tight">A Voice for Universal Peace</h2>
+            <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">{t('National Recognition', 'राष्ट्रीय सम्मान एवं गौरव')}</span>
+            <h2 className="text-4xl font-bold text-text-main mb-6 font-serif leading-tight">{t('A Voice for Universal Peace', 'विश्व शांति का पावन संदेश')}</h2>
             <p className="text-lg text-text-muted max-w-3xl mx-auto">
-              Ganinipramukh Shri Gyanmati Mataji's vision has been recognized and honored by the highest offices in India. Over the decades, numerous Presidents, Prime Ministers, and Chief Ministers have sought her blessings.
+              {t(
+                "Ganinipramukh Shri Gyanmati Mataji's vision has been recognized and honored by the highest offices in India. Over the decades, numerous Presidents, Prime Ministers, and Chief Ministers have sought her blessings.",
+                'गणिनीप्रमुख श्री ज्ञानमती माताजी की पावन दृष्टि को भारत के सर्वोच्च संवैधानिक पदों द्वारा सम्मानित किया गया है। अनेक राष्ट्रपतियों, प्रधानमंत्रियों एवं मुख्यमंत्रियों ने माताजी का आशीर्वाद प्राप्त किया है।'
+              )}
             </p>
           </div>
           

@@ -139,25 +139,25 @@ export default function Leaders() {
                   <div className="space-y-3 text-left border-t pt-6">
                     {leader.birth && (
                       <div className="flex gap-3 text-xs">
-                        <span className="font-bold text-primary shrink-0 uppercase">Birth:</span>
+                        <span className="font-bold text-primary shrink-0 uppercase">{t('Birth:', 'जन्म:')}</span>
                         <span className="text-text-muted">{leader.birth}</span>
                       </div>
                     )}
                     {leader.diksha && (
                       <div className="flex gap-3 text-xs">
-                        <span className="font-bold text-primary shrink-0 uppercase">Diksha:</span>
+                        <span className="font-bold text-primary shrink-0 uppercase">{t('Diksha:', 'दीक्षा:')}</span>
                         <span className="text-text-muted">{leader.diksha}</span>
                       </div>
                     )}
                     {leader.president_since && (
                       <div className="flex gap-3 text-xs">
-                        <span className="font-bold text-primary shrink-0 uppercase">President:</span>
-                        <span className="text-text-muted">Since {leader.president_since}</span>
+                        <span className="font-bold text-primary shrink-0 uppercase">{t('President:', 'अध्यक्ष:')}</span>
+                        <span className="text-text-muted">{t('Since', 'वर्ष')} {leader.president_since}</span>
                       </div>
                     )}
                     {leader.peethadheesh_coronation && (
                       <div className="flex gap-3 text-xs">
-                        <span className="font-bold text-primary shrink-0 uppercase">Pithadheesh:</span>
+                        <span className="font-bold text-primary shrink-0 uppercase">{t('Peethadheesh:', 'पीठाधीश:')}</span>
                         <span className="text-text-muted">{leader.peethadheesh_coronation}</span>
                       </div>
                     )}
@@ -210,10 +210,10 @@ export default function Leaders() {
             viewport={{ once: true }}
             className="bg-white p-6 md:p-12 rounded-3xl md:rounded-[3rem] shadow-sm border border-gray-100"
           >
-            <h3 className="text-2xl font-bold text-text-main mb-8 font-serif">Trust Committee</h3>
+            <h3 className="text-2xl font-bold text-text-main mb-8 font-serif">{t('Trust Committee', 'प्रबंध कार्यकारिणी एवं ट्रस्ट समिति')}</h3>
             <div className="space-y-6">
               <div className="pb-6 border-b border-gray-100">
-                <span className="text-primary text-xs font-bold uppercase tracking-widest block mb-2">General Secretary</span>
+                <span className="text-primary text-xs font-bold uppercase tracking-widest block mb-2">{t('General Secretary', 'महामंत्री')}</span>
                 <p className="text-xl font-bold text-text-main">{leadersData.trust_committee.general_secretary.name_hi}</p>
                 <p className="text-sm text-text-muted">{leadersData.trust_committee.general_secretary.name_en}</p>
               </div>
@@ -234,14 +234,14 @@ export default function Leaders() {
             viewport={{ once: true }}
             className="bg-white p-6 md:p-12 rounded-3xl md:rounded-[3rem] shadow-sm border border-gray-100"
           >
-            <h3 className="text-2xl font-bold text-text-main mb-8 font-serif">Administrative Heads</h3>
+            <h3 className="text-2xl font-bold text-text-main mb-8 font-serif">{t('Administrative Heads', 'प्रशासनिक अधिकारी')}</h3>
             <div className="space-y-8">
               <div className="flex items-center gap-6">
                 <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center shrink-0">
                   <span className="text-primary font-bold">M</span>
                 </div>
                 <div>
-                  <span className="text-primary text-xs font-bold uppercase tracking-widest block mb-1">Manager</span>
+                  <span className="text-primary text-xs font-bold uppercase tracking-widest block mb-1">{t('Manager', 'प्रबंधक')}</span>
                   <p className="text-xl font-bold text-text-main">{leadersData.administration.manager.name_hi}</p>
                   <p className="text-sm text-text-muted">{leadersData.administration.manager.name_en}</p>
                 </div>

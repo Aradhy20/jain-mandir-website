@@ -160,13 +160,16 @@ export default function News() {
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest">
               <Newspaper size={14} />
-              <span>Press &amp; Documentary Archive</span>
+              <span>{t('Press & Documentary Archive', 'प्रेस एवं समाचार पत्र संग्रह')}</span>
             </div>
             <h2 className="text-2xl md:text-4xl font-serif font-bold text-primary-dark">
-              Historical Press Coverage
+              {t('Historical Press Coverage', 'ऐतिहासिक समाचार पत्र एवं प्रेस अभिलेख')}
             </h2>
             <p className="text-sm md:text-base text-text-muted">
-              Verified newspaper reports documenting literary digitization, scripture heritage, and institutional milestones—presented with readable summaries alongside archival clippings.
+              {t(
+                'Verified newspaper reports documenting literary digitization, scripture heritage, and institutional milestones—presented with readable summaries alongside archival clippings.',
+                'ग्रंथ डिजिटाइजेशन, आगम धरोहर एवं संस्थान के ऐतिहासिक आयोजनों की प्रमुख समाचार रिपोर्टों का संग्रह।'
+              )}
             </p>
           </div>
 

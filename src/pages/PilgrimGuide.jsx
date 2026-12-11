@@ -202,13 +202,13 @@ export default function PilgrimGuide() {
                   <span className="font-bold text-text-main">02:00 PM – 06:00 PM</span>
                 </li>
                 <li className="flex justify-between items-center p-3 rounded-xl bg-white border border-border/60">
-                  <span className="text-text-muted font-medium">Aarti &amp; Bhakti</span>
-                  <span className="font-bold text-primary">06:30 PM (Daily)</span>
+                  <span className="text-text-muted font-medium">{t('Aarti & Bhakti', 'आरती एवं भक्ति')}</span>
+                  <span className="font-bold text-primary">{t('06:30 PM (Daily)', 'सायं ६:३० बजे (प्रतिदिन)')}</span>
                 </li>
               </ul>
             </div>
             <div className="mt-6 pt-4 border-t border-border/60 text-xs text-text-muted">
-              Timings remain steady throughout the year; minor extensions occur on major festival parvas.
+              {t('Timings remain steady throughout the year; minor extensions occur on major festival parvas.', 'दर्शन समय वर्ष भर नियमित रहता है; प्रमुख पर्वों पर विशेष विस्तार संभव है।')}
             </div>
           </div>
 
@@ -219,32 +219,32 @@ export default function PilgrimGuide() {
                 <MapPin size={24} className="text-secondary" />
               </div>
               <h2 className="font-serif font-bold text-2xl text-text-main mb-4">
-                How to Reach
+                {t('How to Reach', 'यहाँ कैसे पहुँचें')}
               </h2>
               <ul className="space-y-3 text-xs sm:text-sm text-text-muted">
                 <li className="flex items-start gap-3">
                   <Bus size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span><strong>By Road:</strong> 110 km from Delhi via Delhi-Meerut Expressway (NE-3). 37 km from Meerut via Mawana Road.</span>
+                  <span><strong>{t('By Road:', 'सड़क मार्ग:')}</strong> {t('110 km from Delhi via Delhi-Meerut Expressway (NE-3). 37 km from Meerut via Mawana Road.', 'दिल्ली से दिल्ली-मेरठ एक्सप्रेसवे द्वारा ११० किमी तथा मेरठ से मवाना रोड द्वारा ३७ किमी।')}</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Train size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span><strong>By Rail:</strong> Nearest major station is Meerut City (MTC, ~40 km). Direct trains from New Delhi, Mumbai, and Kolkata.</span>
+                  <span><strong>{t('By Rail:', 'रेल मार्ग:')}</strong> {t('Nearest major station is Meerut City (MTC, ~40 km). Direct trains from New Delhi, Mumbai, and Kolkata.', 'निकटतम प्रमुख रेलवे स्टेशन मेरठ सिटी (MTC, ~४० किमी) है।')}</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Plane size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span><strong>By Air:</strong> Indira Gandhi International Airport, New Delhi (~135 km) or Hindon Airport, Ghaziabad (~95 km).</span>
+                  <span><strong>{t('By Air:', 'वायु मार्ग:')}</strong> {t('Indira Gandhi International Airport, New Delhi (~135 km) or Hindon Airport, Ghaziabad (~95 km).', 'इंदिरा गांधी अंतर्राष्ट्रीय हवाई अड्डा, दिल्ली (~१३५ किमी) या हिंडन एयरपोर्ट (~९५ किमी)।')}</span>
                 </li>
               </ul>
             </div>
             <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between">
-              <span className="text-xs text-text-muted">Direct Meerut–Hastinapur buses</span>
+              <span className="text-xs text-text-muted">{t('Direct Meerut–Hastinapur buses', 'मेरठ से हस्तिनापुर सीधी बस सेवा')}</span>
               <a
                 href="https://maps.google.com/?q=Jambudweep+Hastinapur"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
               >
-                Open Maps <ExternalLink size={12} />
+                {t('Open Maps', 'मैप खोलें')} <ExternalLink size={12} />
               </a>
             </div>
           </div>
@@ -256,27 +256,27 @@ export default function PilgrimGuide() {
                 <Home size={24} className="text-secondary" />
               </div>
               <h2 className="font-serif font-bold text-2xl text-text-main mb-4">
-                Stay &amp; Satvik Dining
+                {t('Stay & Satvik Dining', 'आवास एवं सात्विक भोजनालय')}
               </h2>
               <ul className="space-y-3 text-xs sm:text-sm text-text-muted">
                 <li className="flex items-start gap-3">
                   <Home size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span><strong>Dharamshalas:</strong> Clean AC and Non-AC guest rooms with attached washrooms managed on site.</span>
+                  <span><strong>{t('Dharamshalas:', 'धर्मशालाएँ:')}</strong> {t('Clean AC and Non-AC guest rooms with attached washrooms managed on site.', 'परिसर में स्वच्छ एसी एवं नॉन-एसी यात्री कक्ष उपलब्ध हैं।')}</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Utensils size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span><strong>Jain Bhojanalaya:</strong> Consecrated, pure Satvik meals prepared before sunset without root vegetables.</span>
+                  <span><strong>{t('Jain Bhojanalaya:', 'जैन भोजनालय:')}</strong> {t('Consecrated, pure Satvik meals prepared before sunset without root vegetables.', 'सूर्यास्त से पूर्व जैन मर्यादा के अनुसार शुद्ध सात्विक भोजन।')}</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span><strong>Enquiries:</strong> +91-9520554138, +91-9520554164, +91-9520554171, +91-9520554172 / 01233-280184 for room assistance.</span>
+                  <span><strong>{t('Enquiries:', 'संपर्क:')}</strong> +91-9520554138, +91-9520554164, +91-9520554171, +91-9520554172 / 01233-280184</span>
                 </li>
               </ul>
             </div>
             <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between">
-              <span className="text-xs text-text-muted">Prior booking advised for Parvas</span>
-              <Link to="/contact" className="text-xs font-bold text-primary hover:underline">
-                Contact Office &rarr;
+              <span className="text-xs text-text-muted">{t('Prior booking advised for Parvas', 'पर्वों पर पूर्व सूचना अपेक्षित')}</span>
+              <Link to={localizedPath('/contact')} className="text-xs font-bold text-primary hover:underline">
+                {t('Contact Office →', 'कार्यालय संपर्क →')}
               </Link>
             </div>
           </div>
@@ -286,9 +286,9 @@ export default function PilgrimGuide() {
         {/* Detailed Travel Connectivity & Driving Directions */}
         <section className="bg-white rounded-3xl p-8 md:p-12 border border-gray-100 shadow-sm space-y-8">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-primary">Travel Logistics</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-primary">{t('Travel Logistics', 'यात्रा मार्ग विवरण')}</span>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-text-main mt-1">
-              Detailed Driving &amp; Transit Routes
+              {t('Detailed Driving & Transit Routes', 'सड़क, रेल एवं वायु मार्ग निर्देश')}
             </h2>
           </div>
 
@@ -296,30 +296,39 @@ export default function PilgrimGuide() {
             <div className="p-6 rounded-2xl bg-surface border border-border/60 space-y-3">
               <div className="flex items-center gap-2 text-primary font-bold text-base">
                 <Bus size={20} />
-                <h3>From Delhi &amp; NCR (110 km)</h3>
+                <h3>{t('From Delhi & NCR (110 km)', 'दिल्ली एवं एनसीआर से (११० किमी)')}</h3>
               </div>
               <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
-                Take the <strong>Delhi-Meerut Expressway (NE-3)</strong> directly from Akshardham / Sarai Kale Khan to Meerut Bypass (~50 mins). From Meerut, take the <strong>Mawana Road</strong> (State Highway 119) through Mawana town directly into Hastinapur (~45 mins). Total drive: approx. 2 to 2.5 hours.
+                {t(
+                  'Take the Delhi-Meerut Expressway (NE-3) directly from Akshardham / Sarai Kale Khan to Meerut Bypass (~50 mins). From Meerut, take the Mawana Road (State Highway 119) through Mawana town directly into Hastinapur (~45 mins). Total drive: approx. 2 to 2.5 hours.',
+                  'दिल्ली-मेरठ एक्सप्रेसवे (NE-3) द्वारा मेरठ बाईपास होते हुए मवाना रोड (SH-119) से हस्तिनापुर पहुँचा जा सकता है। कुल यात्रा समय लगभग २ से २.५ घंटे।'
+                )}
               </p>
             </div>
 
             <div className="p-6 rounded-2xl bg-surface border border-border/60 space-y-3">
               <div className="flex items-center gap-2 text-primary font-bold text-base">
                 <Train size={20} />
-                <h3>By Train to Meerut City (MTC)</h3>
+                <h3>{t('By Train to Meerut City (MTC)', 'मेरठ सिटी रेलवे स्टेशन (MTC)')}</h3>
               </div>
               <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
-                Board any mainline express train to <strong>Meerut City (MTC)</strong> or Meerut Cantt (MUT). From the station, local autorickshaws and app cabs are available to Bhainsali Bus Stand (Meerut), where buses to Hastinapur depart every 15–20 minutes. Taxis can also be hired directly to Jambudweep (~40 km).
+                {t(
+                  'Board any mainline express train to Meerut City (MTC) or Meerut Cantt (MUT). From the station, local autorickshaws and app cabs are available to Bhainsali Bus Stand (Meerut), where buses to Hastinapur depart every 15–20 minutes. Taxis can also be hired directly to Jambudweep (~40 km).',
+                  'मेरठ सिटी (MTC) या मेरठ कैंट (MUT) स्टेशन उतरकर भैंसाली बस अड्डे से हस्तिनापुर के लिए हर १५-२० मिनट में बसें व सीधे टैक्सी (~४० किमी) उपलब्ध हैं।'
+                )}
               </p>
             </div>
 
             <div className="p-6 rounded-2xl bg-surface border border-border/60 space-y-3">
               <div className="flex items-center gap-2 text-primary font-bold text-base">
                 <Plane size={20} />
-                <h3>From Airports (IGI &amp; Hindon)</h3>
+                <h3>{t('From Airports (IGI & Hindon)', 'निकटतम हवाई अड्डे (दिल्ली व हिंडन)')}</h3>
               </div>
               <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
-                From <strong>IGI Airport (DEL)</strong>, take the Delhi Airport Express / Metro or hire a pre-paid taxi via Eastern Peripheral Expressway / NE-3 directly to Hastinapur (approx. 3 hours). From <strong>Hindon Civil Enclave (HDN)</strong>, distance is ~95 km via Expressway.
+                {t(
+                  'From IGI Airport (DEL), take the Delhi Airport Express / Metro or hire a pre-paid taxi via Eastern Peripheral Expressway / NE-3 directly to Hastinapur (approx. 3 hours). From Hindon Civil Enclave (HDN), distance is ~95 km via Expressway.',
+                  'इंदिरा गांधी अंतर्राष्ट्रीय हवाई अड्डा, दिल्ली (DEL) से एक्सप्रेसवे द्वारा लगभग ३ घंटे तथा हिंडन एयरपोर्ट (HDN) से लगभग ९५ किमी की दूरी है।'
+                )}
               </p>
             </div>
           </div>
@@ -329,35 +338,38 @@ export default function PilgrimGuide() {
         <section className="bg-primary-dark text-white rounded-3xl p-8 md:p-12 space-y-6">
           <div className="inline-flex items-center gap-2 text-secondary text-xs font-bold uppercase tracking-widest">
             <ShieldCheck size={16} />
-            <span>Sacred Conduct &amp; Temple Decorum</span>
+            <span>{t('Sacred Conduct & Temple Decorum', 'तीर्थ मर्यादा एवं नियम')}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-serif font-bold">
-            Guidelines for All Pilgrims &amp; Visitors
+            {t('Guidelines for All Pilgrims & Visitors', 'सभी श्रद्धालुओं एवं यात्रियों हेतु दिशानिर्देश')}
           </h2>
           <p className="text-white/80 leading-relaxed text-sm sm:text-base max-w-4xl">
-            Shri Digambar Jain Atishaya Kshetra Jambudweep is a venerated pilgrimage center dedicated to profound spiritual austerity and Jinendra devotion. All visitors are warmly requested to honor the sanctity of the tirth:
+            {t(
+              'Shri Digambar Jain Atishaya Kshetra Jambudweep is a venerated pilgrimage center dedicated to profound spiritual austerity and Jinendra devotion. All visitors are warmly requested to honor the sanctity of the tirth:',
+              'श्री दिगम्बर जैन अतिशय क्षेत्र जम्बूद्वीप साधना एवं जिनेंद्र भक्ति का परम पावन केंद्र है। सभी आगंतुकों से तीर्थ की पवित्र मर्यादा बनाए रखने का विनम्र अनुरोध है:'
+            )}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
             <div className="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-2">
               <CheckCircle2 size={20} className="text-secondary" />
-              <h3 className="font-bold text-sm">Modest Traditional Dress</h3>
-              <p className="text-xs text-white/70">Clean, dignified attire covering shoulders and knees; white attire is customary for Jinendra puja and abhishek.</p>
+              <h3 className="font-bold text-sm">{t('Modest Traditional Dress', 'शालीन एवं पारंपरिक वेशभूषा')}</h3>
+              <p className="text-xs text-white/70">{t('Clean, dignified attire covering shoulders and knees; white attire is customary for Jinendra puja and abhishek.', 'स्वच्छ एवं मर्यादित वस्त्र धारण करें; अभिषेक व पूजन हेतु श्वेत वस्त्र अपेक्षित हैं।')}</p>
             </div>
             <div className="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-2">
               <CheckCircle2 size={20} className="text-secondary" />
-              <h3 className="font-bold text-sm">Strict Ahimsa Protocols</h3>
-              <p className="text-xs text-white/70">Leather shoes, belts, purses, tobacco, paan, alcohol, and non-vegetarian food are strictly prohibited on the entire premises.</p>
+              <h3 className="font-bold text-sm">{t('Strict Ahimsa Protocols', 'अहिंसा एवं पवित्रता के नियम')}</h3>
+              <p className="text-xs text-white/70">{t('Leather shoes, belts, purses, tobacco, paan, alcohol, and non-vegetarian food are strictly prohibited on the entire premises.', 'परिसर में चमड़े की वस्तुएँ, जूते-चप्पल, तंबाकू एवं मांसाहार पूर्णतः वर्जित हैं।')}</p>
             </div>
             <div className="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-2">
               <CheckCircle2 size={20} className="text-secondary" />
-              <h3 className="font-bold text-sm">Satvik Bhojan Timing</h3>
-              <p className="text-xs text-white/70">Bhojanalaya operates in accordance with Jain principles; meals are concluded before sunset and contain no root vegetables.</p>
+              <h3 className="font-bold text-sm">{t('Satvik Bhojan Timing', 'सात्विक भोजन समय')}</h3>
+              <p className="text-xs text-white/70">{t('Bhojanalaya operates in accordance with Jain principles; meals are concluded before sunset and contain no root vegetables.', 'भोजनालय जैन सिद्धांतों के अनुसार सूर्यास्त से पूर्व संचालित होता है।')}</p>
             </div>
             <div className="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-2">
               <CheckCircle2 size={20} className="text-secondary" />
-              <h3 className="font-bold text-sm">Digital Peace &amp; Decorum</h3>
-              <p className="text-xs text-white/70">Maintain silence and keep mobile phones on silent mode within inner sanctums and during Pujya Mataji's pravachan.</p>
+              <h3 className="font-bold text-sm">{t('Digital Peace & Decorum', 'शांति एवं अनुशासन')}</h3>
+              <p className="text-xs text-white/70">{t("Maintain silence and keep mobile phones on silent mode within inner sanctums and during Pujya Mataji's pravachan.", 'गर्भगृह एवं प्रवचन सभा में शांति बनाए रखें और मोबाइल साइलेंट रखें।')}</p>
             </div>
           </div>
         </section>
@@ -367,13 +379,13 @@ export default function PilgrimGuide() {
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/15 text-primary text-xs font-bold uppercase tracking-wider">
               <HelpCircle size={14} />
-              <span>Frequently Asked Questions</span>
+              <span>{t('Frequently Asked Questions', 'अक्सर पूछे जाने वाले प्रश्न')}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-text-main">
-              Everything You Need to Know
+              {t('Everything You Need to Know', 'यात्रा संबंधी प्रमुख प्रश्न एवं उत्तर')}
             </h2>
             <p className="text-sm text-text-muted">
-              Answers to common queries about visiting, staying, and participating in rituals at Jambudweep Hastinapur.
+              {t('Answers to common queries about visiting, staying, and participating in rituals at Jambudweep Hastinapur.', 'जम्बूद्वीप हस्तिनापुर दर्शन, आवास और पूजन से जुड़े सामान्य प्रश्नों के उत्तर।')}
             </p>
           </div>
 
@@ -421,24 +433,27 @@ export default function PilgrimGuide() {
         <section className="bg-surface rounded-3xl p-8 md:p-12 border border-primary/20 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <h2 className="text-2xl font-serif font-bold text-text-main">
-              Need Assistance Planning Your Yatra?
+              {t('Need Assistance Planning Your Yatra?', 'यात्रा की योजना में सहायता चाहिए?')}
             </h2>
             <p className="text-sm text-text-muted leading-relaxed">
-              Our administrative reception is open daily to help yatris with room reservations, special abhishek timings, and large group visits.
+              {t(
+                'Our administrative reception is open daily to help yatris with room reservations, special abhishek timings, and large group visits.',
+                'हमारा प्रशासनिक स्वागत कार्यालय आवास, विशेष अभिषेक एवं सामूहिक यात्रा सहायता के लिए प्रतिदिन खुला रहता है।'
+              )}
             </p>
           </div>
           <div className="flex flex-wrap gap-4 shrink-0">
             <Link
-              to="/contact"
+              to={localizedPath('/contact')}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-bold text-sm hover:bg-primary-dark transition-colors shadow-sm"
             >
-              <Phone size={16} /> Contact Reception
+              <Phone size={16} /> {t('Contact Reception', 'कार्यालय संपर्क')}
             </Link>
             <Link
-              to="/virtual-tour"
+              to={localizedPath('/virtual-tour')}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-border text-text-main font-semibold text-sm hover:border-primary transition-colors"
             >
-              <Compass size={16} /> Virtual Tour
+              <Compass size={16} /> {t('Virtual Tour', 'वर्चुअल दर्शन')}
             </Link>
           </div>
         </section>

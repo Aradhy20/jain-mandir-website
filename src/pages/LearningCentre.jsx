@@ -7,7 +7,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useDocumentMeta } from '../utils/seo';
 
 export default function LearningCentre() {
-  const { t, lang } = useLanguage();
+  const { t, lang, localizedPath } = useLanguage();
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [cmsBlogs, setCmsBlogs] = useState([]);
@@ -135,7 +135,7 @@ export default function LearningCentre() {
           {filtered.map((article) => (
             <Link
               key={article.slug}
-              to={`/learn/${article.slug}`}
+              to={localizedPath(`/learn/${article.slug}`)}
               className="group bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
             >
               <div className="h-52 overflow-hidden bg-gray-100 relative">

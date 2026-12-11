@@ -62,7 +62,7 @@ export default function VirtualTour() {
   const [dragOrigin, setDragOrigin] = useState({ x: 0, y: 0 });
   const [loading, setLoading] = useState(true);
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang, t, localizedPath } = useLanguage();
 
   useEffect(() => {
     return () => {
@@ -173,22 +173,25 @@ export default function VirtualTour() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-secondary/40 text-secondary text-xs font-bold uppercase tracking-widest mb-4">
                 <Compass size={14} />
-                <span>आभासी जम्बूद्वीप दर्शन • Interactive Campus Experience</span>
+                <span>{t('Interactive Campus Experience • Virtual Darshan', 'आभासी जम्बूद्वीप दर्शन • इंटरैक्टिव परिसर अनुभव')}</span>
               </div>
               <h1 className="text-3xl sm:text-5xl font-serif font-bold text-white leading-tight mb-3">
-                Virtual Jambudweep Tour
+                {t('Virtual Jambudweep Tour', 'वर्चुअल जम्बूद्वीप दर्शन')}
               </h1>
               <p className="text-white/85 text-sm sm:text-base leading-relaxed font-light">
-                Explore sacred monuments across Hastinapur’s Jambudweep Complex through verified aerial & campus photography, interactive campus map orientation, and cosmological commentary.
+                {t(
+                  'Explore sacred monuments across Hastinapur’s Jambudweep Complex through verified aerial & campus photography, interactive campus map orientation, and cosmological commentary.',
+                  'हस्तिनापुर स्थित जम्बूद्वीप परिसर के पावन जिनालयों, १०१ फुट सुमेरु पर्वत, कमल मंदिर और अष्टापद का इंटरैक्टिव मानचित्र एवं चित्रों द्वारा वर्चुअल दर्शन करें।'
+                )}
               </p>
             </div>
 
             <Link
-              to="/jain-library?category=Jain%20Cosmology%20and%20Geography"
+              to={localizedPath('/jain-library?category=Jain%20Cosmology%20and%20Geography')}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-secondary text-primary-dark font-bold text-xs sm:text-sm hover:bg-secondary/90 transition"
             >
               <BookOpen size={15} />
-              <span>Read Cosmology Works</span>
+              <span>{t('Read Cosmology Works', 'जैन ब्रह्मांड ग्रंथ पढ़ें')}</span>
             </Link>
           </div>
         </div>
@@ -521,10 +524,10 @@ export default function VirtualTour() {
                     )}
                   </div>
                     <h2 className="text-2xl font-serif font-bold text-text-main leading-snug">
-                      {currentStop.name}
+                      {lang === 'hi' && currentStop.hindi_name ? currentStop.hindi_name : currentStop.name}
                     </h2>
                     {currentStop.hindi_name && (
-                      <p className="text-base font-bold text-primary mt-0.5">{currentStop.hindi_name}</p>
+                      <p className="text-base font-bold text-primary mt-0.5">{lang === 'hi' ? currentStop.name : currentStop.hindi_name}</p>
                     )}
                   </div>
 
@@ -535,7 +538,7 @@ export default function VirtualTour() {
                   {currentStop.architectural_significance && (
                     <div className="p-3.5 rounded-2xl bg-[#FFFBF0] border border-primary/10">
                       <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
-                        Architectural Significance
+                        {t('Architectural Significance', 'वास्तुकला एवं स्थापत्य महत्व')}
                       </h3>
                       <p className="text-xs text-text-muted leading-relaxed">
                         {currentStop.architectural_significance}
@@ -546,7 +549,7 @@ export default function VirtualTour() {
                   {currentStop.cosmology_reference && (
                     <div className="p-3.5 rounded-2xl bg-[#FFFBF0] border border-primary/10">
                       <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
-                        Jain Cosmology Context
+                        {t('Jain Cosmology Context', 'जैन ब्रह्मांड विज्ञान संदर्भ')}
                       </h3>
                       <p className="text-xs text-text-muted leading-relaxed">
                         {currentStop.cosmology_reference}
@@ -558,7 +561,7 @@ export default function VirtualTour() {
                   <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-950 space-y-1">
                     <div className="flex items-center gap-1.5 font-bold">
                       <ShieldCheck size={14} className="text-emerald-700" />
-                      <span>Media Provenance Verified</span>
+                      <span>{t('Media Provenance Verified', 'सत्यापित परिसर चित्र')}</span>
                     </div>
                     <p className="text-[11px] leading-relaxed">
                       {currentStop.verified_notes || 'Authentic campus photograph grounded in Hastinapur repository assets.'}

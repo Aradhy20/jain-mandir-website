@@ -43,7 +43,7 @@ const FEATURED_THEMES = [
 ];
 
 export default function JainLibrary() {
-  const { t } = useLanguage();
+  const { t, localizedPath } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const catalogRef = useRef(null);
 
@@ -259,7 +259,7 @@ export default function JainLibrary() {
                   {summary.bibliography_entries_count}
                 </p>
                 <p className="text-xs text-white/80 mt-1">
-                  Official Granth Suchi Entries ({summary.unique_bibliography_titles_count} Unique Titles)
+                  {t(`Official Granth Suchi Entries (${summary.unique_bibliography_titles_count} Unique Titles)`, `आधिकारिक ग्रंथ सूची प्रविष्टियाँ (${summary.unique_bibliography_titles_count} अद्वितीय शीर्षक)`)}
                 </p>
               </div>
               <div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
@@ -267,7 +267,7 @@ export default function JainLibrary() {
                   {summary.total_catalog_records}
                 </p>
                 <p className="text-xs text-white/80 mt-1">
-                  Published Catalog Records Across 12 Categories
+                  {t('Published Catalog Records Across 12 Categories', '१२ विषयों में प्रकाशित ग्रंथ सूची अभिलेख')}
                 </p>
               </div>
               <div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
@@ -275,7 +275,7 @@ export default function JainLibrary() {
                   {summary.external_digitized_count}
                 </p>
                 <p className="text-xs text-white/80 mt-1">
-                  Digitized Editions Linked via Jainebooks
+                  {t('Digitized Editions Linked via Jainebooks', 'जैनईबुक्स पर उपलब्ध डिजिटल संस्करण')}
                 </p>
               </div>
               <div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
@@ -283,7 +283,7 @@ export default function JainLibrary() {
                   {summary.authorized_pdf_count}
                 </p>
                 <p className="text-xs text-white/80 mt-1">
-                  Direct Rights-Cleared Local PDFs Released
+                  {t('Direct Rights-Cleared Local PDFs Released', 'सीधे पठनीय अधिकृत पीडीएफ ग्रंथ')}
                 </p>
               </div>
             </div>
@@ -295,7 +295,7 @@ export default function JainLibrary() {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-secondary text-primary-dark font-bold text-sm hover:bg-secondary/90 transition shadow-lg"
               >
                 <Search size={16} />
-                <span>Search & Browse Catalog</span>
+                <span>{t('Search & Browse Catalog', 'ग्रंथ सूची खोजें एवं पढ़ें')}</span>
               </button>
               <a
                 href="https://jainebooks.org/authors/shri-gyanmati-mataji"
@@ -304,7 +304,7 @@ export default function JainLibrary() {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition"
               >
                 <ExternalLink size={16} />
-                <span>Jainebooks Author Archive</span>
+                <span>{t('Jainebooks Author Archive', 'जैनईबुक्स संग्रह')}</span>
               </a>
               <a
                 href="https://encyclopediaofjainism.com/pujya-gyanmati-mataji-granth-suchi/"
@@ -313,13 +313,13 @@ export default function JainLibrary() {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition"
               >
                 <BookMarked size={16} />
-                <span>Official Granth Suchi (1–352)</span>
+                <span>{t('Official Granth Suchi (1–352)', 'आधिकारिक ग्रंथ सूची (१–३५२)')}</span>
               </a>
               <Link
-                to="/leaders/gyanmati-mataji"
+                to={localizedPath('/gyanmati-mataji')}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition"
               >
-                <span>Mataji’s Biography &amp; Legacy</span>
+                <span>{t('Mataji’s Biography & Legacy', 'माताजी का जीवन परिचय')}</span>
               </Link>
             </div>
           </div>
@@ -335,29 +335,29 @@ export default function JainLibrary() {
                 साहित्यिक योगदान • Literary Legacy
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-text-main mt-1">
-                Eight Pillars of Pujya Gyanmati Mataji’s Authorship
+                {t('Eight Pillars of Pujya Gyanmati Mataji’s Authorship', 'पूज्य ज्ञानमती माताजी के साहित्यिक अवदान के आठ प्रमुख क्षेत्र')}
               </h2>
               <p className="text-xs sm:text-sm text-text-muted mt-2 max-w-3xl leading-relaxed">
                 <strong>गणिनीप्रमुख ज्ञानमती माताजी का साहित्यिक अवदान:</strong> इस डिजिटल पुस्तकालय में माताजी की आधिकारिक ग्रंथ सूची के ३५२ क्रमांकित अभिलेख (३४८ अद्वितीय हिंदी शीर्षक) तथा जैनईबुक्स पर उपलब्ध २६ डिजिटाइज्ड संस्करण सम्मिलित हैं। जिन ग्रंथों की स्थानीय PDF अनुमति प्राप्त नहीं है, उन्हें स्पष्ट रूप से ग्रंथ सूची या बाहरी लिंक के रूप में दर्शाया गया है।
               </p>
             </div>
             <Link
-              to="/leaders/gyanmati-mataji"
+              to={localizedPath('/gyanmati-mataji')}
               className="text-xs font-bold text-primary hover:underline shrink-0"
             >
-              Read Full Biography →
+              {t('Read Full Biography →', 'संपूर्ण जीवन परिचय पढ़ें →')}
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
             {[
-              { title: 'Agam & Siddhant Literature', desc: '16-volume Sanskrit commentary (Syadvad Chandrika) on Shatkhandagam, Mulachar, and Niyamsar.' },
-              { title: 'Philosophy & Commentaries', desc: 'Accessible Hindi & Sanskrit expositions on Samaysar, Ashtasahasri, and Dravyasangrah.' },
-              { title: 'Jain Vidhans & Rituals', desc: '162 Vidhan & Pujan works including Kalpadrum Mahamandal Vidhan and Tees Chobisi Vidhan.' },
-              { title: 'Jain Cosmology (Karananuyoga)', desc: 'Treatises on Trilok, Madhyaloka, and Jambudvipa that guided the Hastinapur model.' },
-              { title: 'Sanskrit Grammar', desc: 'Katyayana and Katantra grammar primers supporting classical scriptural study.' },
-              { title: 'Biographies & History', desc: 'Tirthankara biographies, Hastinapur–Ayodhya heritage studies, and institutional histories.' },
-              { title: 'Children’s Literature', desc: 'Bal Vikas moral stories and introductory Jain ethics primers for youth.' },
-              { title: 'Jain Devotional Literature', desc: 'Stotras, Bhajans, Aartis, and Stavan collections for daily temple devotion.' },
+              { title: t('Agam & Siddhant Literature', 'आगम एवं सिद्धांत साहित्य'), desc: t('16-volume Sanskrit commentary (Syadvad Chandrika) on Shatkhandagam, Mulachar, and Niyamsar.', 'षट्खण्डागम की १६-खण्डीय संस्कृत टीका (स्याद्वाद चंद्रिका), मूलाचार एवं नियमसार।') },
+              { title: t('Philosophy & Commentaries', 'जैन दर्शन एवं टीकाएँ'), desc: t('Accessible Hindi & Sanskrit expositions on Samaysar, Ashtasahasri, and Dravyasangrah.', 'समयसार, अष्टसहस्री एवं द्रव्यसंग्रह पर सरल हिंदी व संस्कृत टीकाएँ।') },
+              { title: t('Jain Vidhans & Rituals', 'जैन विधान एवं पूजन साहित्य'), desc: t('162 Vidhan & Pujan works including Kalpadrum Mahamandal Vidhan and Tees Chobisi Vidhan.', 'कल्पद्रुम महामण्डल विधान एवं तीस चौबीसी विधान सहित १६२ से अधिक विधान ग्रंथ।') },
+              { title: t('Jain Cosmology (Karananuyoga)', 'जैन भूगोल एवं करणानुयोग'), desc: t('Treatises on Trilok, Madhyaloka, and Jambudvipa that guided the Hastinapur model.', 'त्रिलोक, मध्यलोक एवं जम्बूद्वीप संरचना पर आधारित प्रामाणिक ग्रंथ।') },
+              { title: t('Sanskrit Grammar', 'संस्कृत व्याकरण'), desc: t('Katyayana and Katantra grammar primers supporting classical scriptural study.', 'आगम अध्ययन हेतु कात्यायन एवं कातंत्र संस्कृत व्याकरण ग्रंथ।') },
+              { title: t('Biographies & History', 'चरित्र एवं तीर्थ इतिहास'), desc: t('Tirthankara biographies, Hastinapur–Ayodhya heritage studies, and institutional histories.', 'तीर्थंकर चरित्र, हस्तिनापुर-अयोध्या इतिहास एवं संस्थान ग्रंथ।') },
+              { title: t('Children’s Literature', 'बाल विकास एवं नैतिक साहित्य'), desc: t('Bal Vikas moral stories and introductory Jain ethics primers for youth.', 'युवाओं एवं बच्चों के लिए बाल विकास व जैन नैतिक शिक्षा ग्रंथ।') },
+              { title: t('Jain Devotional Literature', 'स्तोत्र, भजन एवं आरती संग्रह'), desc: t('Stotras, Bhajans, Aartis, and Stavan collections for daily temple devotion.', 'नित्य पूजन एवं भक्ति हेतु स्तोत्र, भजन, आरती और स्तवन संग्रह।') },
             ].map((item) => (
               <div key={item.title} className="p-4 rounded-2xl bg-white border border-primary/10 shadow-sm">
                 <h3 className="font-serif font-bold text-sm text-text-main mb-1">{item.title}</h3>
@@ -376,10 +376,10 @@ export default function JainLibrary() {
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary mb-1">
                   <Sparkles size={14} className="text-secondary" />
-                  <span>Foundational Texts</span>
+                  <span>{t('Foundational Texts', 'प्रमुख एवं आधारभूत ग्रंथ')}</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-serif font-bold text-text-main">
-                  Featured Canonical & Digitized Editions
+                  {t('Featured Canonical & Digitized Editions', 'प्रमुख आगम एवं डिजिटल संस्करण')}
                 </h2>
               </div>
               <button

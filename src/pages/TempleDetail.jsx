@@ -8,7 +8,7 @@ import { useDocumentMeta } from '../utils/seo';
 
 export default function TempleDetail() {
   const { slug } = useParams();
-  const { t, lang } = useLanguage();
+  const { t, lang, localizedPath } = useLanguage();
   const fallbackIndex = heritage22Data.findIndex((item) => item.slug === slug);
   const fallbackItem = fallbackIndex >= 0 ? heritage22Data[fallbackIndex] : heritage22Data[0];
 
@@ -95,9 +95,9 @@ export default function TempleDetail() {
                     : t('Hastinapur Pilgrimage Site', 'हस्तिनापुर तीर्थ स्थल')}
                 </span>
               </span>
-              <h1 className="font-serif text-2xl sm:text-4xl font-bold leading-tight">{item.name_en}</h1>
+              <h1 className="font-serif text-2xl sm:text-4xl font-bold leading-tight">{titlePrimary}</h1>
               {item.name_hi && (
-                <p className="text-[#F5EFE4] text-base sm:text-lg font-medium mt-1">{item.name_hi}</p>
+                <p className="text-[#F5EFE4] text-base sm:text-lg font-medium mt-1">{lang === 'hi' ? item.name_en : item.name_hi}</p>
               )}
             </div>
           </div>
@@ -133,7 +133,7 @@ export default function TempleDetail() {
 
               <div className="flex flex-wrap gap-3">
                 <Link
-                  to="/virtual-tour"
+                  to={localizedPath('/virtual-tour')}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#70253B] text-white text-sm font-bold hover:bg-[#591c2e] transition"
                 >
                   <Compass size={16} />
@@ -173,8 +173,8 @@ export default function TempleDetail() {
                     className="w-full aspect-video object-cover"
                   />
                   <div className="p-4">
-                    <h3 className="font-serif font-bold text-base text-[#1F1A17]">{rel.name_en}</h3>
-                    <p className="text-xs text-[#70253B] font-semibold mt-0.5">{rel.name_hi}</p>
+                    <h3 className="font-serif font-bold text-base text-[#1F1A17]">{lang === 'hi' && rel.name_hi ? rel.name_hi : rel.name_en}</h3>
+                    <p className="text-xs text-[#70253B] font-semibold mt-0.5">{lang === 'hi' ? rel.name_en : rel.name_hi}</p>
                   </div>
                 </Link>
               ))}
